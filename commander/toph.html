@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toph, the First Metalbender: a landfall deck with zero lands · Commander decklists · Limited Junkyard</title>
+<meta name="description" content="A Commander deck with zero land cards that plays five or six lands a turn. Full decklists with prices, every version explained.">
+<meta property="og:title" content="Toph, the First Metalbender: a landfall deck with zero lands">
+<meta property="og:description" content="A Commander deck with zero land cards that plays five or six lands a turn.">
+<link rel="icon" href="../logo.png">
+<style>
+  /* Display: Cinzel. Body: Crimson Pro (close to the book serif on Magic cards). Both SIL OFL, bundled. */
+  @font-face { font-family: "Cinzel"; font-weight: 400 900; font-display: block;
+    src: url("../fonts/Cinzel-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+  @font-face { font-family: "Cinzel"; font-weight: 400 900; font-display: block;
+    src: url("../fonts/Cinzel-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Crimson Pro"; font-weight: 400 800; font-style: normal; font-display: block;
+    src: url("../fonts/CrimsonPro-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+  @font-face { font-family: "Crimson Pro"; font-weight: 400 800; font-style: normal; font-display: block;
+    src: url("../fonts/CrimsonPro-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Crimson Pro"; font-weight: 400 800; font-style: italic; font-display: block;
+    src: url("../fonts/CrimsonPro-italic-latin.woff2") format("woff2"); }
+  /* Commander pages: the site's cream-and-gold look (site_article.html), wider for card grids; dark mode follows the system */
+  :root { --bg: #f6f1e6; --panel: #fffdf8; --panel-2: #fbf5e3; --ink: #1d1b18; --muted: #6d6555; --gold: #8a6d1d; --gold-hi: #e6c766;
+          --line: #e2d8c0; --edge: #c9a64a; --night: #1b1a17; --ok: #2f7a4d; --out: #9a3b2c; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15171c; --panel: #1e2128; --panel-2: #262a32; --ink: #ece7da; --muted: #a29d8e; --gold: #d9b44a;
+            --line: #353a46; --edge: #8a7330; --ok: #6cc28f; --out: #e08a78; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.5 "Crimson Pro", Georgia, serif; }
+  a { color: var(--gold); }
+  h1, h2, h3 { font-family: "Cinzel", Georgia, serif; line-height: 1.2; letter-spacing: .01em; margin: 0; text-wrap: balance; }
+  p { margin: 0; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* top bar, same on every Commander page */
+  .top { background: var(--night); color: #f1ead8; position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #2c2a25; }
+  .top .wrap { display: flex; align-items: center; gap: 12px; height: 60px; }
+  .top img { width: 40px; height: 40px; border-radius: 50%; display: block; border: 2px solid var(--gold-hi); }
+  .top .name { font: 700 18px "Cinzel", Georgia, serif; color: #f1ead8; text-decoration: none; white-space: nowrap; }
+  .top nav { margin-left: auto; display: flex; align-items: center; gap: 20px; }
+  .top nav a { color: #d9d1bd; text-decoration: none; font-size: 17px; white-space: nowrap; }
+  .top nav a:hover, .top nav a[aria-current] { color: var(--gold-hi); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 8px 17px; font: 600 16px "Crimson Pro", Georgia, serif;
+         text-decoration: none; white-space: nowrap; cursor: pointer; border: 0; transition: transform .15s ease, box-shadow .15s ease; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn svg { width: 17px; height: 17px; }
+  .btn.gold { background: var(--gold-hi); color: #1d1b18 !important; box-shadow: 0 4px 14px rgba(230,199,102,.25); }
+  .btn.line { background: transparent; border: 1.5px solid var(--edge); color: var(--gold) !important; }
+  .btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--gold-hi); outline-offset: 2px; }
+
+  .crumb { font-size: 15px; color: var(--muted); padding: 18px 0 0; }
+  .crumb a { text-decoration: none; }
+  .chip { display: inline-block; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold);
+          border: 1px solid var(--edge); border-radius: 999px; padding: 2px 10px; background: var(--panel-2); white-space: nowrap; }
+  .dots { display: inline-flex; gap: 4px; vertical-align: middle; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,.25); display: inline-block; }
+  .dot.W { background: #f8f1d4; } .dot.U { background: #3d8ee0; } .dot.B { background: #2f2a2d; } .dot.R { background: #e2533c; } .dot.G { background: #3f9a5a; }
+  @media (prefers-color-scheme: dark) { .dot.B { background: #0b0a0b; border-color: #6d6555; } }
+
+  footer { margin-top: 56px; background: var(--night); color: #b9b19c; font-size: 14px; }
+  footer .wrap { padding-top: 18px; padding-bottom: 28px; }
+  footer p { margin: 4px 0; }
+  footer b { color: #f1ead8; }
+  footer a { color: var(--gold-hi); }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 16px; }
+    .top nav { gap: 12px; }
+    .top nav a.text { display: none; }
+    .top .btn { padding: 6px 12px; font-size: 15px; }
+    .top .long { display: none; }
+  }
+  @media (max-width: 420px) { .top .name { display: none; } }
+  .hero { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 34px; align-items: center; padding: 22px 0 8px; }
+  .hero .cmd img { width: 100%; height: auto; display: block; border-radius: 4.75% / 3.5%; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+  .hero .cmd figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; text-align: center; }
+  .hero h1 { font-size: clamp(30px, 4.4vw, 46px); margin: 10px 0 12px; }
+  .hero .lede { font-size: 20px; max-width: 62ch; }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px 30px; margin: 20px 0 22px; padding: 0; }
+  .facts div { display: flex; flex-direction: column; }
+  .facts dt { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .facts dd { margin: 0; font: 700 22px "Cinzel", Georgia, serif; font-variant-numeric: tabular-nums; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .subnav { position: sticky; top: 60px; z-index: 9; background: var(--bg); border-bottom: 1px solid var(--line); margin-top: 26px; }
+  .subnav .wrap { display: flex; gap: 8px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; scrollbar-width: thin; }
+  .subnav a { flex: none; text-decoration: none; color: var(--ink); border: 1px solid var(--line); background: var(--panel); border-radius: 999px;
+              padding: 5px 14px; font-size: 16px; white-space: nowrap; }
+  .subnav a:hover { border-color: var(--edge); color: var(--gold); }
+
+  section { padding-top: 46px; scroll-margin-top: 120px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  section > h2, .deckhead h2 { font-size: 27px; }
+  .h2row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding-bottom: 8px; border-bottom: 2px solid var(--edge); }
+  .h2row h2 { font-size: 23px; }
+  .h2row .count { color: var(--muted); font-size: 16px; font-variant-numeric: tabular-nums; }
+  .blurb { color: var(--muted); max-width: 72ch; }
+  .prose p { max-width: 70ch; margin-bottom: 10px; font-size: 19px; }
+  .aside { font-size: 15px; color: var(--muted); max-width: 80ch; }
+
+  /* versions */
+  .versions { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+  .ver { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px;
+         box-shadow: 0 10px 30px rgba(60,45,10,.06); }
+  .ver.main { border: 2px solid var(--edge); }
+  .ver h3 { font-size: 21px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .ver .price { font: 700 30px "Cinzel", Georgia, serif; color: var(--gold); font-variant-numeric: tabular-nums; }
+  .ver .stat { font-size: 16px; color: var(--muted); }
+  .ver .stat b { color: var(--ink); }
+  .ver p { font-size: 17px; }
+  .ver .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
+  .copied { font-size: 14px; color: var(--ok); min-height: 1em; }
+  .since { background: var(--panel-2); border-left: 4px solid var(--edge); border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: 17px; max-width: 80ch; }
+
+  /* tables */
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; width: 100%; min-width: 560px; background: var(--panel);
+          border: 1px solid var(--line); border-radius: 12px; font-size: 17px; }
+  th, td { padding: 10px 14px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  thead th { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  th:first-child, td.l { text-align: left; }
+  td.verdict { white-space: normal; text-align: left; color: var(--muted); font-size: 16px; min-width: 170px; }
+  @media (max-width: 1000px) { .c-cmd { display: none; } }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  tbody tr.main th, tbody tr.main td { font-weight: 700; }
+  tbody th a { text-decoration: none; }
+
+  /* cards */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 24px 16px; }
+  .grid.small { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 18px 12px; }
+  .card { margin: 0; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+  .zoom { all: unset; cursor: zoom-in; display: block; border-radius: 4.75% / 3.5%; position: relative; }
+  .zoom:focus-visible { outline: 3px solid var(--gold-hi); outline-offset: 3px; }
+  .card img { display: block; width: 100%; height: auto; border-radius: 4.75% / 3.5%; box-shadow: 0 2px 10px rgba(0,0,0,.28); background: var(--line); }
+  .qty { position: absolute; top: 8%; left: 6%; background: var(--night); color: var(--gold-hi); font: 700 15px "Cinzel", Georgia, serif;
+         border-radius: 999px; padding: 1px 9px; border: 1px solid var(--gold-hi); }
+  figcaption { display: flex; flex-direction: column; gap: 1px; font-size: 15px; line-height: 1.35; }
+  .name { font-weight: 700; }
+  .usd { color: var(--gold); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .note { color: var(--ink); }
+  .artist { color: var(--muted); font-size: 12px; }
+  .grid.small figcaption { font-size: 14px; }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; counter-reset: step; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+  .steps li { counter-increment: step; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .steps li p { font-size: 16px; }
+  .steps li p::before { content: counter(step) ". "; font: 700 17px "Cinzel", Georgia, serif; color: var(--gold); }
+  .steps .card .name, .steps .card .usd, .steps .card .note { display: none; }
+  .numlist { margin: 0; padding-left: 24px; max-width: 70ch; font-size: 19px; }
+  .numlist li { margin-bottom: 6px; }
+  .numlist.walk li { margin-bottom: 10px; padding-left: 4px; }
+  .numlist.walk li::marker { font: 700 17px "Cinzel", Georgia, serif; color: var(--gold); }
+  .faq { display: grid; gap: 12px; max-width: 76ch; margin: 4px 0 22px; }
+  .faq > div { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--edge); border-radius: 8px; padding: 12px 16px; }
+  .faq p { font-size: 18px; }
+  .faq .q { font-weight: 700; margin-bottom: 4px; }
+  .explain { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 24px; align-items: start; background: var(--panel);
+             border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+
+  .keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .key { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; align-items: start; background: var(--panel);
+         border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+  .key .card figcaption { display: none; }
+  .key h3 { font-size: 17px; margin-bottom: 4px; }
+  .key p { font-size: 17px; }
+
+  .swaps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  .swaps li { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 14px; align-items: start; background: var(--panel);
+              border: 1px solid var(--line); border-radius: 12px; padding: 12px; min-width: 0; }
+  .swaps .card figcaption { display: none; }
+  .swaps p { font-size: 16px; }
+  .swaps .out { color: var(--out); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .swaps .in { color: var(--ok); font-weight: 700; }
+  .swaps .artist { display: block; margin-top: 4px; }
+  .variant { background: var(--panel-2); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+  .variant h3 { font-size: 21px; }
+
+  .deck { border-top: 3px double var(--edge); margin-top: 54px; padding-top: 30px; }
+  .deckhead { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 26px; align-items: center; }
+  .deckhead .num { font: 700 15px "Cinzel", Georgia, serif; color: var(--gold); letter-spacing: .12em; text-transform: uppercase; }
+  .deckhead h2 { margin: 4px 0 8px; font-size: 30px; }
+  .deckhead .verdict { font-size: 20px; font-style: italic; }
+  .deckhead .facts { margin: 14px 0 0; }
+  .basics { color: var(--muted); }
+  details.txt summary { cursor: pointer; color: var(--gold); }
+  details.txt pre { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; max-height: 300px; overflow: auto;
+                    font-size: 14px; line-height: 1.45; white-space: pre; }
+  .listacts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+  dialog { border: 0; padding: 0; background: transparent; max-width: min(92vw, 488px); }
+  dialog::backdrop { background: rgba(6,10,14,.8); }
+  dialog img { display: block; width: 100%; height: auto; border-radius: 4.75% / 3.5%; }
+  dialog button { all: unset; cursor: zoom-out; display: block; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; gap: 18px; }
+    .hero .cmd { width: 190px; }
+    .deckhead { grid-template-columns: 110px minmax(0, 1fr); gap: 16px; }
+    .deckhead h2 { font-size: 24px; }
+    .explain { grid-template-columns: 1fr; }
+    .explain .card { width: 160px; }
+  }
+  @media (max-width: 480px) {
+    body { font-size: 17px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+    .grid.small { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 8px; }
+    .grid.small .artist { display: none; }
+    .swaps { grid-template-columns: 1fr; }
+    .swaps li { grid-template-columns: 84px minmax(0, 1fr); }
+    .key { grid-template-columns: 96px minmax(0, 1fr); }
+    .keys { grid-template-columns: 1fr; }
+    .prose p, .numlist { font-size: 18px; }
+  }
+</style>
+<link rel="stylesheet" href="../cardpop.css">
+</head>
+<body>
+
+
+
+
+
+<header class="top"><div class="wrap">
+  <a href="https://www.youtube.com/@LimitedJunkyard"><img src="../logo.png" alt="Limited Junkyard on YouTube"></a>
+  <a class="name" href="../index.html">Limited Junkyard</a>
+  <nav>
+    <a class="text" href="../index.html">Home</a>
+    <a href="index.html" aria-current="page">Commander<span class="long"> decks</span></a>
+    <a class="btn gold" href="https://www.youtube.com/@LimitedJunkyard"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>YouTube</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <p class="crumb"><a href="../index.html">Home</a> › <a href="index.html">Commander decks</a> › Toph, the First Metalbender</p>
+
+  <div class="hero">
+    <figure class="cmd card" style="margin:0"><button type="button" class="zoom" data-src="cards/toph-the-first-metalbender.jpg" data-name="Toph, the First Metalbender" aria-label="Enlarge Toph, the First Metalbender"><img src="cards/toph-the-first-metalbender.jpg" alt="Toph, the First Metalbender" width="488" height="680"></button>
+      <figcaption>Art: Eilene Cherie</figcaption></figure>
+    <div>
+      <span class="chip">Commander #3 · Avatar: The Last Airbender</span> <span class="dots"><span class="dot R" title="R"></span><span class="dot G" title="G"></span><span class="dot W" title="W"></span></span>
+      <h1>Toph, the First Metalbender: a landfall deck with zero lands</h1>
+      <p class="lede">A normal Commander deck plays about thirty-six lands. This one plays zero. <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/toph-the-first-metalbender.jpg" data-name="Toph, the First Metalbender" data-artist="Eilene Cherie">Toph</span> turns every artifact you control into a land, so every artifact you cast triggers landfall. <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/mishra-s-bauble.jpg" data-name="Mishra&#x27;s Bauble" data-artist="Chippy">Mishra's Bauble</span>. <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/sungrass-egg.jpg" data-name="Sungrass Egg" data-artist="David Martin">Sungrass Egg</span>. <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/arcane-signet-frc-20.jpg" data-name="Arcane Signet" data-artist="Josu Solano">Arcane Signet</span>. Five landfall triggers in one turn. It's a landfall deck with no lands in it. Here are both versions: the $136 deck, and the $2,040 troll version that wins on the same turn.</p>
+      
+      <dl class="facts"><div><dt>Decks</dt><dd>2</dd></div>
+        <div><dt>The $136 deck</dt><dd>$139</dd></div><div><dt>The $2,040 troll version</dt><dd>$2,064</dd></div></dl>
+      
+      <div class="cta">
+        <a class="btn gold" href="https://www.youtube.com/watch?v=6bFDLq0mGPk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>Watch the video</a>
+        <a class="btn line" href="#scoreboard">Compare the two decks ↓</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+
+<nav class="subnav" aria-label="On this page"><div class="wrap">
+  <a href="#scoreboard">Scoreboard</a><a href="#copies">How it kills</a>
+  <a href="#budget">1 · $136</a><a href="#max">2 · $2,040</a>
+</div></nav>
+<main class="wrap">
+  <section id="scoreboard">
+    <h2>The two decks</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Deck</th><th class="c-cmd">Commander</th><th>Price</th><th>Turn 9</th><th>Turn 10</th><th>Turn 12</th><th class="l">Verdict</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="#budget">1. The $136 deck</a></th><td class="l c-cmd"><span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/toph-the-first-metalbender.jpg" data-name="Toph, the First Metalbender" data-artist="Eilene Cherie">Toph, the First Metalbender</span></td><td>$139</td>
+        <td>27%</td><td>52%</td><td>84%</td><td class="verdict">The one to build. <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/toph-the-first-metalbender.jpg" data-name="Toph, the First Metalbender" data-artist="Eilene Cherie">Toph</span> by turn four in two games out of three.</td></tr><tr><th scope="row"><a href="#max">2. The $2,040 troll version</a></th><td class="l c-cmd"><span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/toph-the-first-metalbender.jpg" data-name="Toph, the First Metalbender" data-artist="Eilene Cherie">Toph, the First Metalbender</span></td><td>$2,064</td>
+        <td>27%</td><td>49%</td><td>81%</td><td class="verdict">For people who own the fancy cards. <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/toph-the-first-metalbender.jpg" data-name="Toph, the First Metalbender" data-artist="Eilene Cherie">Toph</span> a turn early. The kill on the same turn.</td></tr></tbody>
+    </table></div>
+    <p class="aside">Table dead by turn N. 20,000 simulated games per deck, three opponents at 40 life who do nothing, so the numbers are a ceiling, not a win rate. Prices: the cheapest printing of each card, Scryfall, 8 December 2026; basic lands not counted.</p>
+  </section>
+
+  <section id="copies">
+    <h2>How a deck with no lands plays five lands a turn</h2>
+    <div class="explain">
+      
+      <figure class="card"><button type="button" class="zoom" data-src="cards/toph-the-first-metalbender.jpg" data-name="Toph, the First Metalbender" aria-label="Enlarge Toph, the First Metalbender"><img loading="lazy" src="cards/toph-the-first-metalbender.jpg" alt="Toph, the First Metalbender" width="488" height="680"></button>
+<figcaption><span class="name">Toph, the First Metalbender</span><span class="usd">$1.30</span><span class="artist">Art: Eilene Cherie</span></figcaption></figure>
+      <div class="prose"><ol class="numlist"><li>Zero land cards in the ninety-nine. Instead, twenty-five spell-lands: double-faced cards like <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/shatterskull-smashing.jpg" data-name="Shatterskull Smashing" data-artist="Adam Paquette">Shatterskull Smashing</span>, a sorcery on the front and a land on the back. You only need about three of them as lands; the rest are spells.</li><li><span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/toph-the-first-metalbender.jpg" data-name="Toph, the First Metalbender" data-artist="Eilene Cherie">Toph</span> says nontoken artifacts you control are lands. They don't gain the ability to tap for mana: <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/sol-ring-frc-21.jpg" data-name="Sol Ring" data-artist="Titus Lunter">Sol Ring</span> still taps for its own two, <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/mishra-s-bauble.jpg" data-name="Mishra&#x27;s Bauble" data-artist="Chippy">Mishra's Bauble</span> taps for nothing.</li><li>Every artifact you cast enters as a land, so every one triggers landfall. One land a turn is a rule about playing lands, not about casting artifacts: a normal landfall deck gets one trigger a turn, this one gets one for every artifact it can afford.</li><li><span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/mishra-s-bauble.jpg" data-name="Mishra&#x27;s Bauble" data-artist="Chippy">Mishra's Bauble</span> and <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/ornithopter.jpg" data-name="Ornithopter" data-artist="Franz Vohwinkel">Ornithopter</span> cost zero, <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/sungrass-egg.jpg" data-name="Sungrass Egg" data-artist="David Martin">Sungrass Egg</span> one. The Eggs and Baubles draw a card on the way out, so every card you dig with was a landfall trigger, and it finds you the next one.</li><li>Then one payoff turns the triggers into a win: <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/scute-swarm-znr-203.jpg" data-name="Scute Swarm" data-artist="Alex Konstad">Scute Swarm</span>, <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/impact-tremors.jpg" data-name="Impact Tremors" data-artist="Lake Hurwitz">Impact Tremors</span>, <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/lotus-cobra-znr-193.jpg" data-name="Lotus Cobra" data-artist="Sam Rowan">Lotus Cobra</span>, <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/tunneling-geopede.jpg" data-name="Tunneling Geopede" data-artist="Tomasz Jedruszek">Tunneling Geopede</span>, <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/reckless-fireweaver.jpg" data-name="Reckless Fireweaver" data-artist="Deruchenko Alexander">Reckless Fireweaver</span>, <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/moraug-fury-of-akoum.jpg" data-name="Moraug, Fury of Akoum" data-artist="Rudy Siswanto">Moraug</span>.</li></ol>
+        <p class="aside" style="margin-top:10px">The bad news: your lands are artifacts now. Every artifact removal spell is land destruction, and a <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/vandalblast-cmm-267.jpg" data-name="Vandalblast" data-artist="Seb McKinnon">Vandalblast</span> is <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/armageddon.jpg" data-name="Armageddon" data-artist="Chris Rahn">Armageddon</span>. That's what <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/heroic-intervention-cmm-295.jpg" data-name="Heroic Intervention" data-artist="James Ryman">Heroic Intervention</span> is for. Hold it.</p></div>
+    </div>
+  </section>
+
+  
+  <section class="deck" id="budget">
+    <div class="deckhead">
+      <figure class="card"><button type="button" class="zoom" data-src="cards/toph-the-first-metalbender.jpg" data-name="Toph, the First Metalbender" aria-label="Enlarge Toph, the First Metalbender"><img loading="lazy" src="cards/toph-the-first-metalbender.jpg" alt="Toph, the First Metalbender" width="488" height="680"></button>
+<figcaption><span class="name">Toph, the First Metalbender</span><span class="usd">$1.30</span><span class="artist">Art: Eilene Cherie</span></figcaption></figure>
+      <div>
+        <span class="num">Deck 1</span> <span class="dots"><span class="dot R" title="R"></span><span class="dot G" title="G"></span><span class="dot W" title="W"></span></span>
+        <h2>The $136 deck</h2>
+        <p class="verdict">The one to build. <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/toph-the-first-metalbender.jpg" data-name="Toph, the First Metalbender" data-artist="Eilene Cherie">Toph</span> by turn four in two games out of three.</p>
+        <dl class="facts"><div><dt>Commander</dt><dd style="font-size:18px"><span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/toph-the-first-metalbender.jpg" data-name="Toph, the First Metalbender" data-artist="Eilene Cherie">Toph, the First Metalbender</span></dd></div><div><dt>Price</dt><dd>$139.36</dd></div>
+          <div><dt>Table dead by turn 9</dt><dd>27%</dd></div><div><dt>Table dead by turn 10</dt><dd>52%</dd></div><div><dt>Table dead by turn 12</dt><dd>84%</dd></div></dl>
+        <p class="aside" style="margin-top:6px"><span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/toph-the-first-metalbender.jpg" data-name="Toph, the First Metalbender" data-artist="Eilene Cherie">Toph</span> comes down by turn four in 67% of games, by turn six in 91%. At least one payoff by turn six: 77%.</p>
+      </div>
+    </div>
+    <div class="prose"><p>What to look for in your opening hand: one spell-land and two cards that make mana. That&#39;s a keep.</p><p>Do that, and <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/toph-the-first-metalbender.jpg" data-name="Toph, the First Metalbender" data-artist="Eilene Cherie">Toph</span> comes down by turn four in two games out of three. By turn six, nine out of ten.</p><p>From then on every artifact is a land, so every cheap artifact is a landfall trigger, and most of them draw you a card. You&#39;ll play five, six lands a turn.</p><p>Then you need just one payoff. Three games out of four, you have one by turn six. It doesn't have to be <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/scute-swarm-znr-203.jpg" data-name="Scute Swarm" data-artist="Alex Konstad">Scute Swarm</span>.</p><p>When the hand runs dry: <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/skullclamp-tdc-103.jpg" data-name="Skullclamp" data-artist="Igor Krstic">Skullclamp</span> on a one-one insect draws two, and <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/wheel-of-fortune.jpg" data-name="Wheel of Fortune" data-artist="John Matson">Wheel of Fortune</span> makes everyone discard their hand and draw seven. Yours was empty. Theirs wasn't.</p><p>And when it goes off, it goes off on everyone. Some games you make an army of insects. Some games every artifact you play shoots the whole table. And some games <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/moraug-fury-of-akoum.jpg" data-name="Moraug, Fury of Akoum" data-artist="Rudy Siswanto">Moraug</span> gives you another combat for every land, and you just keep attacking.</p></div>
+    
+    <h3 style="font-size:20px">The dream turn: Scute Swarm, Impact Tremors, Lotus Cobra</h3>
+    <div class="prose"><ol class="numlist walk"><li><span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/scute-swarm-znr-203.jpg" data-name="Scute Swarm" data-artist="Alex Konstad">Scute Swarm</span>, <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/impact-tremors.jpg" data-name="Impact Tremors" data-artist="Lake Hurwitz">Impact Tremors</span> and <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/lotus-cobra-znr-193.jpg" data-name="Lotus Cobra" data-artist="Sam Rowan">Lotus Cobra</span> are out, with six lands. <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/scute-swarm-znr-203.jpg" data-name="Scute Swarm" data-artist="Alex Konstad">Scute Swarm</span>: every landfall trigger makes a one-one insect; with six or more lands, a copy of <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/scute-swarm-znr-203.jpg" data-name="Scute Swarm" data-artist="Alex Konstad">Scute Swarm</span> instead, and every copy has the same text. <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/impact-tremors.jpg" data-name="Impact Tremors" data-artist="Lake Hurwitz">Impact Tremors</span>: every creature that enters deals one damage to each opponent.</li><li><span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/mishra-s-bauble.jpg" data-name="Mishra&#x27;s Bauble" data-artist="Chippy">Mishra's Bauble</span>. Free. It's a land: one landfall trigger, one <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/scute-swarm-znr-203.jpg" data-name="Scute Swarm" data-artist="Alex Konstad">Swarm</span>, one copy. And <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/lotus-cobra-znr-193.jpg" data-name="Lotus Cobra" data-artist="Sam Rowan">Cobra</span> adds a mana.</li><li><span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/urza-s-bauble.jpg" data-name="Urza&#x27;s Bauble" data-artist="Christopher Rush">Urza's Bauble</span>. Free. Two Swarms, two copies.</li><li><span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/sungrass-egg.jpg" data-name="Sungrass Egg" data-artist="David Martin">Sungrass Egg</span>, with <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/lotus-cobra-znr-193.jpg" data-name="Lotus Cobra" data-artist="Sam Rowan">Cobra</span>'s mana. Four.</li><li><span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/chromatic-star.jpg" data-name="Chromatic Star" data-artist="Daniel Ljunggren">Chromatic Star</span>. Eight.</li><li><span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/arcane-signet-frc-20.jpg" data-name="Arcane Signet" data-artist="Josu Solano">Arcane Signet</span>. Sixteen.</li><li>Five artifacts: thirty-one new Swarms, thirty-one damage to each opponent, and <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/lotus-cobra-znr-193.jpg" data-name="Lotus Cobra" data-artist="Sam Rowan">Cobra</span> paid for every one of them. Everyone's at nine. Next turn, thirty-two insects attack.</li></ol></div>
+    
+    
+    <h3 style="font-size:20px">Fair questions</h3>
+    <div class="faq"><div><p class="q">Isn&#39;t a spell-land a land card?</p><p>Not in your library or your hand: it&#39;s a sorcery, a creature or an instant until you play its back face as your land for the turn. Zero land cards in the deck, lands on the table anyway.</p></div><div><p class="q">Doesn't <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/toph-the-first-metalbender.jpg" data-name="Toph, the First Metalbender" data-artist="Eilene Cherie">Toph</span>'s earthbend matter?</p><p>Her other line turns one of your lands into a 2/2 every end step. Nice. Not the plan.</p></div><div><p class="q">What&#39;s the backup plan?</p><p>Infinite mana: <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/ley-weaver.jpg" data-name="Ley Weaver" data-artist="Livia Prima">Ley Weaver</span>, <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/sword-of-the-paruns.jpg" data-name="Sword of the Paruns" data-artist="Greg Hildebrandt">Sword of the Paruns</span> and two rocks. Under <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/toph-the-first-metalbender.jpg" data-name="Toph, the First Metalbender" data-artist="Eilene Cherie">Toph</span> your rocks are lands. Say <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/gilded-lotus-fdn-725.jpg" data-name="Gilded Lotus" data-artist="Volkan Baǵa">Gilded Lotus</span> and <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/sol-ring-frc-21.jpg" data-name="Sol Ring" data-artist="Titus Lunter">Sol Ring</span>: tap them for five. <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/ley-weaver.jpg" data-name="Ley Weaver" data-artist="Livia Prima">Ley Weaver</span> untaps two target lands: those two, tap them again, five more. <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/sword-of-the-paruns.jpg" data-name="Sword of the Paruns" data-artist="Greg Hildebrandt">Sword of the Paruns</span> on the <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/ley-weaver.jpg" data-name="Ley Weaver" data-artist="Livia Prima">Weaver</span>: three mana, untap the <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/ley-weaver.jpg" data-name="Ley Weaver" data-artist="Livia Prima">Weaver</span>. Five in, three out, two up every loop. Then <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/walking-ballista.jpg" data-name="Walking Ballista" data-artist="Daniel Ljunggren">Walking Ballista</span>: a hundred and twenty counters is forty at each opponent. The <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/ley-weaver.jpg" data-name="Ley Weaver" data-artist="Livia Prima">Weaver</span> has to sit a turn before it can tap.</p></div><div><p class="q">What stops it?</p><p>Artifact removal is land destruction here, and <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/vandalblast-cmm-267.jpg" data-name="Vandalblast" data-artist="Seb McKinnon">Vandalblast</span> takes all of it. Hold <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/heroic-intervention-cmm-295.jpg" data-name="Heroic Intervention" data-artist="James Ryman">Heroic Intervention</span>.</p></div></div>
+    
+    
+    
+    <h3 style="font-size:20px">Key cards</h3>
+    <div class="keys"><div class="key"><figure class="card"><button type="button" class="zoom" data-src="cards/toph-the-first-metalbender.jpg" data-name="Toph, the First Metalbender" aria-label="Enlarge Toph, the First Metalbender"><img loading="lazy" src="cards/toph-the-first-metalbender.jpg" alt="Toph, the First Metalbender" width="488" height="680"></button>
+<figcaption><span class="name">Toph, the First Metalbender</span><span class="usd">$1.30</span><span class="artist">Art: Eilene Cherie</span></figcaption></figure><div><h3>Toph, the First Metalbender</h3><p>The commander. Every nontoken artifact you control is a land.</p><p class="artist">Art: Eilene Cherie</p></div></div><div class="key"><figure class="card"><button type="button" class="zoom" data-src="cards/shatterskull-smashing.jpg" data-name="Shatterskull Smashing" aria-label="Enlarge Shatterskull Smashing"><img loading="lazy" src="cards/shatterskull-smashing.jpg" alt="Shatterskull Smashing" width="488" height="680"></button>
+<figcaption><span class="name">Shatterskull Smashing</span><span class="usd">$6.27</span><span class="artist">Art: Adam Paquette</span></figcaption></figure><div><h3>Shatterskull Smashing</h3><p>One of twenty-five spell-lands: a sorcery on the front, a land on the back.</p><p class="artist">Art: Adam Paquette</p></div></div><div class="key"><figure class="card"><button type="button" class="zoom" data-src="cards/scute-swarm-znr-203.jpg" data-name="Scute Swarm" aria-label="Enlarge Scute Swarm"><img loading="lazy" src="cards/scute-swarm-znr-203.jpg" alt="Scute Swarm" width="488" height="680"></button>
+<figcaption><span class="name">Scute Swarm</span><span class="usd">$3.71</span><span class="artist">Art: Alex Konstad</span></figcaption></figure><div><h3>Scute Swarm</h3><p>Every landfall trigger makes an insect, and with six lands a copy of itself.</p><p class="artist">Art: Alex Konstad</p></div></div><div class="key"><figure class="card"><button type="button" class="zoom" data-src="cards/lotus-cobra-znr-193.jpg" data-name="Lotus Cobra" aria-label="Enlarge Lotus Cobra"><img loading="lazy" src="cards/lotus-cobra-znr-193.jpg" alt="Lotus Cobra" width="488" height="680"></button>
+<figcaption><span class="name">Lotus Cobra</span><span class="usd">$3.19</span><span class="artist">Art: Sam Rowan</span></figcaption></figure><div><h3>Lotus Cobra</h3><p>One mana per landfall trigger, so a free artifact now pays you.</p><p class="artist">Art: Sam Rowan</p></div></div><div class="key"><figure class="card"><button type="button" class="zoom" data-src="cards/impact-tremors.jpg" data-name="Impact Tremors" aria-label="Enlarge Impact Tremors"><img loading="lazy" src="cards/impact-tremors.jpg" alt="Impact Tremors" width="488" height="680"></button>
+<figcaption><span class="name">Impact Tremors</span><span class="usd">$2.05</span><span class="artist">Art: Lake Hurwitz</span></figcaption></figure><div><h3>Impact Tremors</h3><p>Every creature that enters deals one damage to each opponent.</p><p class="artist">Art: Lake Hurwitz</p></div></div><div class="key"><figure class="card"><button type="button" class="zoom" data-src="cards/reckless-fireweaver.jpg" data-name="Reckless Fireweaver" aria-label="Enlarge Reckless Fireweaver"><img loading="lazy" src="cards/reckless-fireweaver.jpg" alt="Reckless Fireweaver" width="488" height="680"></button>
+<figcaption><span class="name">Reckless Fireweaver</span><span class="usd">$0.50</span><span class="artist">Art: Deruchenko Alexander</span></figcaption></figure><div><h3>Reckless Fireweaver</h3><p>One damage to each opponent every time an artifact enters.</p><p class="artist">Art: Deruchenko Alexander</p></div></div><div class="key"><figure class="card"><button type="button" class="zoom" data-src="cards/moraug-fury-of-akoum.jpg" data-name="Moraug, Fury of Akoum" aria-label="Enlarge Moraug, Fury of Akoum"><img loading="lazy" src="cards/moraug-fury-of-akoum.jpg" alt="Moraug, Fury of Akoum" width="488" height="680"></button>
+<figcaption><span class="name">Moraug, Fury of Akoum</span><span class="usd">$2.78</span><span class="artist">Art: Rudy Siswanto</span></figcaption></figure><div><h3>Moraug, Fury of Akoum</h3><p>Every landfall trigger in your main phase is another combat.</p><p class="artist">Art: Rudy Siswanto</p></div></div><div class="key"><figure class="card"><button type="button" class="zoom" data-src="cards/skullclamp-tdc-103.jpg" data-name="Skullclamp" aria-label="Enlarge Skullclamp"><img loading="lazy" src="cards/skullclamp-tdc-103.jpg" alt="Skullclamp" width="488" height="680"></button>
+<figcaption><span class="name">Skullclamp</span><span class="usd">$4.71</span><span class="artist">Art: Igor Krstic</span></figcaption></figure><div><h3>Skullclamp</h3><p>On a one-one insect: the insect dies, draw two.</p><p class="artist">Art: Igor Krstic</p></div></div><div class="key"><figure class="card"><button type="button" class="zoom" data-src="cards/wheel-of-fortune.jpg" data-name="Wheel of Fortune" aria-label="Enlarge Wheel of Fortune"><img loading="lazy" src="cards/wheel-of-fortune.jpg" alt="Wheel of Fortune" width="488" height="680"></button>
+<figcaption><span class="name">Wheel of Fortune</span><span class="usd">$1.72</span><span class="artist">Art: John Matson</span></figcaption></figure><div><h3>Wheel of Fortune</h3><p>Everyone discards their hand and draws seven. Yours was empty.</p><p class="artist">Art: John Matson</p></div></div></div>
+    
+    
+    <div class="h2row" style="margin-top:10px"><h2>The full list</h2><span class="count">100 cards · 0 lands · $139.36</span></div>
+    <div class="listacts"><button type="button" class="btn line copy" data-target="list-budget">Copy the 100 cards</button><span class="copied" aria-live="polite"></span></div>
+    <textarea id="list-budget" hidden>1 Toph, the First Metalbender
+1 Akoum Warrior
+1 Bridgeworks Battle
+1 Disciple of Freyalise
+1 Emeria&#39;s Call
+1 Kabira Takedown
+1 Kazandu Mammoth
+1 Kazuul&#39;s Fury
+1 Khalni Ambush
+1 Legion Leadership
+1 Makindi Stampede
+1 Ondu Inversion
+1 Pinnacle Monk
+1 Razorgrass Ambush
+1 Sejiri Shelter
+1 Shatterskull Smashing
+1 Skyclave Cleric
+1 Song-Mad Treachery
+1 Spikefield Hazard
+1 Strength of the Harvest
+1 Stump Stomp
+1 Sundering Eruption
+1 Tangled Florahedron
+1 Turntimber Symbiosis
+1 Vastwood Fortification
+1 Witch Enchanter
+1 Elvish Spirit Guide
+1 Mox Tantalite
+1 Avacyn&#39;s Pilgrim
+1 Birds of Paradise
+1 Elvish Mystic
+1 Fyndhorn Elves
+1 Llanowar Elves
+1 Ornithopter of Paradise
+1 Paradise Druid
+1 Wall of Roots
+1 Arcane Signet
+1 Boros Signet
+1 Chromatic Lantern
+1 Coalition Relic
+1 Coldsteel Heart
+1 Commander&#39;s Sphere
+1 Everflowing Chalice
+1 Fellwar Stone
+1 Gilded Lotus
+1 Gruul Signet
+1 Hedron Archive
+1 Mind Stone
+1 Prismatic Lens
+1 Selesnya Signet
+1 Serum Powder
+1 Sol Ring
+1 Springleaf Drum
+1 Talisman of Conviction
+1 Talisman of Impulse
+1 Talisman of Unity
+1 Worn Powerstone
+1 Tinder Wall
+1 Chromatic Sphere
+1 Chromatic Star
+1 Guild Globe
+1 Ichor Wellspring
+1 Mishra&#39;s Bauble
+1 Mossfire Egg
+1 Ornithopter
+1 Prophetic Prism
+1 Sungrass Egg
+1 Urza&#39;s Bauble
+1 Avenger of Zendikar
+1 Bumi, Unleashed
+1 Esika&#39;s Chariot
+1 Felidar Retreat
+1 Impact Tremors
+1 Lotus Cobra
+1 Moraug, Fury of Akoum
+1 Omnath, Locus of Rage
+1 Rampaging Baloths
+1 Reckless Fireweaver
+1 Retreat to Kazandu
+1 Scute Swarm
+1 Seer&#39;s Sundial
+1 Tireless Tracker
+1 Tunneling Geopede
+1 Valakut Exploration
+1 Harmonize
+1 Lightning Greaves
+1 Magus of the Wheel
+1 Reforge the Soul
+1 Return of the Wildspeaker
+1 Skullclamp
+1 Walking Ballista
+1 Wheel of Fortune
+1 Ley Weaver
+1 Sword of the Paruns
+1 Beast Within
+1 Chaos Warp
+1 Generous Gift
+1 Heroic Intervention
+1 Path to Exile
+1 Swords to Plowshares</textarea>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Commander <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(1)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/toph-the-first-metalbender.jpg" data-name="Toph, the First Metalbender" aria-label="Enlarge Toph, the First Metalbender"><img loading="lazy" src="cards/toph-the-first-metalbender.jpg" alt="Toph, the First Metalbender" width="488" height="680"></button>
+<figcaption><span class="name">Toph, the First Metalbender</span><span class="usd">$1.30</span><span class="artist">Art: Eilene Cherie</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Spell//land cards: zero land cards, played as their land backs <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(25)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/akoum-warrior.jpg" data-name="Akoum Warrior" aria-label="Enlarge Akoum Warrior"><img loading="lazy" src="cards/akoum-warrior.jpg" alt="Akoum Warrior" width="488" height="680"></button>
+<figcaption><span class="name">Akoum Warrior</span><span class="usd">$0.25</span><span class="artist">Art: Karl Kopinski</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/bridgeworks-battle.jpg" data-name="Bridgeworks Battle" aria-label="Enlarge Bridgeworks Battle"><img loading="lazy" src="cards/bridgeworks-battle.jpg" alt="Bridgeworks Battle" width="488" height="680"></button>
+<figcaption><span class="name">Bridgeworks Battle</span><span class="usd">$0.99</span><span class="artist">Art: Ron Spears</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/disciple-of-freyalise.jpg" data-name="Disciple of Freyalise" aria-label="Enlarge Disciple of Freyalise"><img loading="lazy" src="cards/disciple-of-freyalise.jpg" alt="Disciple of Freyalise" width="488" height="680"></button>
+<figcaption><span class="name">Disciple of Freyalise</span><span class="usd">$2.95</span><span class="artist">Art: Valera Lutfullina</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/emeria-s-call.jpg" data-name="Emeria&#39;s Call" aria-label="Enlarge Emeria&#39;s Call"><img loading="lazy" src="cards/emeria-s-call.jpg" alt="Emeria&#39;s Call" width="488" height="680"></button>
+<figcaption><span class="name">Emeria&#39;s Call</span><span class="usd">$4.27</span><span class="artist">Art: Matt Stewart</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/kabira-takedown.jpg" data-name="Kabira Takedown" aria-label="Enlarge Kabira Takedown"><img loading="lazy" src="cards/kabira-takedown.jpg" alt="Kabira Takedown" width="488" height="680"></button>
+<figcaption><span class="name">Kabira Takedown</span><span class="usd">$0.30</span><span class="artist">Art: Randy Vargas</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/kazandu-mammoth.jpg" data-name="Kazandu Mammoth" aria-label="Enlarge Kazandu Mammoth"><img loading="lazy" src="cards/kazandu-mammoth.jpg" alt="Kazandu Mammoth" width="488" height="680"></button>
+<figcaption><span class="name">Kazandu Mammoth</span><span class="usd">$0.26</span><span class="artist">Art: Grzegorz Rutkowski</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/kazuul-s-fury.jpg" data-name="Kazuul&#39;s Fury" aria-label="Enlarge Kazuul&#39;s Fury"><img loading="lazy" src="cards/kazuul-s-fury.jpg" alt="Kazuul&#39;s Fury" width="488" height="680"></button>
+<figcaption><span class="name">Kazuul&#39;s Fury</span><span class="usd">$0.67</span><span class="artist">Art: Karl Kopinski</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/khalni-ambush.jpg" data-name="Khalni Ambush" aria-label="Enlarge Khalni Ambush"><img loading="lazy" src="cards/khalni-ambush.jpg" alt="Khalni Ambush" width="488" height="680"></button>
+<figcaption><span class="name">Khalni Ambush</span><span class="usd">$0.42</span><span class="artist">Art: Grzegorz Rutkowski</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/legion-leadership.jpg" data-name="Legion Leadership" aria-label="Enlarge Legion Leadership"><img loading="lazy" src="cards/legion-leadership.jpg" alt="Legion Leadership" width="488" height="680"></button>
+<figcaption><span class="name">Legion Leadership</span><span class="usd">$0.46</span><span class="artist">Art: Ryan Valle</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/makindi-stampede.jpg" data-name="Makindi Stampede" aria-label="Enlarge Makindi Stampede"><img loading="lazy" src="cards/makindi-stampede.jpg" alt="Makindi Stampede" width="488" height="680"></button>
+<figcaption><span class="name">Makindi Stampede</span><span class="usd">$0.24</span><span class="artist">Art: Tomasz Jedruszek</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/ondu-inversion.jpg" data-name="Ondu Inversion" aria-label="Enlarge Ondu Inversion"><img loading="lazy" src="cards/ondu-inversion.jpg" alt="Ondu Inversion" width="488" height="680"></button>
+<figcaption><span class="name">Ondu Inversion</span><span class="usd">$0.90</span><span class="artist">Art: James Paick</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/pinnacle-monk.jpg" data-name="Pinnacle Monk" aria-label="Enlarge Pinnacle Monk"><img loading="lazy" src="cards/pinnacle-monk.jpg" alt="Pinnacle Monk" width="488" height="680"></button>
+<figcaption><span class="name">Pinnacle Monk</span><span class="usd">$1.37</span><span class="artist">Art: Jason A. Engle</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/razorgrass-ambush.jpg" data-name="Razorgrass Ambush" aria-label="Enlarge Razorgrass Ambush"><img loading="lazy" src="cards/razorgrass-ambush.jpg" alt="Razorgrass Ambush" width="488" height="680"></button>
+<figcaption><span class="name">Razorgrass Ambush</span><span class="usd">$0.31</span><span class="artist">Art: Cristi Balanescu</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/sejiri-shelter.jpg" data-name="Sejiri Shelter" aria-label="Enlarge Sejiri Shelter"><img loading="lazy" src="cards/sejiri-shelter.jpg" alt="Sejiri Shelter" width="488" height="680"></button>
+<figcaption><span class="name">Sejiri Shelter</span><span class="usd">$2.12</span><span class="artist">Art: Darek Zabrocki</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/shatterskull-smashing.jpg" data-name="Shatterskull Smashing" aria-label="Enlarge Shatterskull Smashing"><img loading="lazy" src="cards/shatterskull-smashing.jpg" alt="Shatterskull Smashing" width="488" height="680"></button>
+<figcaption><span class="name">Shatterskull Smashing</span><span class="usd">$6.27</span><span class="artist">Art: Adam Paquette</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/skyclave-cleric.jpg" data-name="Skyclave Cleric" aria-label="Enlarge Skyclave Cleric"><img loading="lazy" src="cards/skyclave-cleric.jpg" alt="Skyclave Cleric" width="488" height="680"></button>
+<figcaption><span class="name">Skyclave Cleric</span><span class="usd">$0.20</span><span class="artist">Art: Johannes Voss</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/song-mad-treachery.jpg" data-name="Song-Mad Treachery" aria-label="Enlarge Song-Mad Treachery"><img loading="lazy" src="cards/song-mad-treachery.jpg" alt="Song-Mad Treachery" width="488" height="680"></button>
+<figcaption><span class="name">Song-Mad Treachery</span><span class="usd">$0.16</span><span class="artist">Art: Zoltan Boros</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/spikefield-hazard.jpg" data-name="Spikefield Hazard" aria-label="Enlarge Spikefield Hazard"><img loading="lazy" src="cards/spikefield-hazard.jpg" alt="Spikefield Hazard" width="488" height="680"></button>
+<figcaption><span class="name">Spikefield Hazard</span><span class="usd">$0.39</span><span class="artist">Art: Tomasz Jedruszek</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/strength-of-the-harvest.jpg" data-name="Strength of the Harvest" aria-label="Enlarge Strength of the Harvest"><img loading="lazy" src="cards/strength-of-the-harvest.jpg" alt="Strength of the Harvest" width="488" height="680"></button>
+<figcaption><span class="name">Strength of the Harvest</span><span class="usd">$0.31</span><span class="artist">Art: Paolo Parente</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/stump-stomp.jpg" data-name="Stump Stomp" aria-label="Enlarge Stump Stomp"><img loading="lazy" src="cards/stump-stomp.jpg" alt="Stump Stomp" width="488" height="680"></button>
+<figcaption><span class="name">Stump Stomp</span><span class="usd">$0.39</span><span class="artist">Art: Volkan Baǵa</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/sundering-eruption.jpg" data-name="Sundering Eruption" aria-label="Enlarge Sundering Eruption"><img loading="lazy" src="cards/sundering-eruption.jpg" alt="Sundering Eruption" width="488" height="680"></button>
+<figcaption><span class="name">Sundering Eruption</span><span class="usd">$1.15</span><span class="artist">Art: Yohann Schepacz</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/tangled-florahedron.jpg" data-name="Tangled Florahedron" aria-label="Enlarge Tangled Florahedron"><img loading="lazy" src="cards/tangled-florahedron.jpg" alt="Tangled Florahedron" width="488" height="680"></button>
+<figcaption><span class="name">Tangled Florahedron</span><span class="usd">$0.37</span><span class="artist">Art: Randy Vargas</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/turntimber-symbiosis.jpg" data-name="Turntimber Symbiosis" aria-label="Enlarge Turntimber Symbiosis"><img loading="lazy" src="cards/turntimber-symbiosis.jpg" alt="Turntimber Symbiosis" width="488" height="680"></button>
+<figcaption><span class="name">Turntimber Symbiosis</span><span class="usd">$3.76</span><span class="artist">Art: Randy Vargas</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/vastwood-fortification.jpg" data-name="Vastwood Fortification" aria-label="Enlarge Vastwood Fortification"><img loading="lazy" src="cards/vastwood-fortification.jpg" alt="Vastwood Fortification" width="488" height="680"></button>
+<figcaption><span class="name">Vastwood Fortification</span><span class="usd">$0.23</span><span class="artist">Art: Sidharth Chaturvedi</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/witch-enchanter.jpg" data-name="Witch Enchanter" aria-label="Enlarge Witch Enchanter"><img loading="lazy" src="cards/witch-enchanter.jpg" alt="Witch Enchanter" width="488" height="680"></button>
+<figcaption><span class="name">Witch Enchanter</span><span class="usd">$4.48</span><span class="artist">Art: Tyler Walpole</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Free mana <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(2)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/elvish-spirit-guide.jpg" data-name="Elvish Spirit Guide" aria-label="Enlarge Elvish Spirit Guide"><img loading="lazy" src="cards/elvish-spirit-guide.jpg" alt="Elvish Spirit Guide" width="488" height="680"></button>
+<figcaption><span class="name">Elvish Spirit Guide</span><span class="usd">$2.45</span><span class="artist">Art: Anna Steinbauer</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/mox-tantalite.jpg" data-name="Mox Tantalite" aria-label="Enlarge Mox Tantalite"><img loading="lazy" src="cards/mox-tantalite.jpg" alt="Mox Tantalite" width="488" height="680"></button>
+<figcaption><span class="name">Mox Tantalite</span><span class="usd">$7.30</span><span class="artist">Art: Ryan Pancoast</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Mana creatures <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(8)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/avacyn-s-pilgrim.jpg" data-name="Avacyn&#39;s Pilgrim" aria-label="Enlarge Avacyn&#39;s Pilgrim"><img loading="lazy" src="cards/avacyn-s-pilgrim.jpg" alt="Avacyn&#39;s Pilgrim" width="488" height="680"></button>
+<figcaption><span class="name">Avacyn&#39;s Pilgrim</span><span class="usd">$0.54</span><span class="artist">Art: Jana Schirmer &amp; Johannes Voss</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/birds-of-paradise-fdc-191.jpg" data-name="Birds of Paradise" aria-label="Enlarge Birds of Paradise"><img loading="lazy" src="cards/birds-of-paradise-fdc-191.jpg" alt="Birds of Paradise" width="488" height="680"></button>
+<figcaption><span class="name">Birds of Paradise</span><span class="usd">$8.94</span><span class="artist">Art: Marcelo Vignali</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/elvish-mystic-fdc-202.jpg" data-name="Elvish Mystic" aria-label="Enlarge Elvish Mystic"><img loading="lazy" src="cards/elvish-mystic-fdc-202.jpg" alt="Elvish Mystic" width="488" height="680"></button>
+<figcaption><span class="name">Elvish Mystic</span><span class="usd">$0.40</span><span class="artist">Art: Wesley Burt</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/fyndhorn-elves.jpg" data-name="Fyndhorn Elves" aria-label="Enlarge Fyndhorn Elves"><img loading="lazy" src="cards/fyndhorn-elves.jpg" alt="Fyndhorn Elves" width="488" height="680"></button>
+<figcaption><span class="name">Fyndhorn Elves</span><span class="usd">$1.35</span><span class="artist">Art: Igor Kieryluk</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/llanowar-elves.jpg" data-name="Llanowar Elves" aria-label="Enlarge Llanowar Elves"><img loading="lazy" src="cards/llanowar-elves.jpg" alt="Llanowar Elves" width="488" height="680"></button>
+<figcaption><span class="name">Llanowar Elves</span><span class="usd">$0.28</span><span class="artist">Art: Kev Walker</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/ornithopter-of-paradise.jpg" data-name="Ornithopter of Paradise" aria-label="Enlarge Ornithopter of Paradise"><img loading="lazy" src="cards/ornithopter-of-paradise.jpg" alt="Ornithopter of Paradise" width="488" height="680"></button>
+<figcaption><span class="name">Ornithopter of Paradise</span><span class="usd">$0.59</span><span class="artist">Art: Leon Tukker</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/paradise-druid.jpg" data-name="Paradise Druid" aria-label="Enlarge Paradise Druid"><img loading="lazy" src="cards/paradise-druid.jpg" alt="Paradise Druid" width="488" height="680"></button>
+<figcaption><span class="name">Paradise Druid</span><span class="usd">$0.15</span><span class="artist">Art: Alex Dos Diaz</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/wall-of-roots.jpg" data-name="Wall of Roots" aria-label="Enlarge Wall of Roots"><img loading="lazy" src="cards/wall-of-roots.jpg" alt="Wall of Roots" width="488" height="680"></button>
+<figcaption><span class="name">Wall of Roots</span><span class="usd">$0.36</span><span class="artist">Art: Matt Stewart</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Rocks <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(21)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/arcane-signet-frc-20.jpg" data-name="Arcane Signet" aria-label="Enlarge Arcane Signet"><img loading="lazy" src="cards/arcane-signet-frc-20.jpg" alt="Arcane Signet" width="488" height="680"></button>
+<figcaption><span class="name">Arcane Signet</span><span class="usd">$0.49</span><span class="artist">Art: Josu Solano</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/boros-signet.jpg" data-name="Boros Signet" aria-label="Enlarge Boros Signet"><img loading="lazy" src="cards/boros-signet.jpg" alt="Boros Signet" width="488" height="680"></button>
+<figcaption><span class="name">Boros Signet</span><span class="usd">$0.76</span><span class="artist">Art: Ron Spears</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/chromatic-lantern.jpg" data-name="Chromatic Lantern" aria-label="Enlarge Chromatic Lantern"><img loading="lazy" src="cards/chromatic-lantern.jpg" alt="Chromatic Lantern" width="488" height="680"></button>
+<figcaption><span class="name">Chromatic Lantern</span><span class="usd">$0.55</span><span class="artist">Art: Jung Park</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/coalition-relic.jpg" data-name="Coalition Relic" aria-label="Enlarge Coalition Relic"><img loading="lazy" src="cards/coalition-relic.jpg" alt="Coalition Relic" width="488" height="680"></button>
+<figcaption><span class="name">Coalition Relic</span><span class="usd">$0.45</span><span class="artist">Art: Donato Giancola</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/coldsteel-heart.jpg" data-name="Coldsteel Heart" aria-label="Enlarge Coldsteel Heart"><img loading="lazy" src="cards/coldsteel-heart.jpg" alt="Coldsteel Heart" width="488" height="680"></button>
+<figcaption><span class="name">Coldsteel Heart</span><span class="usd">$1.03</span><span class="artist">Art: Mark Romanoski</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/commander-s-sphere-fdc-250.jpg" data-name="Commander&#39;s Sphere" aria-label="Enlarge Commander&#39;s Sphere"><img loading="lazy" src="cards/commander-s-sphere-fdc-250.jpg" alt="Commander&#39;s Sphere" width="488" height="680"></button>
+<figcaption><span class="name">Commander&#39;s Sphere</span><span class="usd">$0.31</span><span class="artist">Art: Ryan Alexander Lee</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/everflowing-chalice-m3c-291.jpg" data-name="Everflowing Chalice" aria-label="Enlarge Everflowing Chalice"><img loading="lazy" src="cards/everflowing-chalice-m3c-291.jpg" alt="Everflowing Chalice" width="488" height="680"></button>
+<figcaption><span class="name">Everflowing Chalice</span><span class="usd">$0.31</span><span class="artist">Art: Steve Argyle</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/fellwar-stone.jpg" data-name="Fellwar Stone" aria-label="Enlarge Fellwar Stone"><img loading="lazy" src="cards/fellwar-stone.jpg" alt="Fellwar Stone" width="488" height="680"></button>
+<figcaption><span class="name">Fellwar Stone</span><span class="usd">$0.89</span><span class="artist">Art: John Avon</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/gilded-lotus-fdn-725.jpg" data-name="Gilded Lotus" aria-label="Enlarge Gilded Lotus"><img loading="lazy" src="cards/gilded-lotus-fdn-725.jpg" alt="Gilded Lotus" width="488" height="680"></button>
+<figcaption><span class="name">Gilded Lotus</span><span class="usd">$0.75</span><span class="artist">Art: Volkan Baǵa</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/gruul-signet.jpg" data-name="Gruul Signet" aria-label="Enlarge Gruul Signet"><img loading="lazy" src="cards/gruul-signet.jpg" alt="Gruul Signet" width="488" height="680"></button>
+<figcaption><span class="name">Gruul Signet</span><span class="usd">$0.46</span><span class="artist">Art: Efrem Palacios</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/hedron-archive-fdc-262.jpg" data-name="Hedron Archive" aria-label="Enlarge Hedron Archive"><img loading="lazy" src="cards/hedron-archive-fdc-262.jpg" alt="Hedron Archive" width="488" height="680"></button>
+<figcaption><span class="name">Hedron Archive</span><span class="usd">$0.29</span><span class="artist">Art: Craig J Spearing</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/mind-stone-fdc-271.jpg" data-name="Mind Stone" aria-label="Enlarge Mind Stone"><img loading="lazy" src="cards/mind-stone-fdc-271.jpg" alt="Mind Stone" width="488" height="680"></button>
+<figcaption><span class="name">Mind Stone</span><span class="usd">$0.31</span><span class="artist">Art: Adam Rex</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/prismatic-lens.jpg" data-name="Prismatic Lens" aria-label="Enlarge Prismatic Lens"><img loading="lazy" src="cards/prismatic-lens.jpg" alt="Prismatic Lens" width="488" height="680"></button>
+<figcaption><span class="name">Prismatic Lens</span><span class="usd">$0.41</span><span class="artist">Art: Alan Pollack</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/selesnya-signet.jpg" data-name="Selesnya Signet" aria-label="Enlarge Selesnya Signet"><img loading="lazy" src="cards/selesnya-signet.jpg" alt="Selesnya Signet" width="488" height="680"></button>
+<figcaption><span class="name">Selesnya Signet</span><span class="usd">$0.41</span><span class="artist">Art: Greg Hildebrandt</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/serum-powder.jpg" data-name="Serum Powder" aria-label="Enlarge Serum Powder"><img loading="lazy" src="cards/serum-powder.jpg" alt="Serum Powder" width="488" height="680"></button>
+<figcaption><span class="name">Serum Powder</span><span class="usd">$0.68</span><span class="artist">Art: Matt Thompson</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/sol-ring-frc-21.jpg" data-name="Sol Ring" aria-label="Enlarge Sol Ring"><img loading="lazy" src="cards/sol-ring-frc-21.jpg" alt="Sol Ring" width="488" height="680"></button>
+<figcaption><span class="name">Sol Ring</span><span class="usd">$1.14</span><span class="artist">Art: Titus Lunter</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/springleaf-drum.jpg" data-name="Springleaf Drum" aria-label="Enlarge Springleaf Drum"><img loading="lazy" src="cards/springleaf-drum.jpg" alt="Springleaf Drum" width="488" height="680"></button>
+<figcaption><span class="name">Springleaf Drum</span><span class="usd">$0.33</span><span class="artist">Art: Cory Godbey</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/talisman-of-conviction-m3c-307.jpg" data-name="Talisman of Conviction" aria-label="Enlarge Talisman of Conviction"><img loading="lazy" src="cards/talisman-of-conviction-m3c-307.jpg" alt="Talisman of Conviction" width="488" height="680"></button>
+<figcaption><span class="name">Talisman of Conviction</span><span class="usd">$0.31</span><span class="artist">Art: Lindsey Look</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/talisman-of-impulse.jpg" data-name="Talisman of Impulse" aria-label="Enlarge Talisman of Impulse"><img loading="lazy" src="cards/talisman-of-impulse.jpg" alt="Talisman of Impulse" width="488" height="680"></button>
+<figcaption><span class="name">Talisman of Impulse</span><span class="usd">$0.42</span><span class="artist">Art: Mike Dringenberg</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/talisman-of-unity.jpg" data-name="Talisman of Unity" aria-label="Enlarge Talisman of Unity"><img loading="lazy" src="cards/talisman-of-unity.jpg" alt="Talisman of Unity" width="488" height="680"></button>
+<figcaption><span class="name">Talisman of Unity</span><span class="usd">$1.56</span><span class="artist">Art: Mike Dringenberg</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/worn-powerstone.jpg" data-name="Worn Powerstone" aria-label="Enlarge Worn Powerstone"><img loading="lazy" src="cards/worn-powerstone.jpg" alt="Worn Powerstone" width="488" height="680"></button>
+<figcaption><span class="name">Worn Powerstone</span><span class="usd">$0.37</span><span class="artist">Art: Henry G. Higginbotham</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Rituals <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(1)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/tinder-wall.jpg" data-name="Tinder Wall" aria-label="Enlarge Tinder Wall"><img loading="lazy" src="cards/tinder-wall.jpg" alt="Tinder Wall" width="488" height="680"></button>
+<figcaption><span class="name">Tinder Wall</span><span class="usd">$0.81</span><span class="artist">Art: Rick Emond</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Artifacts that draw or cost nothing: each one a land under Toph <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(10)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/chromatic-sphere.jpg" data-name="Chromatic Sphere" aria-label="Enlarge Chromatic Sphere"><img loading="lazy" src="cards/chromatic-sphere.jpg" alt="Chromatic Sphere" width="488" height="680"></button>
+<figcaption><span class="name">Chromatic Sphere</span><span class="usd">$0.35</span><span class="artist">Art: Brian Snõddy</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/chromatic-star.jpg" data-name="Chromatic Star" aria-label="Enlarge Chromatic Star"><img loading="lazy" src="cards/chromatic-star.jpg" alt="Chromatic Star" width="488" height="680"></button>
+<figcaption><span class="name">Chromatic Star</span><span class="usd">$0.29</span><span class="artist">Art: Daniel Ljunggren</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/guild-globe.jpg" data-name="Guild Globe" aria-label="Enlarge Guild Globe"><img loading="lazy" src="cards/guild-globe.jpg" alt="Guild Globe" width="488" height="680"></button>
+<figcaption><span class="name">Guild Globe</span><span class="usd">$0.10</span><span class="artist">Art: Daniel Ljunggren</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/ichor-wellspring.jpg" data-name="Ichor Wellspring" aria-label="Enlarge Ichor Wellspring"><img loading="lazy" src="cards/ichor-wellspring.jpg" alt="Ichor Wellspring" width="488" height="680"></button>
+<figcaption><span class="name">Ichor Wellspring</span><span class="usd">$0.63</span><span class="artist">Art: Steven Belledin</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/mishra-s-bauble.jpg" data-name="Mishra&#39;s Bauble" aria-label="Enlarge Mishra&#39;s Bauble"><img loading="lazy" src="cards/mishra-s-bauble.jpg" alt="Mishra&#39;s Bauble" width="488" height="680"></button>
+<figcaption><span class="name">Mishra&#39;s Bauble</span><span class="usd">$1.72</span><span class="artist">Art: Chippy</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/mossfire-egg.jpg" data-name="Mossfire Egg" aria-label="Enlarge Mossfire Egg"><img loading="lazy" src="cards/mossfire-egg.jpg" alt="Mossfire Egg" width="488" height="680"></button>
+<figcaption><span class="name">Mossfire Egg</span><span class="usd">$0.31</span><span class="artist">Art: David Martin</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/ornithopter.jpg" data-name="Ornithopter" aria-label="Enlarge Ornithopter"><img loading="lazy" src="cards/ornithopter.jpg" alt="Ornithopter" width="488" height="680"></button>
+<figcaption><span class="name">Ornithopter</span><span class="usd">$0.35</span><span class="artist">Art: Franz Vohwinkel</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/prophetic-prism.jpg" data-name="Prophetic Prism" aria-label="Enlarge Prophetic Prism"><img loading="lazy" src="cards/prophetic-prism.jpg" alt="Prophetic Prism" width="488" height="680"></button>
+<figcaption><span class="name">Prophetic Prism</span><span class="usd">$0.33</span><span class="artist">Art: John Avon</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/sungrass-egg.jpg" data-name="Sungrass Egg" aria-label="Enlarge Sungrass Egg"><img loading="lazy" src="cards/sungrass-egg.jpg" alt="Sungrass Egg" width="488" height="680"></button>
+<figcaption><span class="name">Sungrass Egg</span><span class="usd">$0.29</span><span class="artist">Art: David Martin</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/urza-s-bauble.jpg" data-name="Urza&#39;s Bauble" aria-label="Enlarge Urza&#39;s Bauble"><img loading="lazy" src="cards/urza-s-bauble.jpg" alt="Urza&#39;s Bauble" width="488" height="680"></button>
+<figcaption><span class="name">Urza&#39;s Bauble</span><span class="usd">$3.13</span><span class="artist">Art: Christopher Rush</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Landfall payoffs: every artifact is a land <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(16)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/avenger-of-zendikar.jpg" data-name="Avenger of Zendikar" aria-label="Enlarge Avenger of Zendikar"><img loading="lazy" src="cards/avenger-of-zendikar.jpg" alt="Avenger of Zendikar" width="488" height="680"></button>
+<figcaption><span class="name">Avenger of Zendikar</span><span class="usd">$0.59</span><span class="artist">Art: Zoltan Boros &amp; Gabor Szikszai</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/bumi-unleashed.jpg" data-name="Bumi, Unleashed" aria-label="Enlarge Bumi, Unleashed"><img loading="lazy" src="cards/bumi-unleashed.jpg" alt="Bumi, Unleashed" width="488" height="680"></button>
+<figcaption><span class="name">Bumi, Unleashed</span><span class="usd">$3.81</span><span class="artist">Art: Toni Infante</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/esika-s-chariot.jpg" data-name="Esika&#39;s Chariot" aria-label="Enlarge Esika&#39;s Chariot"><img loading="lazy" src="cards/esika-s-chariot.jpg" alt="Esika&#39;s Chariot" width="488" height="680"></button>
+<figcaption><span class="name">Esika&#39;s Chariot</span><span class="usd">$0.52</span><span class="artist">Art: Raoul Vitale</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/felidar-retreat.jpg" data-name="Felidar Retreat" aria-label="Enlarge Felidar Retreat"><img loading="lazy" src="cards/felidar-retreat.jpg" alt="Felidar Retreat" width="488" height="680"></button>
+<figcaption><span class="name">Felidar Retreat</span><span class="usd">$0.90</span><span class="artist">Art: Ralph Horsley</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/impact-tremors.jpg" data-name="Impact Tremors" aria-label="Enlarge Impact Tremors"><img loading="lazy" src="cards/impact-tremors.jpg" alt="Impact Tremors" width="488" height="680"></button>
+<figcaption><span class="name">Impact Tremors</span><span class="usd">$2.05</span><span class="artist">Art: Lake Hurwitz</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/lotus-cobra-znr-193.jpg" data-name="Lotus Cobra" aria-label="Enlarge Lotus Cobra"><img loading="lazy" src="cards/lotus-cobra-znr-193.jpg" alt="Lotus Cobra" width="488" height="680"></button>
+<figcaption><span class="name">Lotus Cobra</span><span class="usd">$3.19</span><span class="artist">Art: Sam Rowan</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/moraug-fury-of-akoum.jpg" data-name="Moraug, Fury of Akoum" aria-label="Enlarge Moraug, Fury of Akoum"><img loading="lazy" src="cards/moraug-fury-of-akoum.jpg" alt="Moraug, Fury of Akoum" width="488" height="680"></button>
+<figcaption><span class="name">Moraug, Fury of Akoum</span><span class="usd">$2.78</span><span class="artist">Art: Rudy Siswanto</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/omnath-locus-of-rage.jpg" data-name="Omnath, Locus of Rage" aria-label="Enlarge Omnath, Locus of Rage"><img loading="lazy" src="cards/omnath-locus-of-rage.jpg" alt="Omnath, Locus of Rage" width="488" height="680"></button>
+<figcaption><span class="name">Omnath, Locus of Rage</span><span class="usd">$0.39</span><span class="artist">Art: Brad Rigney</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/rampaging-baloths.jpg" data-name="Rampaging Baloths" aria-label="Enlarge Rampaging Baloths"><img loading="lazy" src="cards/rampaging-baloths.jpg" alt="Rampaging Baloths" width="488" height="680"></button>
+<figcaption><span class="name">Rampaging Baloths</span><span class="usd">$0.35</span><span class="artist">Art: Steve Prescott</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/reckless-fireweaver.jpg" data-name="Reckless Fireweaver" aria-label="Enlarge Reckless Fireweaver"><img loading="lazy" src="cards/reckless-fireweaver.jpg" alt="Reckless Fireweaver" width="488" height="680"></button>
+<figcaption><span class="name">Reckless Fireweaver</span><span class="usd">$0.50</span><span class="artist">Art: Deruchenko Alexander</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/retreat-to-kazandu.jpg" data-name="Retreat to Kazandu" aria-label="Enlarge Retreat to Kazandu"><img loading="lazy" src="cards/retreat-to-kazandu.jpg" alt="Retreat to Kazandu" width="488" height="680"></button>
+<figcaption><span class="name">Retreat to Kazandu</span><span class="usd">$0.38</span><span class="artist">Art: Kieran Yanner</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/scute-swarm-znr-203.jpg" data-name="Scute Swarm" aria-label="Enlarge Scute Swarm"><img loading="lazy" src="cards/scute-swarm-znr-203.jpg" alt="Scute Swarm" width="488" height="680"></button>
+<figcaption><span class="name">Scute Swarm</span><span class="usd">$3.71</span><span class="artist">Art: Alex Konstad</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/seer-s-sundial.jpg" data-name="Seer&#39;s Sundial" aria-label="Enlarge Seer&#39;s Sundial"><img loading="lazy" src="cards/seer-s-sundial.jpg" alt="Seer&#39;s Sundial" width="488" height="680"></button>
+<figcaption><span class="name">Seer&#39;s Sundial</span><span class="usd">$0.23</span><span class="artist">Art: Franz Vohwinkel</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/tireless-tracker.jpg" data-name="Tireless Tracker" aria-label="Enlarge Tireless Tracker"><img loading="lazy" src="cards/tireless-tracker.jpg" alt="Tireless Tracker" width="488" height="680"></button>
+<figcaption><span class="name">Tireless Tracker</span><span class="usd">$0.26</span><span class="artist">Art: Donato Giancola</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/tunneling-geopede.jpg" data-name="Tunneling Geopede" aria-label="Enlarge Tunneling Geopede"><img loading="lazy" src="cards/tunneling-geopede.jpg" alt="Tunneling Geopede" width="488" height="680"></button>
+<figcaption><span class="name">Tunneling Geopede</span><span class="usd">$0.26</span><span class="artist">Art: Tomasz Jedruszek</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/valakut-exploration.jpg" data-name="Valakut Exploration" aria-label="Enlarge Valakut Exploration"><img loading="lazy" src="cards/valakut-exploration.jpg" alt="Valakut Exploration" width="488" height="680"></button>
+<figcaption><span class="name">Valakut Exploration</span><span class="usd">$3.02</span><span class="artist">Art: Jesper Ejsing</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Draw and finishers <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(8)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/harmonize-fdc-209.jpg" data-name="Harmonize" aria-label="Enlarge Harmonize"><img loading="lazy" src="cards/harmonize-fdc-209.jpg" alt="Harmonize" width="488" height="680"></button>
+<figcaption><span class="name">Harmonize</span><span class="usd">$0.30</span><span class="artist">Art: Dan Murayama Scott</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/lightning-greaves-tdc-102.jpg" data-name="Lightning Greaves" aria-label="Enlarge Lightning Greaves"><img loading="lazy" src="cards/lightning-greaves-tdc-102.jpg" alt="Lightning Greaves" width="488" height="680"></button>
+<figcaption><span class="name">Lightning Greaves</span><span class="usd">$3.28</span><span class="artist">Art: Michael Komarck</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/magus-of-the-wheel.jpg" data-name="Magus of the Wheel" aria-label="Enlarge Magus of the Wheel"><img loading="lazy" src="cards/magus-of-the-wheel.jpg" alt="Magus of the Wheel" width="488" height="680"></button>
+<figcaption><span class="name">Magus of the Wheel</span><span class="usd">$1.04</span><span class="artist">Art: Carl Frank</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/reforge-the-soul.jpg" data-name="Reforge the Soul" aria-label="Enlarge Reforge the Soul"><img loading="lazy" src="cards/reforge-the-soul.jpg" alt="Reforge the Soul" width="488" height="680"></button>
+<figcaption><span class="name">Reforge the Soul</span><span class="usd">$5.53</span><span class="artist">Art: Jaime Jones</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/return-of-the-wildspeaker.jpg" data-name="Return of the Wildspeaker" aria-label="Enlarge Return of the Wildspeaker"><img loading="lazy" src="cards/return-of-the-wildspeaker.jpg" alt="Return of the Wildspeaker" width="488" height="680"></button>
+<figcaption><span class="name">Return of the Wildspeaker</span><span class="usd">$2.15</span><span class="artist">Art: Chris Rallis</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/skullclamp-tdc-103.jpg" data-name="Skullclamp" aria-label="Enlarge Skullclamp"><img loading="lazy" src="cards/skullclamp-tdc-103.jpg" alt="Skullclamp" width="488" height="680"></button>
+<figcaption><span class="name">Skullclamp</span><span class="usd">$4.71</span><span class="artist">Art: Igor Krstic</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/walking-ballista.jpg" data-name="Walking Ballista" aria-label="Enlarge Walking Ballista"><img loading="lazy" src="cards/walking-ballista.jpg" alt="Walking Ballista" width="488" height="680"></button>
+<figcaption><span class="name">Walking Ballista</span><span class="usd">$5.40</span><span class="artist">Art: Daniel Ljunggren</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/wheel-of-fortune.jpg" data-name="Wheel of Fortune" aria-label="Enlarge Wheel of Fortune"><img loading="lazy" src="cards/wheel-of-fortune.jpg" alt="Wheel of Fortune" width="488" height="680"></button>
+<figcaption><span class="name">Wheel of Fortune</span><span class="usd">$1.72</span><span class="artist">Art: John Matson</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Backup combo: infinite mana <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(2)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/ley-weaver.jpg" data-name="Ley Weaver" aria-label="Enlarge Ley Weaver"><img loading="lazy" src="cards/ley-weaver.jpg" alt="Ley Weaver" width="488" height="680"></button>
+<figcaption><span class="name">Ley Weaver</span><span class="usd">$0.29</span><span class="artist">Art: Livia Prima</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/sword-of-the-paruns.jpg" data-name="Sword of the Paruns" aria-label="Enlarge Sword of the Paruns"><img loading="lazy" src="cards/sword-of-the-paruns.jpg" alt="Sword of the Paruns" width="488" height="680"></button>
+<figcaption><span class="name">Sword of the Paruns</span><span class="usd">$0.75</span><span class="artist">Art: Greg Hildebrandt</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Interaction <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(6)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/beast-within-fdc-190.jpg" data-name="Beast Within" aria-label="Enlarge Beast Within"><img loading="lazy" src="cards/beast-within-fdc-190.jpg" alt="Beast Within" width="488" height="680"></button>
+<figcaption><span class="name">Beast Within</span><span class="usd">$0.51</span><span class="artist">Art: Jesper Ejsing</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/chaos-warp.jpg" data-name="Chaos Warp" aria-label="Enlarge Chaos Warp"><img loading="lazy" src="cards/chaos-warp.jpg" alt="Chaos Warp" width="488" height="680"></button>
+<figcaption><span class="name">Chaos Warp</span><span class="usd">$0.36</span><span class="artist">Art: Trevor Claxton</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/generous-gift-blc-106.jpg" data-name="Generous Gift" aria-label="Enlarge Generous Gift"><img loading="lazy" src="cards/generous-gift-blc-106.jpg" alt="Generous Gift" width="488" height="680"></button>
+<figcaption><span class="name">Generous Gift</span><span class="usd">$1.07</span><span class="artist">Art: Chris Seaman</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/heroic-intervention-cmm-295.jpg" data-name="Heroic Intervention" aria-label="Enlarge Heroic Intervention"><img loading="lazy" src="cards/heroic-intervention-cmm-295.jpg" alt="Heroic Intervention" width="488" height="680"></button>
+<figcaption><span class="name">Heroic Intervention</span><span class="usd">$8.83</span><span class="artist">Art: James Ryman</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/path-to-exile-ecc-65.jpg" data-name="Path to Exile" aria-label="Enlarge Path to Exile"><img loading="lazy" src="cards/path-to-exile-ecc-65.jpg" alt="Path to Exile" width="488" height="680"></button>
+<figcaption><span class="name">Path to Exile</span><span class="usd">$0.94</span><span class="artist">Art: Todd Lockwood</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/swords-to-plowshares.jpg" data-name="Swords to Plowshares" aria-label="Enlarge Swords to Plowshares"><img loading="lazy" src="cards/swords-to-plowshares.jpg" alt="Swords to Plowshares" width="488" height="680"></button>
+<figcaption><span class="name">Swords to Plowshares</span><span class="usd">$2.12</span><span class="artist">Art: Izzy</span></figcaption></figure></div>
+    
+  </section>
+  
+  <section class="deck" id="max">
+    <div class="deckhead">
+      <figure class="card"><button type="button" class="zoom" data-src="cards/toph-the-first-metalbender.jpg" data-name="Toph, the First Metalbender" aria-label="Enlarge Toph, the First Metalbender"><img loading="lazy" src="cards/toph-the-first-metalbender.jpg" alt="Toph, the First Metalbender" width="488" height="680"></button>
+<figcaption><span class="name">Toph, the First Metalbender</span><span class="usd">$1.30</span><span class="artist">Art: Eilene Cherie</span></figcaption></figure>
+      <div>
+        <span class="num">Deck 2</span> <span class="dots"><span class="dot R" title="R"></span><span class="dot G" title="G"></span><span class="dot W" title="W"></span></span>
+        <h2>The $2,040 troll version</h2>
+        <p class="verdict">For people who own the fancy cards. <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/toph-the-first-metalbender.jpg" data-name="Toph, the First Metalbender" data-artist="Eilene Cherie">Toph</span> a turn early. The kill on the same turn.</p>
+        <dl class="facts"><div><dt>Commander</dt><dd style="font-size:18px"><span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/toph-the-first-metalbender.jpg" data-name="Toph, the First Metalbender" data-artist="Eilene Cherie">Toph, the First Metalbender</span></dd></div><div><dt>Price</dt><dd>$2,064.03</dd></div>
+          <div><dt>Table dead by turn 9</dt><dd>27%</dd></div><div><dt>Table dead by turn 10</dt><dd>49%</dd></div><div><dt>Table dead by turn 12</dt><dd>81%</dd></div></dl>
+        <p class="aside" style="margin-top:6px"><span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/toph-the-first-metalbender.jpg" data-name="Toph, the First Metalbender" data-artist="Eilene Cherie">Toph</span> on turn three in 37% of games, almost double the $136 deck's 20%; by turn four 74%, by turn six 91%. The video's $2,040 and $136 are the Scryfall prices of 24 November 2026; the table above is today's.</p>
+      </div>
+    </div>
+    <div class="prose"><p><span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/lion-s-eye-diamond.jpg" data-name="Lion&#x27;s Eye Diamond" data-artist="Lindsey Look">Lion's Eye Diamond</span>. <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/grim-monolith.jpg" data-name="Grim Monolith" data-artist="Chippy">Grim Monolith</span>. <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/mox-opal.jpg" data-name="Mox Opal" data-artist="Volkan Baǵa">Mox Opal</span>, <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/chrome-mox.jpg" data-name="Chrome Mox" data-artist="Princess Hidir">Chrome Mox</span>, <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/mana-vault.jpg" data-name="Mana Vault" data-artist="Christine Choi">Mana Vault</span>, <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/lotus-petal.jpg" data-name="Lotus Petal" data-artist="April Lee">Lotus Petal</span>, <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/jeska-s-will.jpg" data-name="Jeska&#x27;s Will" data-artist="Izzy">Jeska's Will</span>. <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/craterhoof-behemoth.jpg" data-name="Craterhoof Behemoth" data-artist="Magali Villeneuve">Craterhoof</span>.</p><p><span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/toph-the-first-metalbender.jpg" data-name="Toph, the First Metalbender" data-artist="Eilene Cherie">Toph</span> on turn three: thirty-seven percent, almost double. And the kill? Same turn as the cheap deck. Not one turn sooner.</p><p>Nineteen hundred dollars buys you <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/toph-the-first-metalbender.jpg" data-name="Toph, the First Metalbender" data-artist="Eilene Cherie">Toph</span> a turn early. It does not buy you the game a turn early.</p><p>It also skips the backup combo's wait: <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/thousand-year-elixir.jpg" data-name="Thousand-Year Elixir" data-artist="Raphael Oda">Thousand-Year Elixir</span> lets creatures tap the turn they arrive, and for one mana it untaps the <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/ley-weaver.jpg" data-name="Ley Weaver" data-artist="Livia Prima">Weaver</span> itself.</p></div>
+    
+    
+    
+    
+    <h3 style="font-size:20px">Key cards</h3>
+    <div class="keys"><div class="key"><figure class="card"><button type="button" class="zoom" data-src="cards/lion-s-eye-diamond.jpg" data-name="Lion&#39;s Eye Diamond" aria-label="Enlarge Lion&#39;s Eye Diamond"><img loading="lazy" src="cards/lion-s-eye-diamond.jpg" alt="Lion&#39;s Eye Diamond" width="488" height="680"></button>
+<figcaption><span class="name">Lion&#39;s Eye Diamond</span><span class="usd">$799.49</span><span class="artist">Art: Lindsey Look</span></figcaption></figure><div><h3>Lion&#39;s Eye Diamond</h3><p>If you own one, you were never going to listen to me anyway.</p><p class="artist">Art: Lindsey Look</p></div></div><div class="key"><figure class="card"><button type="button" class="zoom" data-src="cards/mox-opal.jpg" data-name="Mox Opal" aria-label="Enlarge Mox Opal"><img loading="lazy" src="cards/mox-opal.jpg" alt="Mox Opal" width="488" height="680"></button>
+<figcaption><span class="name">Mox Opal</span><span class="usd">$202.45</span><span class="artist">Art: Volkan Baǵa</span></figcaption></figure><div><h3>Mox Opal</h3><p>Free mana, and an artifact: a land and a landfall trigger under <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/toph-the-first-metalbender.jpg" data-name="Toph, the First Metalbender" data-artist="Eilene Cherie">Toph</span>.</p><p class="artist">Art: Volkan Baǵa</p></div></div><div class="key"><figure class="card"><button type="button" class="zoom" data-src="cards/craterhoof-behemoth.jpg" data-name="Craterhoof Behemoth" aria-label="Enlarge Craterhoof Behemoth"><img loading="lazy" src="cards/craterhoof-behemoth.jpg" alt="Craterhoof Behemoth" width="488" height="680"></button>
+<figcaption><span class="name">Craterhoof Behemoth</span><span class="usd">$24.94</span><span class="artist">Art: Magali Villeneuve</span></figcaption></figure><div><h3>Craterhoof Behemoth</h3><p>The finisher the budget deck doesn&#39;t need.</p><p class="artist">Art: Magali Villeneuve</p></div></div><div class="key"><figure class="card"><button type="button" class="zoom" data-src="cards/thousand-year-elixir.jpg" data-name="Thousand-Year Elixir" aria-label="Enlarge Thousand-Year Elixir"><img loading="lazy" src="cards/thousand-year-elixir.jpg" alt="Thousand-Year Elixir" width="488" height="680"></button>
+<figcaption><span class="name">Thousand-Year Elixir</span><span class="usd">$17.48</span><span class="artist">Art: Raphael Oda</span></figcaption></figure><div><h3>Thousand-Year Elixir</h3><p><span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/ley-weaver.jpg" data-name="Ley Weaver" data-artist="Livia Prima">Ley Weaver</span> taps the turn it arrives, and the <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/thousand-year-elixir.jpg" data-name="Thousand-Year Elixir" data-artist="Raphael Oda">Elixir</span> untaps it for one.</p><p class="artist">Art: Raphael Oda</p></div></div></div>
+    
+    
+    <div class="h2row" style="margin-top:10px"><h2>The full list</h2><span class="count">100 cards · 0 lands · $2,064.03</span></div>
+    <div class="listacts"><button type="button" class="btn line copy" data-target="list-max">Copy the 100 cards</button><span class="copied" aria-live="polite"></span></div>
+    <textarea id="list-max" hidden>1 Toph, the First Metalbender
+1 Bala Ged Recovery
+1 Bridgeworks Battle
+1 Disciple of Freyalise
+1 Emeria&#39;s Call
+1 Kabira Takedown
+1 Kazandu Mammoth
+1 Kazuul&#39;s Fury
+1 Khalni Ambush
+1 Legion Leadership
+1 Pinnacle Monk
+1 Razorgrass Ambush
+1 Sejiri Shelter
+1 Shatterskull Smashing
+1 Skyclave Cleric
+1 Spikefield Hazard
+1 Strength of the Harvest
+1 Stump Stomp
+1 Sundering Eruption
+1 Tangled Florahedron
+1 Turntimber Symbiosis
+1 Valakut Awakening
+1 Vastwood Fortification
+1 Witch Enchanter
+1 Chrome Mox
+1 Elvish Spirit Guide
+1 Grim Monolith
+1 Lion&#39;s Eye Diamond
+1 Lotus Bloom
+1 Lotus Petal
+1 Mana Vault
+1 Mox Opal
+1 Mox Tantalite
+1 Simian Spirit Guide
+1 Birds of Paradise
+1 Delighted Halfling
+1 Elvish Mystic
+1 Fyndhorn Elves
+1 Llanowar Elves
+1 Wall of Roots
+1 Arcane Signet
+1 Boros Signet
+1 Chromatic Lantern
+1 Coldsteel Heart
+1 Fellwar Stone
+1 Gruul Signet
+1 Selesnya Signet
+1 Serum Powder
+1 Sol Ring
+1 Springleaf Drum
+1 Talisman of Conviction
+1 Talisman of Impulse
+1 Talisman of Unity
+1 Worn Powerstone
+1 Jeska&#39;s Will
+1 Manamorphose
+1 Chromatic Sphere
+1 Chromatic Star
+1 Guild Globe
+1 Ichor Wellspring
+1 Memnite
+1 Mishra&#39;s Bauble
+1 Mossfire Egg
+1 Ornithopter
+1 Prophetic Prism
+1 Sungrass Egg
+1 Avenger of Zendikar
+1 Bristly Bill, Spine Sower
+1 Bumi, Unleashed
+1 Esika&#39;s Chariot
+1 Felidar Retreat
+1 Impact Tremors
+1 Lotus Cobra
+1 Moraug, Fury of Akoum
+1 Rampaging Baloths
+1 Reckless Fireweaver
+1 Scute Swarm
+1 Seer&#39;s Sundial
+1 Tireless Provisioner
+1 Tireless Tracker
+1 Tunneling Geopede
+1 Valakut Exploration
+1 Craterhoof Behemoth
+1 Harmonize
+1 Lightning Greaves
+1 Magus of the Wheel
+1 Reforge the Soul
+1 Return of the Wildspeaker
+1 Skullclamp
+1 Walking Ballista
+1 Wheel of Fortune
+1 Ley Weaver
+1 Sword of the Paruns
+1 Thousand-Year Elixir
+1 Beast Within
+1 Chaos Warp
+1 Generous Gift
+1 Heroic Intervention
+1 Path to Exile
+1 Swords to Plowshares</textarea>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Commander <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(1)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/toph-the-first-metalbender.jpg" data-name="Toph, the First Metalbender" aria-label="Enlarge Toph, the First Metalbender"><img loading="lazy" src="cards/toph-the-first-metalbender.jpg" alt="Toph, the First Metalbender" width="488" height="680"></button>
+<figcaption><span class="name">Toph, the First Metalbender</span><span class="usd">$1.30</span><span class="artist">Art: Eilene Cherie</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Spell//land cards: zero land cards, played as their land backs <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(23)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/bala-ged-recovery.jpg" data-name="Bala Ged Recovery" aria-label="Enlarge Bala Ged Recovery"><img loading="lazy" src="cards/bala-ged-recovery.jpg" alt="Bala Ged Recovery" width="488" height="680"></button>
+<figcaption><span class="name">Bala Ged Recovery</span><span class="usd">$6.95</span><span class="artist">Art: Lucas Staniec</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/bridgeworks-battle.jpg" data-name="Bridgeworks Battle" aria-label="Enlarge Bridgeworks Battle"><img loading="lazy" src="cards/bridgeworks-battle.jpg" alt="Bridgeworks Battle" width="488" height="680"></button>
+<figcaption><span class="name">Bridgeworks Battle</span><span class="usd">$0.99</span><span class="artist">Art: Ron Spears</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/disciple-of-freyalise.jpg" data-name="Disciple of Freyalise" aria-label="Enlarge Disciple of Freyalise"><img loading="lazy" src="cards/disciple-of-freyalise.jpg" alt="Disciple of Freyalise" width="488" height="680"></button>
+<figcaption><span class="name">Disciple of Freyalise</span><span class="usd">$2.95</span><span class="artist">Art: Valera Lutfullina</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/emeria-s-call.jpg" data-name="Emeria&#39;s Call" aria-label="Enlarge Emeria&#39;s Call"><img loading="lazy" src="cards/emeria-s-call.jpg" alt="Emeria&#39;s Call" width="488" height="680"></button>
+<figcaption><span class="name">Emeria&#39;s Call</span><span class="usd">$4.27</span><span class="artist">Art: Matt Stewart</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/kabira-takedown.jpg" data-name="Kabira Takedown" aria-label="Enlarge Kabira Takedown"><img loading="lazy" src="cards/kabira-takedown.jpg" alt="Kabira Takedown" width="488" height="680"></button>
+<figcaption><span class="name">Kabira Takedown</span><span class="usd">$0.30</span><span class="artist">Art: Randy Vargas</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/kazandu-mammoth.jpg" data-name="Kazandu Mammoth" aria-label="Enlarge Kazandu Mammoth"><img loading="lazy" src="cards/kazandu-mammoth.jpg" alt="Kazandu Mammoth" width="488" height="680"></button>
+<figcaption><span class="name">Kazandu Mammoth</span><span class="usd">$0.26</span><span class="artist">Art: Grzegorz Rutkowski</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/kazuul-s-fury.jpg" data-name="Kazuul&#39;s Fury" aria-label="Enlarge Kazuul&#39;s Fury"><img loading="lazy" src="cards/kazuul-s-fury.jpg" alt="Kazuul&#39;s Fury" width="488" height="680"></button>
+<figcaption><span class="name">Kazuul&#39;s Fury</span><span class="usd">$0.67</span><span class="artist">Art: Karl Kopinski</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/khalni-ambush.jpg" data-name="Khalni Ambush" aria-label="Enlarge Khalni Ambush"><img loading="lazy" src="cards/khalni-ambush.jpg" alt="Khalni Ambush" width="488" height="680"></button>
+<figcaption><span class="name">Khalni Ambush</span><span class="usd">$0.42</span><span class="artist">Art: Grzegorz Rutkowski</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/legion-leadership.jpg" data-name="Legion Leadership" aria-label="Enlarge Legion Leadership"><img loading="lazy" src="cards/legion-leadership.jpg" alt="Legion Leadership" width="488" height="680"></button>
+<figcaption><span class="name">Legion Leadership</span><span class="usd">$0.46</span><span class="artist">Art: Ryan Valle</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/pinnacle-monk.jpg" data-name="Pinnacle Monk" aria-label="Enlarge Pinnacle Monk"><img loading="lazy" src="cards/pinnacle-monk.jpg" alt="Pinnacle Monk" width="488" height="680"></button>
+<figcaption><span class="name">Pinnacle Monk</span><span class="usd">$1.37</span><span class="artist">Art: Jason A. Engle</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/razorgrass-ambush.jpg" data-name="Razorgrass Ambush" aria-label="Enlarge Razorgrass Ambush"><img loading="lazy" src="cards/razorgrass-ambush.jpg" alt="Razorgrass Ambush" width="488" height="680"></button>
+<figcaption><span class="name">Razorgrass Ambush</span><span class="usd">$0.31</span><span class="artist">Art: Cristi Balanescu</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/sejiri-shelter.jpg" data-name="Sejiri Shelter" aria-label="Enlarge Sejiri Shelter"><img loading="lazy" src="cards/sejiri-shelter.jpg" alt="Sejiri Shelter" width="488" height="680"></button>
+<figcaption><span class="name">Sejiri Shelter</span><span class="usd">$2.12</span><span class="artist">Art: Darek Zabrocki</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/shatterskull-smashing.jpg" data-name="Shatterskull Smashing" aria-label="Enlarge Shatterskull Smashing"><img loading="lazy" src="cards/shatterskull-smashing.jpg" alt="Shatterskull Smashing" width="488" height="680"></button>
+<figcaption><span class="name">Shatterskull Smashing</span><span class="usd">$6.27</span><span class="artist">Art: Adam Paquette</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/skyclave-cleric.jpg" data-name="Skyclave Cleric" aria-label="Enlarge Skyclave Cleric"><img loading="lazy" src="cards/skyclave-cleric.jpg" alt="Skyclave Cleric" width="488" height="680"></button>
+<figcaption><span class="name">Skyclave Cleric</span><span class="usd">$0.20</span><span class="artist">Art: Johannes Voss</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/spikefield-hazard.jpg" data-name="Spikefield Hazard" aria-label="Enlarge Spikefield Hazard"><img loading="lazy" src="cards/spikefield-hazard.jpg" alt="Spikefield Hazard" width="488" height="680"></button>
+<figcaption><span class="name">Spikefield Hazard</span><span class="usd">$0.39</span><span class="artist">Art: Tomasz Jedruszek</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/strength-of-the-harvest.jpg" data-name="Strength of the Harvest" aria-label="Enlarge Strength of the Harvest"><img loading="lazy" src="cards/strength-of-the-harvest.jpg" alt="Strength of the Harvest" width="488" height="680"></button>
+<figcaption><span class="name">Strength of the Harvest</span><span class="usd">$0.31</span><span class="artist">Art: Paolo Parente</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/stump-stomp.jpg" data-name="Stump Stomp" aria-label="Enlarge Stump Stomp"><img loading="lazy" src="cards/stump-stomp.jpg" alt="Stump Stomp" width="488" height="680"></button>
+<figcaption><span class="name">Stump Stomp</span><span class="usd">$0.39</span><span class="artist">Art: Volkan Baǵa</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/sundering-eruption.jpg" data-name="Sundering Eruption" aria-label="Enlarge Sundering Eruption"><img loading="lazy" src="cards/sundering-eruption.jpg" alt="Sundering Eruption" width="488" height="680"></button>
+<figcaption><span class="name">Sundering Eruption</span><span class="usd">$1.15</span><span class="artist">Art: Yohann Schepacz</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/tangled-florahedron.jpg" data-name="Tangled Florahedron" aria-label="Enlarge Tangled Florahedron"><img loading="lazy" src="cards/tangled-florahedron.jpg" alt="Tangled Florahedron" width="488" height="680"></button>
+<figcaption><span class="name">Tangled Florahedron</span><span class="usd">$0.37</span><span class="artist">Art: Randy Vargas</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/turntimber-symbiosis.jpg" data-name="Turntimber Symbiosis" aria-label="Enlarge Turntimber Symbiosis"><img loading="lazy" src="cards/turntimber-symbiosis.jpg" alt="Turntimber Symbiosis" width="488" height="680"></button>
+<figcaption><span class="name">Turntimber Symbiosis</span><span class="usd">$3.76</span><span class="artist">Art: Randy Vargas</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/valakut-awakening.jpg" data-name="Valakut Awakening" aria-label="Enlarge Valakut Awakening"><img loading="lazy" src="cards/valakut-awakening.jpg" alt="Valakut Awakening" width="488" height="680"></button>
+<figcaption><span class="name">Valakut Awakening</span><span class="usd">$13.60</span><span class="artist">Art: Campbell White</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/vastwood-fortification.jpg" data-name="Vastwood Fortification" aria-label="Enlarge Vastwood Fortification"><img loading="lazy" src="cards/vastwood-fortification.jpg" alt="Vastwood Fortification" width="488" height="680"></button>
+<figcaption><span class="name">Vastwood Fortification</span><span class="usd">$0.23</span><span class="artist">Art: Sidharth Chaturvedi</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/witch-enchanter.jpg" data-name="Witch Enchanter" aria-label="Enlarge Witch Enchanter"><img loading="lazy" src="cards/witch-enchanter.jpg" alt="Witch Enchanter" width="488" height="680"></button>
+<figcaption><span class="name">Witch Enchanter</span><span class="usd">$4.48</span><span class="artist">Art: Tyler Walpole</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Free mana <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(10)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/chrome-mox.jpg" data-name="Chrome Mox" aria-label="Enlarge Chrome Mox"><img loading="lazy" src="cards/chrome-mox.jpg" alt="Chrome Mox" width="488" height="680"></button>
+<figcaption><span class="name">Chrome Mox</span><span class="usd">$153.24</span><span class="artist">Art: Princess Hidir</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/elvish-spirit-guide.jpg" data-name="Elvish Spirit Guide" aria-label="Enlarge Elvish Spirit Guide"><img loading="lazy" src="cards/elvish-spirit-guide.jpg" alt="Elvish Spirit Guide" width="488" height="680"></button>
+<figcaption><span class="name">Elvish Spirit Guide</span><span class="usd">$2.45</span><span class="artist">Art: Anna Steinbauer</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/grim-monolith.jpg" data-name="Grim Monolith" aria-label="Enlarge Grim Monolith"><img loading="lazy" src="cards/grim-monolith.jpg" alt="Grim Monolith" width="488" height="680"></button>
+<figcaption><span class="name">Grim Monolith</span><span class="usd">$488.97</span><span class="artist">Art: Chippy</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/lion-s-eye-diamond.jpg" data-name="Lion&#39;s Eye Diamond" aria-label="Enlarge Lion&#39;s Eye Diamond"><img loading="lazy" src="cards/lion-s-eye-diamond.jpg" alt="Lion&#39;s Eye Diamond" width="488" height="680"></button>
+<figcaption><span class="name">Lion&#39;s Eye Diamond</span><span class="usd">$799.49</span><span class="artist">Art: Lindsey Look</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/lotus-bloom.jpg" data-name="Lotus Bloom" aria-label="Enlarge Lotus Bloom"><img loading="lazy" src="cards/lotus-bloom.jpg" alt="Lotus Bloom" width="488" height="680"></button>
+<figcaption><span class="name">Lotus Bloom</span><span class="usd">$3.64</span><span class="artist">Art: Mark Zug</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/lotus-petal.jpg" data-name="Lotus Petal" aria-label="Enlarge Lotus Petal"><img loading="lazy" src="cards/lotus-petal.jpg" alt="Lotus Petal" width="488" height="680"></button>
+<figcaption><span class="name">Lotus Petal</span><span class="usd">$33.42</span><span class="artist">Art: April Lee</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/mana-vault.jpg" data-name="Mana Vault" aria-label="Enlarge Mana Vault"><img loading="lazy" src="cards/mana-vault.jpg" alt="Mana Vault" width="488" height="680"></button>
+<figcaption><span class="name">Mana Vault</span><span class="usd">$96.93</span><span class="artist">Art: Christine Choi</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/mox-opal.jpg" data-name="Mox Opal" aria-label="Enlarge Mox Opal"><img loading="lazy" src="cards/mox-opal.jpg" alt="Mox Opal" width="488" height="680"></button>
+<figcaption><span class="name">Mox Opal</span><span class="usd">$202.45</span><span class="artist">Art: Volkan Baǵa</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/mox-tantalite.jpg" data-name="Mox Tantalite" aria-label="Enlarge Mox Tantalite"><img loading="lazy" src="cards/mox-tantalite.jpg" alt="Mox Tantalite" width="488" height="680"></button>
+<figcaption><span class="name">Mox Tantalite</span><span class="usd">$7.30</span><span class="artist">Art: Ryan Pancoast</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/simian-spirit-guide.jpg" data-name="Simian Spirit Guide" aria-label="Enlarge Simian Spirit Guide"><img loading="lazy" src="cards/simian-spirit-guide.jpg" alt="Simian Spirit Guide" width="488" height="680"></button>
+<figcaption><span class="name">Simian Spirit Guide</span><span class="usd">$2.24</span><span class="artist">Art: Lucas Graciano</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Mana creatures <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(6)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/birds-of-paradise-fdc-191.jpg" data-name="Birds of Paradise" aria-label="Enlarge Birds of Paradise"><img loading="lazy" src="cards/birds-of-paradise-fdc-191.jpg" alt="Birds of Paradise" width="488" height="680"></button>
+<figcaption><span class="name">Birds of Paradise</span><span class="usd">$8.94</span><span class="artist">Art: Marcelo Vignali</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/delighted-halfling.jpg" data-name="Delighted Halfling" aria-label="Enlarge Delighted Halfling"><img loading="lazy" src="cards/delighted-halfling.jpg" alt="Delighted Halfling" width="488" height="680"></button>
+<figcaption><span class="name">Delighted Halfling</span><span class="usd">$22.25</span><span class="artist">Art: Inka Schulz</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/elvish-mystic-fdc-202.jpg" data-name="Elvish Mystic" aria-label="Enlarge Elvish Mystic"><img loading="lazy" src="cards/elvish-mystic-fdc-202.jpg" alt="Elvish Mystic" width="488" height="680"></button>
+<figcaption><span class="name">Elvish Mystic</span><span class="usd">$0.40</span><span class="artist">Art: Wesley Burt</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/fyndhorn-elves.jpg" data-name="Fyndhorn Elves" aria-label="Enlarge Fyndhorn Elves"><img loading="lazy" src="cards/fyndhorn-elves.jpg" alt="Fyndhorn Elves" width="488" height="680"></button>
+<figcaption><span class="name">Fyndhorn Elves</span><span class="usd">$1.35</span><span class="artist">Art: Igor Kieryluk</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/llanowar-elves.jpg" data-name="Llanowar Elves" aria-label="Enlarge Llanowar Elves"><img loading="lazy" src="cards/llanowar-elves.jpg" alt="Llanowar Elves" width="488" height="680"></button>
+<figcaption><span class="name">Llanowar Elves</span><span class="usd">$0.28</span><span class="artist">Art: Kev Walker</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/wall-of-roots.jpg" data-name="Wall of Roots" aria-label="Enlarge Wall of Roots"><img loading="lazy" src="cards/wall-of-roots.jpg" alt="Wall of Roots" width="488" height="680"></button>
+<figcaption><span class="name">Wall of Roots</span><span class="usd">$0.36</span><span class="artist">Art: Matt Stewart</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Rocks <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(14)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/arcane-signet-frc-20.jpg" data-name="Arcane Signet" aria-label="Enlarge Arcane Signet"><img loading="lazy" src="cards/arcane-signet-frc-20.jpg" alt="Arcane Signet" width="488" height="680"></button>
+<figcaption><span class="name">Arcane Signet</span><span class="usd">$0.49</span><span class="artist">Art: Josu Solano</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/boros-signet.jpg" data-name="Boros Signet" aria-label="Enlarge Boros Signet"><img loading="lazy" src="cards/boros-signet.jpg" alt="Boros Signet" width="488" height="680"></button>
+<figcaption><span class="name">Boros Signet</span><span class="usd">$0.76</span><span class="artist">Art: Ron Spears</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/chromatic-lantern.jpg" data-name="Chromatic Lantern" aria-label="Enlarge Chromatic Lantern"><img loading="lazy" src="cards/chromatic-lantern.jpg" alt="Chromatic Lantern" width="488" height="680"></button>
+<figcaption><span class="name">Chromatic Lantern</span><span class="usd">$0.55</span><span class="artist">Art: Jung Park</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/coldsteel-heart.jpg" data-name="Coldsteel Heart" aria-label="Enlarge Coldsteel Heart"><img loading="lazy" src="cards/coldsteel-heart.jpg" alt="Coldsteel Heart" width="488" height="680"></button>
+<figcaption><span class="name">Coldsteel Heart</span><span class="usd">$1.03</span><span class="artist">Art: Mark Romanoski</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/fellwar-stone.jpg" data-name="Fellwar Stone" aria-label="Enlarge Fellwar Stone"><img loading="lazy" src="cards/fellwar-stone.jpg" alt="Fellwar Stone" width="488" height="680"></button>
+<figcaption><span class="name">Fellwar Stone</span><span class="usd">$0.89</span><span class="artist">Art: John Avon</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/gruul-signet.jpg" data-name="Gruul Signet" aria-label="Enlarge Gruul Signet"><img loading="lazy" src="cards/gruul-signet.jpg" alt="Gruul Signet" width="488" height="680"></button>
+<figcaption><span class="name">Gruul Signet</span><span class="usd">$0.46</span><span class="artist">Art: Efrem Palacios</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/selesnya-signet.jpg" data-name="Selesnya Signet" aria-label="Enlarge Selesnya Signet"><img loading="lazy" src="cards/selesnya-signet.jpg" alt="Selesnya Signet" width="488" height="680"></button>
+<figcaption><span class="name">Selesnya Signet</span><span class="usd">$0.41</span><span class="artist">Art: Greg Hildebrandt</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/serum-powder.jpg" data-name="Serum Powder" aria-label="Enlarge Serum Powder"><img loading="lazy" src="cards/serum-powder.jpg" alt="Serum Powder" width="488" height="680"></button>
+<figcaption><span class="name">Serum Powder</span><span class="usd">$0.68</span><span class="artist">Art: Matt Thompson</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/sol-ring-frc-21.jpg" data-name="Sol Ring" aria-label="Enlarge Sol Ring"><img loading="lazy" src="cards/sol-ring-frc-21.jpg" alt="Sol Ring" width="488" height="680"></button>
+<figcaption><span class="name">Sol Ring</span><span class="usd">$1.14</span><span class="artist">Art: Titus Lunter</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/springleaf-drum.jpg" data-name="Springleaf Drum" aria-label="Enlarge Springleaf Drum"><img loading="lazy" src="cards/springleaf-drum.jpg" alt="Springleaf Drum" width="488" height="680"></button>
+<figcaption><span class="name">Springleaf Drum</span><span class="usd">$0.33</span><span class="artist">Art: Cory Godbey</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/talisman-of-conviction-m3c-307.jpg" data-name="Talisman of Conviction" aria-label="Enlarge Talisman of Conviction"><img loading="lazy" src="cards/talisman-of-conviction-m3c-307.jpg" alt="Talisman of Conviction" width="488" height="680"></button>
+<figcaption><span class="name">Talisman of Conviction</span><span class="usd">$0.31</span><span class="artist">Art: Lindsey Look</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/talisman-of-impulse.jpg" data-name="Talisman of Impulse" aria-label="Enlarge Talisman of Impulse"><img loading="lazy" src="cards/talisman-of-impulse.jpg" alt="Talisman of Impulse" width="488" height="680"></button>
+<figcaption><span class="name">Talisman of Impulse</span><span class="usd">$0.42</span><span class="artist">Art: Mike Dringenberg</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/talisman-of-unity.jpg" data-name="Talisman of Unity" aria-label="Enlarge Talisman of Unity"><img loading="lazy" src="cards/talisman-of-unity.jpg" alt="Talisman of Unity" width="488" height="680"></button>
+<figcaption><span class="name">Talisman of Unity</span><span class="usd">$1.56</span><span class="artist">Art: Mike Dringenberg</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/worn-powerstone.jpg" data-name="Worn Powerstone" aria-label="Enlarge Worn Powerstone"><img loading="lazy" src="cards/worn-powerstone.jpg" alt="Worn Powerstone" width="488" height="680"></button>
+<figcaption><span class="name">Worn Powerstone</span><span class="usd">$0.37</span><span class="artist">Art: Henry G. Higginbotham</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Rituals <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(2)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/jeska-s-will.jpg" data-name="Jeska&#39;s Will" aria-label="Enlarge Jeska&#39;s Will"><img loading="lazy" src="cards/jeska-s-will.jpg" alt="Jeska&#39;s Will" width="488" height="680"></button>
+<figcaption><span class="name">Jeska&#39;s Will</span><span class="usd">$40.90</span><span class="artist">Art: Izzy</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/manamorphose.jpg" data-name="Manamorphose" aria-label="Enlarge Manamorphose"><img loading="lazy" src="cards/manamorphose.jpg" alt="Manamorphose" width="488" height="680"></button>
+<figcaption><span class="name">Manamorphose</span><span class="usd">$3.82</span><span class="artist">Art: Harry Conway</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Artifacts that draw or cost nothing: each one a land under Toph <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(10)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/chromatic-sphere.jpg" data-name="Chromatic Sphere" aria-label="Enlarge Chromatic Sphere"><img loading="lazy" src="cards/chromatic-sphere.jpg" alt="Chromatic Sphere" width="488" height="680"></button>
+<figcaption><span class="name">Chromatic Sphere</span><span class="usd">$0.35</span><span class="artist">Art: Brian Snõddy</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/chromatic-star.jpg" data-name="Chromatic Star" aria-label="Enlarge Chromatic Star"><img loading="lazy" src="cards/chromatic-star.jpg" alt="Chromatic Star" width="488" height="680"></button>
+<figcaption><span class="name">Chromatic Star</span><span class="usd">$0.29</span><span class="artist">Art: Daniel Ljunggren</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/guild-globe.jpg" data-name="Guild Globe" aria-label="Enlarge Guild Globe"><img loading="lazy" src="cards/guild-globe.jpg" alt="Guild Globe" width="488" height="680"></button>
+<figcaption><span class="name">Guild Globe</span><span class="usd">$0.10</span><span class="artist">Art: Daniel Ljunggren</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/ichor-wellspring.jpg" data-name="Ichor Wellspring" aria-label="Enlarge Ichor Wellspring"><img loading="lazy" src="cards/ichor-wellspring.jpg" alt="Ichor Wellspring" width="488" height="680"></button>
+<figcaption><span class="name">Ichor Wellspring</span><span class="usd">$0.63</span><span class="artist">Art: Steven Belledin</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/memnite.jpg" data-name="Memnite" aria-label="Enlarge Memnite"><img loading="lazy" src="cards/memnite.jpg" alt="Memnite" width="488" height="680"></button>
+<figcaption><span class="name">Memnite</span><span class="usd">$1.82</span><span class="artist">Art: Svetlin Velinov</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/mishra-s-bauble.jpg" data-name="Mishra&#39;s Bauble" aria-label="Enlarge Mishra&#39;s Bauble"><img loading="lazy" src="cards/mishra-s-bauble.jpg" alt="Mishra&#39;s Bauble" width="488" height="680"></button>
+<figcaption><span class="name">Mishra&#39;s Bauble</span><span class="usd">$1.72</span><span class="artist">Art: Chippy</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/mossfire-egg.jpg" data-name="Mossfire Egg" aria-label="Enlarge Mossfire Egg"><img loading="lazy" src="cards/mossfire-egg.jpg" alt="Mossfire Egg" width="488" height="680"></button>
+<figcaption><span class="name">Mossfire Egg</span><span class="usd">$0.31</span><span class="artist">Art: David Martin</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/ornithopter.jpg" data-name="Ornithopter" aria-label="Enlarge Ornithopter"><img loading="lazy" src="cards/ornithopter.jpg" alt="Ornithopter" width="488" height="680"></button>
+<figcaption><span class="name">Ornithopter</span><span class="usd">$0.35</span><span class="artist">Art: Franz Vohwinkel</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/prophetic-prism.jpg" data-name="Prophetic Prism" aria-label="Enlarge Prophetic Prism"><img loading="lazy" src="cards/prophetic-prism.jpg" alt="Prophetic Prism" width="488" height="680"></button>
+<figcaption><span class="name">Prophetic Prism</span><span class="usd">$0.33</span><span class="artist">Art: John Avon</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/sungrass-egg.jpg" data-name="Sungrass Egg" aria-label="Enlarge Sungrass Egg"><img loading="lazy" src="cards/sungrass-egg.jpg" alt="Sungrass Egg" width="488" height="680"></button>
+<figcaption><span class="name">Sungrass Egg</span><span class="usd">$0.29</span><span class="artist">Art: David Martin</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Landfall payoffs: every artifact is a land <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(16)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/avenger-of-zendikar.jpg" data-name="Avenger of Zendikar" aria-label="Enlarge Avenger of Zendikar"><img loading="lazy" src="cards/avenger-of-zendikar.jpg" alt="Avenger of Zendikar" width="488" height="680"></button>
+<figcaption><span class="name">Avenger of Zendikar</span><span class="usd">$0.59</span><span class="artist">Art: Zoltan Boros &amp; Gabor Szikszai</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/bristly-bill-spine-sower.jpg" data-name="Bristly Bill, Spine Sower" aria-label="Enlarge Bristly Bill, Spine Sower"><img loading="lazy" src="cards/bristly-bill-spine-sower.jpg" alt="Bristly Bill, Spine Sower" width="488" height="680"></button>
+<figcaption><span class="name">Bristly Bill, Spine Sower</span><span class="usd">$20.07</span><span class="artist">Art: Daniel Zrom</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/bumi-unleashed.jpg" data-name="Bumi, Unleashed" aria-label="Enlarge Bumi, Unleashed"><img loading="lazy" src="cards/bumi-unleashed.jpg" alt="Bumi, Unleashed" width="488" height="680"></button>
+<figcaption><span class="name">Bumi, Unleashed</span><span class="usd">$3.81</span><span class="artist">Art: Toni Infante</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/esika-s-chariot.jpg" data-name="Esika&#39;s Chariot" aria-label="Enlarge Esika&#39;s Chariot"><img loading="lazy" src="cards/esika-s-chariot.jpg" alt="Esika&#39;s Chariot" width="488" height="680"></button>
+<figcaption><span class="name">Esika&#39;s Chariot</span><span class="usd">$0.52</span><span class="artist">Art: Raoul Vitale</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/felidar-retreat.jpg" data-name="Felidar Retreat" aria-label="Enlarge Felidar Retreat"><img loading="lazy" src="cards/felidar-retreat.jpg" alt="Felidar Retreat" width="488" height="680"></button>
+<figcaption><span class="name">Felidar Retreat</span><span class="usd">$0.90</span><span class="artist">Art: Ralph Horsley</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/impact-tremors.jpg" data-name="Impact Tremors" aria-label="Enlarge Impact Tremors"><img loading="lazy" src="cards/impact-tremors.jpg" alt="Impact Tremors" width="488" height="680"></button>
+<figcaption><span class="name">Impact Tremors</span><span class="usd">$2.05</span><span class="artist">Art: Lake Hurwitz</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/lotus-cobra-znr-193.jpg" data-name="Lotus Cobra" aria-label="Enlarge Lotus Cobra"><img loading="lazy" src="cards/lotus-cobra-znr-193.jpg" alt="Lotus Cobra" width="488" height="680"></button>
+<figcaption><span class="name">Lotus Cobra</span><span class="usd">$3.19</span><span class="artist">Art: Sam Rowan</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/moraug-fury-of-akoum.jpg" data-name="Moraug, Fury of Akoum" aria-label="Enlarge Moraug, Fury of Akoum"><img loading="lazy" src="cards/moraug-fury-of-akoum.jpg" alt="Moraug, Fury of Akoum" width="488" height="680"></button>
+<figcaption><span class="name">Moraug, Fury of Akoum</span><span class="usd">$2.78</span><span class="artist">Art: Rudy Siswanto</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/rampaging-baloths.jpg" data-name="Rampaging Baloths" aria-label="Enlarge Rampaging Baloths"><img loading="lazy" src="cards/rampaging-baloths.jpg" alt="Rampaging Baloths" width="488" height="680"></button>
+<figcaption><span class="name">Rampaging Baloths</span><span class="usd">$0.35</span><span class="artist">Art: Steve Prescott</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/reckless-fireweaver.jpg" data-name="Reckless Fireweaver" aria-label="Enlarge Reckless Fireweaver"><img loading="lazy" src="cards/reckless-fireweaver.jpg" alt="Reckless Fireweaver" width="488" height="680"></button>
+<figcaption><span class="name">Reckless Fireweaver</span><span class="usd">$0.50</span><span class="artist">Art: Deruchenko Alexander</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/scute-swarm-znr-203.jpg" data-name="Scute Swarm" aria-label="Enlarge Scute Swarm"><img loading="lazy" src="cards/scute-swarm-znr-203.jpg" alt="Scute Swarm" width="488" height="680"></button>
+<figcaption><span class="name">Scute Swarm</span><span class="usd">$3.71</span><span class="artist">Art: Alex Konstad</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/seer-s-sundial.jpg" data-name="Seer&#39;s Sundial" aria-label="Enlarge Seer&#39;s Sundial"><img loading="lazy" src="cards/seer-s-sundial.jpg" alt="Seer&#39;s Sundial" width="488" height="680"></button>
+<figcaption><span class="name">Seer&#39;s Sundial</span><span class="usd">$0.23</span><span class="artist">Art: Franz Vohwinkel</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/tireless-provisioner.jpg" data-name="Tireless Provisioner" aria-label="Enlarge Tireless Provisioner"><img loading="lazy" src="cards/tireless-provisioner.jpg" alt="Tireless Provisioner" width="488" height="680"></button>
+<figcaption><span class="name">Tireless Provisioner</span><span class="usd">$2.83</span><span class="artist">Art: Josu Hernaiz</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/tireless-tracker.jpg" data-name="Tireless Tracker" aria-label="Enlarge Tireless Tracker"><img loading="lazy" src="cards/tireless-tracker.jpg" alt="Tireless Tracker" width="488" height="680"></button>
+<figcaption><span class="name">Tireless Tracker</span><span class="usd">$0.26</span><span class="artist">Art: Donato Giancola</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/tunneling-geopede.jpg" data-name="Tunneling Geopede" aria-label="Enlarge Tunneling Geopede"><img loading="lazy" src="cards/tunneling-geopede.jpg" alt="Tunneling Geopede" width="488" height="680"></button>
+<figcaption><span class="name">Tunneling Geopede</span><span class="usd">$0.26</span><span class="artist">Art: Tomasz Jedruszek</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/valakut-exploration.jpg" data-name="Valakut Exploration" aria-label="Enlarge Valakut Exploration"><img loading="lazy" src="cards/valakut-exploration.jpg" alt="Valakut Exploration" width="488" height="680"></button>
+<figcaption><span class="name">Valakut Exploration</span><span class="usd">$3.02</span><span class="artist">Art: Jesper Ejsing</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Draw and finishers <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(9)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/craterhoof-behemoth.jpg" data-name="Craterhoof Behemoth" aria-label="Enlarge Craterhoof Behemoth"><img loading="lazy" src="cards/craterhoof-behemoth.jpg" alt="Craterhoof Behemoth" width="488" height="680"></button>
+<figcaption><span class="name">Craterhoof Behemoth</span><span class="usd">$24.94</span><span class="artist">Art: Magali Villeneuve</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/harmonize-fdc-209.jpg" data-name="Harmonize" aria-label="Enlarge Harmonize"><img loading="lazy" src="cards/harmonize-fdc-209.jpg" alt="Harmonize" width="488" height="680"></button>
+<figcaption><span class="name">Harmonize</span><span class="usd">$0.30</span><span class="artist">Art: Dan Murayama Scott</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/lightning-greaves-tdc-102.jpg" data-name="Lightning Greaves" aria-label="Enlarge Lightning Greaves"><img loading="lazy" src="cards/lightning-greaves-tdc-102.jpg" alt="Lightning Greaves" width="488" height="680"></button>
+<figcaption><span class="name">Lightning Greaves</span><span class="usd">$3.28</span><span class="artist">Art: Michael Komarck</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/magus-of-the-wheel.jpg" data-name="Magus of the Wheel" aria-label="Enlarge Magus of the Wheel"><img loading="lazy" src="cards/magus-of-the-wheel.jpg" alt="Magus of the Wheel" width="488" height="680"></button>
+<figcaption><span class="name">Magus of the Wheel</span><span class="usd">$1.04</span><span class="artist">Art: Carl Frank</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/reforge-the-soul.jpg" data-name="Reforge the Soul" aria-label="Enlarge Reforge the Soul"><img loading="lazy" src="cards/reforge-the-soul.jpg" alt="Reforge the Soul" width="488" height="680"></button>
+<figcaption><span class="name">Reforge the Soul</span><span class="usd">$5.53</span><span class="artist">Art: Jaime Jones</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/return-of-the-wildspeaker.jpg" data-name="Return of the Wildspeaker" aria-label="Enlarge Return of the Wildspeaker"><img loading="lazy" src="cards/return-of-the-wildspeaker.jpg" alt="Return of the Wildspeaker" width="488" height="680"></button>
+<figcaption><span class="name">Return of the Wildspeaker</span><span class="usd">$2.15</span><span class="artist">Art: Chris Rallis</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/skullclamp-tdc-103.jpg" data-name="Skullclamp" aria-label="Enlarge Skullclamp"><img loading="lazy" src="cards/skullclamp-tdc-103.jpg" alt="Skullclamp" width="488" height="680"></button>
+<figcaption><span class="name">Skullclamp</span><span class="usd">$4.71</span><span class="artist">Art: Igor Krstic</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/walking-ballista.jpg" data-name="Walking Ballista" aria-label="Enlarge Walking Ballista"><img loading="lazy" src="cards/walking-ballista.jpg" alt="Walking Ballista" width="488" height="680"></button>
+<figcaption><span class="name">Walking Ballista</span><span class="usd">$5.40</span><span class="artist">Art: Daniel Ljunggren</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/wheel-of-fortune.jpg" data-name="Wheel of Fortune" aria-label="Enlarge Wheel of Fortune"><img loading="lazy" src="cards/wheel-of-fortune.jpg" alt="Wheel of Fortune" width="488" height="680"></button>
+<figcaption><span class="name">Wheel of Fortune</span><span class="usd">$1.72</span><span class="artist">Art: John Matson</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Backup combo: infinite mana <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(3)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/ley-weaver.jpg" data-name="Ley Weaver" aria-label="Enlarge Ley Weaver"><img loading="lazy" src="cards/ley-weaver.jpg" alt="Ley Weaver" width="488" height="680"></button>
+<figcaption><span class="name">Ley Weaver</span><span class="usd">$0.29</span><span class="artist">Art: Livia Prima</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/sword-of-the-paruns.jpg" data-name="Sword of the Paruns" aria-label="Enlarge Sword of the Paruns"><img loading="lazy" src="cards/sword-of-the-paruns.jpg" alt="Sword of the Paruns" width="488" height="680"></button>
+<figcaption><span class="name">Sword of the Paruns</span><span class="usd">$0.75</span><span class="artist">Art: Greg Hildebrandt</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/thousand-year-elixir.jpg" data-name="Thousand-Year Elixir" aria-label="Enlarge Thousand-Year Elixir"><img loading="lazy" src="cards/thousand-year-elixir.jpg" alt="Thousand-Year Elixir" width="488" height="680"></button>
+<figcaption><span class="name">Thousand-Year Elixir</span><span class="usd">$17.48</span><span class="artist">Art: Raphael Oda</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Interaction <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(6)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/beast-within-fdc-190.jpg" data-name="Beast Within" aria-label="Enlarge Beast Within"><img loading="lazy" src="cards/beast-within-fdc-190.jpg" alt="Beast Within" width="488" height="680"></button>
+<figcaption><span class="name">Beast Within</span><span class="usd">$0.51</span><span class="artist">Art: Jesper Ejsing</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/chaos-warp.jpg" data-name="Chaos Warp" aria-label="Enlarge Chaos Warp"><img loading="lazy" src="cards/chaos-warp.jpg" alt="Chaos Warp" width="488" height="680"></button>
+<figcaption><span class="name">Chaos Warp</span><span class="usd">$0.36</span><span class="artist">Art: Trevor Claxton</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/generous-gift-blc-106.jpg" data-name="Generous Gift" aria-label="Enlarge Generous Gift"><img loading="lazy" src="cards/generous-gift-blc-106.jpg" alt="Generous Gift" width="488" height="680"></button>
+<figcaption><span class="name">Generous Gift</span><span class="usd">$1.07</span><span class="artist">Art: Chris Seaman</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/heroic-intervention-cmm-295.jpg" data-name="Heroic Intervention" aria-label="Enlarge Heroic Intervention"><img loading="lazy" src="cards/heroic-intervention-cmm-295.jpg" alt="Heroic Intervention" width="488" height="680"></button>
+<figcaption><span class="name">Heroic Intervention</span><span class="usd">$8.83</span><span class="artist">Art: James Ryman</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/path-to-exile-ecc-65.jpg" data-name="Path to Exile" aria-label="Enlarge Path to Exile"><img loading="lazy" src="cards/path-to-exile-ecc-65.jpg" alt="Path to Exile" width="488" height="680"></button>
+<figcaption><span class="name">Path to Exile</span><span class="usd">$0.94</span><span class="artist">Art: Todd Lockwood</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/swords-to-plowshares.jpg" data-name="Swords to Plowshares" aria-label="Enlarge Swords to Plowshares"><img loading="lazy" src="cards/swords-to-plowshares.jpg" alt="Swords to Plowshares" width="488" height="680"></button>
+<figcaption><span class="name">Swords to Plowshares</span><span class="usd">$2.12</span><span class="artist">Art: Izzy</span></figcaption></figure></div>
+    
+  </section>
+  
+</main>
+
+
+<footer><div class="wrap">
+  <p><b>Limited Junkyard</b> · <a href="https://www.youtube.com/@LimitedJunkyard">https://www.youtube.com/@LimitedJunkyard</a> · <a href="index.html">All Commander decks</a> · <a href="../index.html">Home</a></p>
+  <p>Card images and prices: Scryfall. Cards are shown whole and unmodified; the artist is credited under each card.</p>
+  <p>This channel is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.</p><p>Star Trek and related marks are trademarks of CBS Studios Inc. This guide is not endorsed by or affiliated with CBS or Paramount.</p><p>Avatar: The Last Airbender and related marks belong to Viacom. This page is not endorsed by or affiliated with Viacom, Nickelodeon or Paramount.</p><p>Cards from Universes Beyond sets are shown whole, as printed; their franchises&#39; names and marks belong to their owners.</p>
+  <p>Card art: Adam Paquette, Adam Rex, Alan Pollack, Alex Dos Diaz, Alex Konstad, Anna Steinbauer, April Lee, Brad Rigney, Brian Snõddy, Campbell White, Carl Frank, Chippy, Chris Rahn, Chris Rallis, Chris Seaman, Christine Choi, Christopher Rush, Cory Godbey, Craig J Spearing, Cristi Balanescu, Dan Murayama Scott, Daniel Ljunggren, Daniel Zrom, Darek Zabrocki, David Martin, Deruchenko Alexander, Donato Giancola, Efrem Palacios, Eilene Cherie, Franz Vohwinkel, Greg Hildebrandt, Grzegorz Rutkowski, Harry Conway, Henry G. Higginbotham, Igor Kieryluk, Igor Krstic, Inka Schulz, Izzy, Jaime Jones, James Paick, James Ryman, Jana Schirmer &amp; Johannes Voss, Jason A. Engle, Jesper Ejsing, Johannes Voss, John Avon, John Matson, Josu Hernaiz, Josu Solano, Jung Park, Karl Kopinski, Kev Walker, Kieran Yanner, Lake Hurwitz, Leon Tukker, Lindsey Look, Livia Prima, Lucas Graciano, Lucas Staniec, Magali Villeneuve, Marcelo Vignali, Mark Romanoski, Mark Zug, Matt Stewart, Matt Thompson, Michael Komarck, Mike Dringenberg, Paolo Parente, Princess Hidir, Ralph Horsley, Randy Vargas, Raoul Vitale, Raphael Oda, Rick Emond, Ron Spears, Rudy Siswanto, Ryan Alexander Lee, Ryan Pancoast, Ryan Valle, Sam Rowan, Seb McKinnon, Sidharth Chaturvedi, Steve Argyle, Steve Prescott, Steven Belledin, Svetlin Velinov, Titus Lunter, Todd Lockwood, Tomasz Jedruszek, Toni Infante, Trevor Claxton, Tyler Walpole, Valera Lutfullina, Volkan Baǵa, Wesley Burt, Yohann Schepacz, Zoltan Boros, Zoltan Boros &amp; Gabor Szikszai.</p>
+  <p>Fonts: Cinzel and Crimson Pro (SIL Open Font License).</p>
+</div></footer>
+
+<dialog id="big"><button type="button" aria-label="Close"><img alt=""></button></dialog>
+<script>
+(function () {
+  var dlg = document.getElementById("big"), img = dlg.querySelector("img");
+  document.addEventListener("click", function (ev) {
+    var z = ev.target.closest(".zoom");
+    if (z) { img.src = z.dataset.src; img.alt = z.dataset.name; if (dlg.showModal) dlg.showModal(); return; }
+    if (dlg.open && ev.target.closest("dialog")) { dlg.close(); return; }
+    var b = ev.target.closest(".copy");
+    if (!b) return;
+    var t = document.getElementById(b.dataset.target).value;
+    var msg = b.parentNode.querySelector(".copied") || b.closest("article, .listacts, .variant").querySelector(".copied");
+    var done = function (m) { if (msg) { msg.textContent = m; setTimeout(function () { msg.textContent = ""; }, 2500); } };
+    var fallback = function () { var a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select();
+      try { document.execCommand("copy"); done("Copied"); } catch (e) { done("Select and copy failed"); } a.remove(); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { done("Copied: paste it into Moxfield, Archidekt or TCGplayer"); }, fallback);
+    else fallback();
+  });
+})();
+</script>
+<script src="../cardpop.js" defer></script>
+</body>
+</html>
