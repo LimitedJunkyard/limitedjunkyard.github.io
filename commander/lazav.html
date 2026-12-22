@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lazav, the Multifarious: give every opponent a Phage · Commander decklists · Limited Junkyard</title>
+<meta name="description" content="A Commander deck that never attacks. Every opponent gets a Phage, and they lose the game. Full decklists with prices, every version explained.">
+<meta property="og:title" content="Lazav, the Multifarious: give every opponent a Phage">
+<meta property="og:description" content="A Commander deck that never attacks. Every opponent gets a Phage, and they lose the game.">
+<link rel="icon" href="../logo.png">
+<style>
+  /* Display: Cinzel. Body: Crimson Pro (close to the book serif on Magic cards). Both SIL OFL, bundled. */
+  @font-face { font-family: "Cinzel"; font-weight: 400 900; font-display: block;
+    src: url("../fonts/Cinzel-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+  @font-face { font-family: "Cinzel"; font-weight: 400 900; font-display: block;
+    src: url("../fonts/Cinzel-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Crimson Pro"; font-weight: 400 800; font-style: normal; font-display: block;
+    src: url("../fonts/CrimsonPro-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+  @font-face { font-family: "Crimson Pro"; font-weight: 400 800; font-style: normal; font-display: block;
+    src: url("../fonts/CrimsonPro-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Crimson Pro"; font-weight: 400 800; font-style: italic; font-display: block;
+    src: url("../fonts/CrimsonPro-italic-latin.woff2") format("woff2"); }
+  /* Commander pages: the site's cream-and-gold look (site_article.html), wider for card grids; dark mode follows the system */
+  :root { --bg: #f6f1e6; --panel: #fffdf8; --panel-2: #fbf5e3; --ink: #1d1b18; --muted: #6d6555; --gold: #8a6d1d; --gold-hi: #e6c766;
+          --line: #e2d8c0; --edge: #c9a64a; --night: #1b1a17; --ok: #2f7a4d; --out: #9a3b2c; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15171c; --panel: #1e2128; --panel-2: #262a32; --ink: #ece7da; --muted: #a29d8e; --gold: #d9b44a;
+            --line: #353a46; --edge: #8a7330; --ok: #6cc28f; --out: #e08a78; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.5 "Crimson Pro", Georgia, serif; }
+  a { color: var(--gold); }
+  h1, h2, h3 { font-family: "Cinzel", Georgia, serif; line-height: 1.2; letter-spacing: .01em; margin: 0; text-wrap: balance; }
+  p { margin: 0; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* top bar, same on every Commander page */
+  .top { background: var(--night); color: #f1ead8; position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #2c2a25; }
+  .top .wrap { display: flex; align-items: center; gap: 12px; height: 60px; }
+  .top img { width: 40px; height: 40px; border-radius: 50%; display: block; border: 2px solid var(--gold-hi); }
+  .top .name { font: 700 18px "Cinzel", Georgia, serif; color: #f1ead8; text-decoration: none; white-space: nowrap; }
+  .top nav { margin-left: auto; display: flex; align-items: center; gap: 20px; }
+  .top nav a { color: #d9d1bd; text-decoration: none; font-size: 17px; white-space: nowrap; }
+  .top nav a:hover, .top nav a[aria-current] { color: var(--gold-hi); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 8px 17px; font: 600 16px "Crimson Pro", Georgia, serif;
+         text-decoration: none; white-space: nowrap; cursor: pointer; border: 0; transition: transform .15s ease, box-shadow .15s ease; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn svg { width: 17px; height: 17px; }
+  .btn.gold { background: var(--gold-hi); color: #1d1b18 !important; box-shadow: 0 4px 14px rgba(230,199,102,.25); }
+  .btn.line { background: transparent; border: 1.5px solid var(--edge); color: var(--gold) !important; }
+  .btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--gold-hi); outline-offset: 2px; }
+
+  .crumb { font-size: 15px; color: var(--muted); padding: 18px 0 0; }
+  .crumb a { text-decoration: none; }
+  .chip { display: inline-block; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold);
+          border: 1px solid var(--edge); border-radius: 999px; padding: 2px 10px; background: var(--panel-2); white-space: nowrap; }
+  .dots { display: inline-flex; gap: 4px; vertical-align: middle; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,.25); display: inline-block; }
+  .dot.W { background: #f8f1d4; } .dot.U { background: #3d8ee0; } .dot.B { background: #2f2a2d; } .dot.R { background: #e2533c; } .dot.G { background: #3f9a5a; }
+  @media (prefers-color-scheme: dark) { .dot.B { background: #0b0a0b; border-color: #6d6555; } }
+
+  footer { margin-top: 56px; background: var(--night); color: #b9b19c; font-size: 14px; }
+  footer .wrap { padding-top: 18px; padding-bottom: 28px; }
+  footer p { margin: 4px 0; }
+  footer b { color: #f1ead8; }
+  footer a { color: var(--gold-hi); }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 16px; }
+    .top nav { gap: 12px; }
+    .top nav a.text { display: none; }
+    .top .btn { padding: 6px 12px; font-size: 15px; }
+    .top .long { display: none; }
+  }
+  @media (max-width: 420px) { .top .name { display: none; } }
+  .hero { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 34px; align-items: center; padding: 22px 0 8px; }
+  .hero .cmd img { width: 100%; height: auto; display: block; border-radius: 4.75% / 3.5%; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+  .hero .cmd figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; text-align: center; }
+  .hero h1 { font-size: clamp(30px, 4.4vw, 46px); margin: 10px 0 12px; }
+  .hero .lede { font-size: 20px; max-width: 62ch; }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px 30px; margin: 20px 0 22px; padding: 0; }
+  .facts div { display: flex; flex-direction: column; }
+  .facts dt { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .facts dd { margin: 0; font: 700 22px "Cinzel", Georgia, serif; font-variant-numeric: tabular-nums; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .subnav { position: sticky; top: 60px; z-index: 9; background: var(--bg); border-bottom: 1px solid var(--line); margin-top: 26px; }
+  .subnav .wrap { display: flex; gap: 8px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; scrollbar-width: thin; }
+  .subnav a { flex: none; text-decoration: none; color: var(--ink); border: 1px solid var(--line); background: var(--panel); border-radius: 999px;
+              padding: 5px 14px; font-size: 16px; white-space: nowrap; }
+  .subnav a:hover { border-color: var(--edge); color: var(--gold); }
+
+  section { padding-top: 46px; scroll-margin-top: 120px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  section > h2, .deckhead h2 { font-size: 27px; }
+  .h2row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding-bottom: 8px; border-bottom: 2px solid var(--edge); }
+  .h2row h2 { font-size: 23px; }
+  .h2row .count { color: var(--muted); font-size: 16px; font-variant-numeric: tabular-nums; }
+  .blurb { color: var(--muted); max-width: 72ch; }
+  .prose p { max-width: 70ch; margin-bottom: 10px; font-size: 19px; }
+  .aside { font-size: 15px; color: var(--muted); max-width: 80ch; }
+
+  /* versions */
+  .versions { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+  .ver { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px;
+         box-shadow: 0 10px 30px rgba(60,45,10,.06); }
+  .ver.main { border: 2px solid var(--edge); }
+  .ver h3 { font-size: 21px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .ver .price { font: 700 30px "Cinzel", Georgia, serif; color: var(--gold); font-variant-numeric: tabular-nums; }
+  .ver .stat { font-size: 16px; color: var(--muted); }
+  .ver .stat b { color: var(--ink); }
+  .ver p { font-size: 17px; }
+  .ver .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
+  .copied { font-size: 14px; color: var(--ok); min-height: 1em; }
+  .since { background: var(--panel-2); border-left: 4px solid var(--edge); border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: 17px; max-width: 80ch; }
+
+  /* tables */
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; width: 100%; min-width: 560px; background: var(--panel);
+          border: 1px solid var(--line); border-radius: 12px; font-size: 17px; }
+  th, td { padding: 10px 14px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  thead th { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  th:first-child, td.l { text-align: left; }
+  td.verdict { white-space: normal; text-align: left; color: var(--muted); font-size: 16px; min-width: 170px; }
+  @media (max-width: 1000px) { .c-cmd { display: none; } }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  tbody tr.main th, tbody tr.main td { font-weight: 700; }
+  tbody th a { text-decoration: none; }
+
+  /* cards */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 24px 16px; }
+  .grid.small { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 18px 12px; }
+  .card { margin: 0; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+  .zoom { all: unset; cursor: zoom-in; display: block; border-radius: 4.75% / 3.5%; position: relative; }
+  .zoom:focus-visible { outline: 3px solid var(--gold-hi); outline-offset: 3px; }
+  .card img { display: block; width: 100%; height: auto; border-radius: 4.75% / 3.5%; box-shadow: 0 2px 10px rgba(0,0,0,.28); background: var(--line); }
+  .qty { position: absolute; top: 8%; left: 6%; background: var(--night); color: var(--gold-hi); font: 700 15px "Cinzel", Georgia, serif;
+         border-radius: 999px; padding: 1px 9px; border: 1px solid var(--gold-hi); }
+  figcaption { display: flex; flex-direction: column; gap: 1px; font-size: 15px; line-height: 1.35; }
+  .name { font-weight: 700; }
+  .usd { color: var(--gold); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .note { color: var(--ink); }
+  .artist { color: var(--muted); font-size: 12px; }
+  .grid.small figcaption { font-size: 14px; }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; counter-reset: step; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+  .steps li { counter-increment: step; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .steps li p { font-size: 16px; }
+  .steps li p::before { content: counter(step) ". "; font: 700 17px "Cinzel", Georgia, serif; color: var(--gold); }
+  .steps .card .name, .steps .card .usd, .steps .card .note { display: none; }
+  .numlist { margin: 0; padding-left: 24px; max-width: 70ch; font-size: 19px; }
+  .numlist li { margin-bottom: 6px; }
+  .numlist.walk li { margin-bottom: 10px; padding-left: 4px; }
+  .numlist.walk li::marker { font: 700 17px "Cinzel", Georgia, serif; color: var(--gold); }
+  .faq { display: grid; gap: 12px; max-width: 76ch; margin: 4px 0 22px; }
+  .faq > div { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--edge); border-radius: 8px; padding: 12px 16px; }
+  .faq p { font-size: 18px; }
+  .faq .q { font-weight: 700; margin-bottom: 4px; }
+  .explain { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 24px; align-items: start; background: var(--panel);
+             border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+
+  .keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .key { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; align-items: start; background: var(--panel);
+         border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+  .key .card figcaption { display: none; }
+  .key h3 { font-size: 17px; margin-bottom: 4px; }
+  .key p { font-size: 17px; }
+
+  .swaps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  .swaps li { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 14px; align-items: start; background: var(--panel);
+              border: 1px solid var(--line); border-radius: 12px; padding: 12px; min-width: 0; }
+  .swaps .card figcaption { display: none; }
+  .swaps p { font-size: 16px; }
+  .swaps .out { color: var(--out); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .swaps .in { color: var(--ok); font-weight: 700; }
+  .swaps .artist { display: block; margin-top: 4px; }
+  .variant { background: var(--panel-2); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+  .variant h3 { font-size: 21px; }
+
+  .deck { border-top: 3px double var(--edge); margin-top: 54px; padding-top: 30px; }
+  .deckhead { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 26px; align-items: center; }
+  .deckhead .num { font: 700 15px "Cinzel", Georgia, serif; color: var(--gold); letter-spacing: .12em; text-transform: uppercase; }
+  .deckhead h2 { margin: 4px 0 8px; font-size: 30px; }
+  .deckhead .verdict { font-size: 20px; font-style: italic; }
+  .deckhead .facts { margin: 14px 0 0; }
+  .basics { color: var(--muted); }
+  details.txt summary { cursor: pointer; color: var(--gold); }
+  details.txt pre { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; max-height: 300px; overflow: auto;
+                    font-size: 14px; line-height: 1.45; white-space: pre; }
+  .listacts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+  dialog { border: 0; padding: 0; background: transparent; max-width: min(92vw, 488px); }
+  dialog::backdrop { background: rgba(6,10,14,.8); }
+  dialog img { display: block; width: 100%; height: auto; border-radius: 4.75% / 3.5%; }
+  dialog button { all: unset; cursor: zoom-out; display: block; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; gap: 18px; }
+    .hero .cmd { width: 190px; }
+    .deckhead { grid-template-columns: 110px minmax(0, 1fr); gap: 16px; }
+    .deckhead h2 { font-size: 24px; }
+    .explain { grid-template-columns: 1fr; }
+    .explain .card { width: 160px; }
+  }
+  @media (max-width: 480px) {
+    body { font-size: 17px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+    .grid.small { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 8px; }
+    .grid.small .artist { display: none; }
+    .swaps { grid-template-columns: 1fr; }
+    .swaps li { grid-template-columns: 84px minmax(0, 1fr); }
+    .key { grid-template-columns: 96px minmax(0, 1fr); }
+    .keys { grid-template-columns: 1fr; }
+    .prose p, .numlist { font-size: 18px; }
+  }
+</style>
+<link rel="stylesheet" href="../cardpop.css">
+</head>
+<body>
+
+
+
+
+
+<header class="top"><div class="wrap">
+  <a href="https://www.youtube.com/@LimitedJunkyard"><img src="../logo.png" alt="Limited Junkyard on YouTube"></a>
+  <a class="name" href="../index.html">Limited Junkyard</a>
+  <nav>
+    <a class="text" href="../index.html">Home</a>
+    <a href="index.html" aria-current="page">Commander<span class="long"> decks</span></a>
+    <a class="btn gold" href="https://www.youtube.com/@LimitedJunkyard"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>YouTube</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <p class="crumb"><a href="../index.html">Home</a> › <a href="index.html">Commander decks</a> › Lazav, the Multifarious</p>
+
+  <div class="hero">
+    <figure class="cmd card" style="margin:0"><button type="button" class="zoom" data-src="cards/lazav-the-multifarious.jpg" data-name="Lazav, the Multifarious" aria-label="Enlarge Lazav, the Multifarious"><img src="cards/lazav-the-multifarious.jpg" alt="Lazav, the Multifarious" width="488" height="680"></button>
+      <figcaption>Art: Yongjae Choi</figcaption></figure>
+    <div>
+      <span class="chip">Commander #4 · Guilds of Ravnica</span> <span class="dots"><span class="dot U" title="U"></span><span class="dot B" title="B"></span></span>
+      <h1>Lazav, the Multifarious: give every opponent a Phage</h1>
+      <p class="lede"><span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/phage-the-untouchable.jpg" data-name="Phage the Untouchable" data-artist="Ron Spears">Phage the Untouchable</span> has a unique rule. If she enters the battlefield and you didn't cast her from your hand, you lose the game. When her card says "you", it means whoever controls her. So this deck gives every opponent a <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/phage-the-untouchable.jpg" data-name="Phage the Untouchable" data-artist="Ron Spears">Phage</span>. No attacks. No damage. Three players sit down with forty life, and three players get up with forty life. They just aren't in the game anymore. Here are both versions: the $118 deck, and the $4,024 troll version.</p>
+      
+      <dl class="facts"><div><dt>Decks</dt><dd>2</dd></div>
+        <div><dt>The $118 deck</dt><dd>$126</dd></div><div><dt>The $4,024 troll version</dt><dd>$4,181</dd></div></dl>
+      
+      <div class="cta">
+        <a class="btn gold" href="https://www.youtube.com/watch?v=2kYVZoH2T78"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>Watch the video</a>
+        <a class="btn line" href="#scoreboard">Compare the two decks ↓</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+
+<nav class="subnav" aria-label="On this page"><div class="wrap">
+  <a href="#scoreboard">Scoreboard</a><a href="#copies">How it kills</a>
+  <a href="#budget">1 · $118</a><a href="#max">2 · $4,024</a>
+</div></nav>
+<main class="wrap">
+  <section id="scoreboard">
+    <h2>The two decks</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Deck</th><th class="c-cmd">Commander</th><th>Price</th><th>Turn 9</th><th>Turn 10</th><th>Turn 12</th><th class="l">Verdict</th></tr></thead>
+      <tbody><tr><th scope="row"><a href="#budget">1. The $118 deck</a></th><td class="l c-cmd"><span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/lazav-the-multifarious.jpg" data-name="Lazav, the Multifarious" data-artist="Yongjae Choi">Lazav, the Multifarious</span></td><td>$126</td>
+        <td>66%</td><td>86%</td><td>96%</td><td class="verdict">The one to build. <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/phage-the-untouchable.jpg" data-name="Phage the Untouchable" data-artist="Ron Spears">Phage</span> around turn six, the whole table out by turn nine or ten.</td></tr><tr><th scope="row"><a href="#max">2. The $4,024 troll version</a></th><td class="l c-cmd"><span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/lazav-the-multifarious.jpg" data-name="Lazav, the Multifarious" data-artist="Yongjae Choi">Lazav, the Multifarious</span></td><td>$4,181</td>
+        <td>65%</td><td>81%</td><td>93%</td><td class="verdict">For people who own the fancy cards. The first kill a turn early. The table on the same turn.</td></tr></tbody>
+    </table></div>
+    <p class="aside">Table dead by turn N. 20,000 simulated games per deck, three opponents at 40 life who do nothing, so the numbers are a ceiling, not a win rate. Prices: the cheapest printing of each card, Scryfall, 22 December 2026; basic lands not counted.</p>
+  </section>
+
+  <section id="copies">
+    <h2>How a gift makes the whole table lose</h2>
+    <div class="explain">
+      
+      <figure class="card"><button type="button" class="zoom" data-src="cards/echocasting-symposium.jpg" data-name="Echocasting Symposium" aria-label="Enlarge Echocasting Symposium"><img loading="lazy" src="cards/echocasting-symposium.jpg" alt="Echocasting Symposium" width="488" height="680"></button>
+<figcaption><span class="name">Echocasting Symposium</span><span class="usd">$3.28</span><span class="artist">Art: Fajareka Setiawan</span></figcaption></figure>
+      <div class="prose"><ol class="numlist"><li><span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/phage-the-untouchable.jpg" data-name="Phage the Untouchable" data-artist="Ron Spears">Phage</span> can't be the commander. From the command zone, she's never cast from your hand, so she kills you the moment she lands. The commander is <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/lazav-the-multifarious.jpg" data-name="Lazav, the Multifarious" data-artist="Yongjae Choi">Lazav, the Multifarious</span>: two mana, blue and black.</li><li>Step one: get a <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/phage-the-untouchable.jpg" data-name="Phage the Untouchable" data-artist="Ron Spears">Phage</span> on your side that doesn't kill you. Cast her from your hand, or put her in the graveyard with <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/entomb.jpg" data-name="Entomb" data-artist="Seb McKinnon">Entomb</span> or <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/buried-alive.jpg" data-name="Buried Alive" data-artist="Greg Staples">Buried Alive</span> and let <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/lazav-the-multifarious.jpg" data-name="Lazav, the Multifarious" data-artist="Yongjae Choi">Lazav</span> become a copy of her for seven mana. <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/lazav-the-multifarious.jpg" data-name="Lazav, the Multifarious" data-artist="Yongjae Choi">Lazav</span> never enters as <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/phage-the-untouchable.jpg" data-name="Phage the Untouchable" data-artist="Ron Spears">Phage</span>, he was already on the battlefield, so nothing triggers. <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/body-double.jpg" data-name="Body Double" data-artist="Winona Nelson">Body Double</span> and <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/dimir-doppelganger.jpg" data-name="Dimir Doppelganger" data-artist="Jim Murray">Dimir Doppelganger</span> copy her too.</li><li>Step two: find <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/echocasting-symposium.jpg" data-name="Echocasting Symposium" data-artist="Fajareka Setiawan">Echocasting Symposium</span>. Six mana: target player creates a token that's a copy of target creature you control. The player is an opponent, the creature is your <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/phage-the-untouchable.jpg" data-name="Phage the Untouchable" data-artist="Ron Spears">Phage</span>. The token enters on their side, nobody cast it, and they lose the game.</li><li>It's a Paradigm: once it resolves, you get a free copy of it in each of your turns after that. One opponent a turn. Fourteen tutors find it, and <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/archaeomancer.jpg" data-name="Archaeomancer" data-artist="Aurore Folny">Archaeomancer</span> or <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/mnemonic-wall.jpg" data-name="Mnemonic Wall" data-artist="Trevor Claxton">Mnemonic Wall</span> brings it back if it gets countered.</li><li>Step three: copy it. <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/twincast.jpg" data-name="Twincast" data-artist="Christopher Moeller">Twincast</span>, <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/insidious-will.jpg" data-name="Insidious Will" data-artist="Anthony Palumbo">Insidious Will</span> and <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/lithoform-engine.jpg" data-name="Lithoform Engine" data-artist="Colin Boyer">Lithoform Engine</span> each make another copy, and every copy is a <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/phage-the-untouchable.jpg" data-name="Phage the Untouchable" data-artist="Ron Spears">Phage</span> for another opponent. On a lucky turn, the whole table loses at once.</li></ol>
+        <p class="aside" style="margin-top:10px">The bad news: <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/torpor-orb.jpg" data-name="Torpor Orb" data-artist="Robin Olausson">Torpor Orb</span> and <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/hushbringer.jpg" data-name="Hushbringer" data-artist="Bastien L. Deharme">Hushbringer</span> stop creatures from triggering when they enter, so <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/phage-the-untouchable.jpg" data-name="Phage the Untouchable" data-artist="Ron Spears">Phage</span> arrives on their side and nothing happens. <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/platinum-angel.jpg" data-name="Platinum Angel" data-artist="Brom">Platinum Angel</span>'s controller can't lose the game, so they keep her, and attack you with your own gift. Hold the counterspells for those. Once a <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/torpor-orb.jpg" data-name="Torpor Orb" data-artist="Robin Olausson">Torpor Orb</span> lands, the cheap deck has no way to remove it.</p></div>
+    </div>
+  </section>
+
+  
+  <section class="deck" id="budget">
+    <div class="deckhead">
+      <figure class="card"><button type="button" class="zoom" data-src="cards/lazav-the-multifarious.jpg" data-name="Lazav, the Multifarious" aria-label="Enlarge Lazav, the Multifarious"><img loading="lazy" src="cards/lazav-the-multifarious.jpg" alt="Lazav, the Multifarious" width="488" height="680"></button>
+<figcaption><span class="name">Lazav, the Multifarious</span><span class="usd">$0.38</span><span class="artist">Art: Yongjae Choi</span></figcaption></figure>
+      <div>
+        <span class="num">Deck 1</span> <span class="dots"><span class="dot U" title="U"></span><span class="dot B" title="B"></span></span>
+        <h2>The $118 deck</h2>
+        <p class="verdict">The one to build. <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/phage-the-untouchable.jpg" data-name="Phage the Untouchable" data-artist="Ron Spears">Phage</span> around turn six, the whole table out by turn nine or ten.</p>
+        <dl class="facts"><div><dt>Commander</dt><dd style="font-size:18px"><span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/lazav-the-multifarious.jpg" data-name="Lazav, the Multifarious" data-artist="Yongjae Choi">Lazav, the Multifarious</span></dd></div><div><dt>Price</dt><dd>$126.31</dd></div>
+          <div><dt>Table dead by turn 9</dt><dd>66%</dd></div><div><dt>Table dead by turn 10</dt><dd>86%</dd></div><div><dt>Table dead by turn 12</dt><dd>96%</dd></div></dl>
+        <p class="aside" style="margin-top:6px">A <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/phage-the-untouchable.jpg" data-name="Phage the Untouchable" data-artist="Ron Spears">Phage</span> on your side by turn six in 51% of games, by turn seven in 78%. The first opponent is out by turn eight in 76%. How the <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/phage-the-untouchable.jpg" data-name="Phage the Untouchable" data-artist="Ron Spears">Phage</span> got there: cast from hand 56%, <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/lazav-the-multifarious.jpg" data-name="Lazav, the Multifarious" data-artist="Yongjae Choi">Lazav</span> 32%, <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/dimir-doppelganger.jpg" data-name="Dimir Doppelganger" data-artist="Jim Murray">Dimir Doppelganger</span> 6%, <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/body-double.jpg" data-name="Body Double" data-artist="Winona Nelson">Body Double</span> 6%.</p>
+      </div>
+    </div>
+    <div class="prose"><p><span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/lazav-the-multifarious.jpg" data-name="Lazav, the Multifarious" data-artist="Yongjae Choi">Lazav</span> comes down on turn two and waits. Your first turns dig: loot, <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/entomb.jpg" data-name="Entomb" data-artist="Seb McKinnon">Entomb</span>, <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/buried-alive.jpg" data-name="Buried Alive" data-artist="Greg Staples">Buried Alive</span>, and the tutors.</p><p><span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/phage-the-untouchable.jpg" data-name="Phage the Untouchable" data-artist="Ron Spears">Phage</span> shows up around turn six, the <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/echocasting-symposium.jpg" data-name="Echocasting Symposium" data-artist="Fajareka Setiawan">Symposium</span> a turn or two later. The first opponent is gone by turn eight, and the whole table by turn nine or ten.</p><p>A sweet little extra: <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/lazav-the-multifarious.jpg" data-name="Lazav, the Multifarious" data-artist="Yongjae Choi">Lazav</span> has been on the battlefield since turn two, so the turn he becomes <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/phage-the-untouchable.jpg" data-name="Phage the Untouchable" data-artist="Ron Spears">Phage</span> he can attack right away. <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/aqueous-form.jpg" data-name="Aqueous Form" data-artist="Slawomir Maniak">Aqueous Form</span> or <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/whispersilk-cloak-dsc-257.jpg" data-name="Whispersilk Cloak" data-artist="Daren Bader">Whispersilk Cloak</span>, and nobody blocks him. Whoever he hits is out of the game. The deck never needs to attack. It just doesn't turn down a free one.</p></div>
+    
+    
+    <h3 style="font-size:20px">Fair questions</h3>
+    <div class="faq"><div><p class="q">Why isn't <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/phage-the-untouchable.jpg" data-name="Phage the Untouchable" data-artist="Ron Spears">Phage</span> the commander?</p><p>From the command zone she&#39;s never cast from your hand, so she makes you lose the moment she enters.</p></div><div><p class="q">Doesn't <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/lazav-the-multifarious.jpg" data-name="Lazav, the Multifarious" data-artist="Yongjae Choi">Lazav</span> die to <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/phage-the-untouchable.jpg" data-name="Phage the Untouchable" data-artist="Ron Spears">Phage</span>'s rule?</p><p>No. <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/lazav-the-multifarious.jpg" data-name="Lazav, the Multifarious" data-artist="Yongjae Choi">Lazav</span> becomes a copy of her while he's already on the battlefield. He never enters as <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/phage-the-untouchable.jpg" data-name="Phage the Untouchable" data-artist="Ron Spears">Phage</span>, so her enters line never triggers.</p></div><div><p class="q">Can&#39;t they just keep the token?</p><p>Only if her enters trigger can't happen (<span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/torpor-orb.jpg" data-name="Torpor Orb" data-artist="Robin Olausson">Torpor Orb</span>, <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/hushbringer.jpg" data-name="Hushbringer" data-artist="Bastien L. Deharme">Hushbringer</span>) or they can't lose (<span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/platinum-angel.jpg" data-name="Platinum Angel" data-artist="Brom">Platinum Angel</span>). Otherwise it enters on their side, they never cast it, and they lose.</p></div><div><p class="q">What about the legend rule?</p><p>It never bites: every <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/phage-the-untouchable.jpg" data-name="Phage the Untouchable" data-artist="Ron Spears">Phage</span> is on a different player's side.</p></div></div>
+    
+    
+    
+    <h3 style="font-size:20px">Key cards</h3>
+    <div class="keys"><div class="key"><figure class="card"><button type="button" class="zoom" data-src="cards/lazav-the-multifarious.jpg" data-name="Lazav, the Multifarious" aria-label="Enlarge Lazav, the Multifarious"><img loading="lazy" src="cards/lazav-the-multifarious.jpg" alt="Lazav, the Multifarious" width="488" height="680"></button>
+<figcaption><span class="name">Lazav, the Multifarious</span><span class="usd">$0.38</span><span class="artist">Art: Yongjae Choi</span></figcaption></figure><div><h3>Lazav, the Multifarious</h3><p>The commander. Becomes a copy of <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/phage-the-untouchable.jpg" data-name="Phage the Untouchable" data-artist="Ron Spears">Phage</span> from the graveyard, and never enters as her.</p><p class="artist">Art: Yongjae Choi</p></div></div><div class="key"><figure class="card"><button type="button" class="zoom" data-src="cards/phage-the-untouchable.jpg" data-name="Phage the Untouchable" aria-label="Enlarge Phage the Untouchable"><img loading="lazy" src="cards/phage-the-untouchable.jpg" alt="Phage the Untouchable" width="488" height="680"></button>
+<figcaption><span class="name">Phage the Untouchable</span><span class="usd">$11.10</span><span class="artist">Art: Ron Spears</span></figcaption></figure><div><h3>Phage the Untouchable</h3><p>If she enters and you didn&#39;t cast her from your hand, you lose the game.</p><p class="artist">Art: Ron Spears</p></div></div><div class="key"><figure class="card"><button type="button" class="zoom" data-src="cards/echocasting-symposium.jpg" data-name="Echocasting Symposium" aria-label="Enlarge Echocasting Symposium"><img loading="lazy" src="cards/echocasting-symposium.jpg" alt="Echocasting Symposium" width="488" height="680"></button>
+<figcaption><span class="name">Echocasting Symposium</span><span class="usd">$3.28</span><span class="artist">Art: Fajareka Setiawan</span></figcaption></figure><div><h3>Echocasting Symposium</h3><p>An opponent creates a token copy of your <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/phage-the-untouchable.jpg" data-name="Phage the Untouchable" data-artist="Ron Spears">Phage</span>. A Paradigm: a free copy every turn after.</p><p class="artist">Art: Fajareka Setiawan</p></div></div><div class="key"><figure class="card"><button type="button" class="zoom" data-src="cards/twincast.jpg" data-name="Twincast" aria-label="Enlarge Twincast"><img loading="lazy" src="cards/twincast.jpg" alt="Twincast" width="488" height="680"></button>
+<figcaption><span class="name">Twincast</span><span class="usd">$7.01</span><span class="artist">Art: Christopher Moeller</span></figcaption></figure><div><h3>Twincast</h3><p>Copies the <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/echocasting-symposium.jpg" data-name="Echocasting Symposium" data-artist="Fajareka Setiawan">Symposium</span>: one more opponent.</p><p class="artist">Art: Christopher Moeller</p></div></div><div class="key"><figure class="card"><button type="button" class="zoom" data-src="cards/insidious-will.jpg" data-name="Insidious Will" aria-label="Enlarge Insidious Will"><img loading="lazy" src="cards/insidious-will.jpg" alt="Insidious Will" width="488" height="680"></button>
+<figcaption><span class="name">Insidious Will</span><span class="usd">$0.35</span><span class="artist">Art: Anthony Palumbo</span></figcaption></figure><div><h3>Insidious Will</h3><p>Copies the <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/echocasting-symposium.jpg" data-name="Echocasting Symposium" data-artist="Fajareka Setiawan">Symposium</span> too, or counters what tries to stop it.</p><p class="artist">Art: Anthony Palumbo</p></div></div><div class="key"><figure class="card"><button type="button" class="zoom" data-src="cards/lithoform-engine.jpg" data-name="Lithoform Engine" aria-label="Enlarge Lithoform Engine"><img loading="lazy" src="cards/lithoform-engine.jpg" alt="Lithoform Engine" width="488" height="680"></button>
+<figcaption><span class="name">Lithoform Engine</span><span class="usd">$5.72</span><span class="artist">Art: Colin Boyer</span></figcaption></figure><div><h3>Lithoform Engine</h3><p>Three mana and a tap: copies the <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/echocasting-symposium.jpg" data-name="Echocasting Symposium" data-artist="Fajareka Setiawan">Symposium</span>, every turn.</p><p class="artist">Art: Colin Boyer</p></div></div><div class="key"><figure class="card"><button type="button" class="zoom" data-src="cards/entomb.jpg" data-name="Entomb" aria-label="Enlarge Entomb"><img loading="lazy" src="cards/entomb.jpg" alt="Entomb" width="488" height="680"></button>
+<figcaption><span class="name">Entomb</span><span class="usd">$17.58</span><span class="artist">Art: Seb McKinnon</span></figcaption></figure><div><h3>Entomb</h3><p><span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/phage-the-untouchable.jpg" data-name="Phage the Untouchable" data-artist="Ron Spears">Phage</span> straight into the graveyard for <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/lazav-the-multifarious.jpg" data-name="Lazav, the Multifarious" data-artist="Yongjae Choi">Lazav</span>.</p><p class="artist">Art: Seb McKinnon</p></div></div><div class="key"><figure class="card"><button type="button" class="zoom" data-src="cards/body-double.jpg" data-name="Body Double" aria-label="Enlarge Body Double"><img loading="lazy" src="cards/body-double.jpg" alt="Body Double" width="488" height="680"></button>
+<figcaption><span class="name">Body Double</span><span class="usd">$0.26</span><span class="artist">Art: Winona Nelson</span></figcaption></figure><div><h3>Body Double</h3><p>Enters as a copy of <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/phage-the-untouchable.jpg" data-name="Phage the Untouchable" data-artist="Ron Spears">Phage</span> in your graveyard. It was cast, from your hand.</p><p class="artist">Art: Winona Nelson</p></div></div><div class="key"><figure class="card"><button type="button" class="zoom" data-src="cards/archaeomancer.jpg" data-name="Archaeomancer" aria-label="Enlarge Archaeomancer"><img loading="lazy" src="cards/archaeomancer.jpg" alt="Archaeomancer" width="488" height="680"></button>
+<figcaption><span class="name">Archaeomancer</span><span class="usd">$0.24</span><span class="artist">Art: Aurore Folny</span></figcaption></figure><div><h3>Archaeomancer</h3><p>Brings the <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/echocasting-symposium.jpg" data-name="Echocasting Symposium" data-artist="Fajareka Setiawan">Symposium</span> back if it gets countered.</p><p class="artist">Art: Aurore Folny</p></div></div></div>
+    
+    
+    <div class="h2row" style="margin-top:10px"><h2>The full list</h2><span class="count">100 cards · 37 lands · $126.31</span></div>
+    <div class="listacts"><button type="button" class="btn line copy" data-target="list-budget">Copy the 100 cards</button><span class="copied" aria-live="polite"></span></div>
+    <textarea id="list-budget" hidden>1 Lazav, the Multifarious
+1 Phage the Untouchable
+1 Echocasting Symposium
+1 Twincast
+1 Insidious Will
+1 Lithoform Engine
+1 Aqueous Form
+1 Whispersilk Cloak
+1 Body Double
+1 Dimir Doppelganger
+1 Likeness Looter
+1 Buried Alive
+1 Final Parting
+1 Entomb
+1 Thought Scour
+1 Merfolk Looter
+1 Frantic Search
+1 Diabolic Tutor
+1 Dark Petition
+1 Increasing Ambition
+1 Mastermind&#39;s Acquisition
+1 Demonic Collusion
+1 Diabolic Revelation
+1 Rune-Scarred Demon
+1 Wishclaw Talisman
+1 Solve the Equation
+1 Personal Tutor
+1 Netherborn Phalanx
+1 Ethereal Usher
+1 Lim-Dûl&#39;s Vault
+1 Profane Tutor
+1 Archaeomancer
+1 Mnemonic Wall
+1 Sol Ring
+1 Arcane Signet
+1 Dimir Signet
+1 Talisman of Dominance
+1 Fellwar Stone
+1 Mind Stone
+1 Thought Vessel
+1 Charcoal Diamond
+1 Sky Diamond
+1 Dimir Locket
+1 Commander&#39;s Sphere
+1 Worn Powerstone
+1 Thran Dynamo
+1 Hedron Archive
+1 Dark Ritual
+1 Night&#39;s Whisper
+1 Sign in Blood
+1 Read the Bones
+1 Ponder
+1 Preordain
+1 Brainstorm
+1 Fact or Fiction
+1 Phyrexian Arena
+1 Counterspell
+1 Arcane Denial
+1 Negate
+1 Infernal Grasp
+1 Go for the Throat
+1 Feed the Swarm
+1 Pongify
+1 Command Tower
+1 Path of Ancestry
+1 Exotic Orchard
+1 Dimir Aqueduct
+1 Salt Marsh
+1 Choked Estuary
+1 Sunken Hollow
+1 Drowned Catacomb
+1 Underground River
+1 Darkwater Catacombs
+1 Temple of Deceit
+1 Dimir Guildgate
+1 Jwar Isle Refuge
+1 Fetid Pools
+1 Tainted Isle
+1 River of Tears
+1 Crypt of Agadeem
+1 Myriad Landscape
+1 Temple of the False God
+1 Mystic Sanctuary
+11 Swamp
+6 Island</textarea>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Commander <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(1)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/lazav-the-multifarious.jpg" data-name="Lazav, the Multifarious" aria-label="Enlarge Lazav, the Multifarious"><img loading="lazy" src="cards/lazav-the-multifarious.jpg" alt="Lazav, the Multifarious" width="488" height="680"></button>
+<figcaption><span class="name">Lazav, the Multifarious</span><span class="usd">$0.38</span><span class="artist">Art: Yongjae Choi</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">The gift: Phage, the spell that gives it away, and copies of that spell <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(5)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/phage-the-untouchable.jpg" data-name="Phage the Untouchable" aria-label="Enlarge Phage the Untouchable"><img loading="lazy" src="cards/phage-the-untouchable.jpg" alt="Phage the Untouchable" width="488" height="680"></button>
+<figcaption><span class="name">Phage the Untouchable</span><span class="usd">$11.10</span><span class="artist">Art: Ron Spears</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/echocasting-symposium.jpg" data-name="Echocasting Symposium" aria-label="Enlarge Echocasting Symposium"><img loading="lazy" src="cards/echocasting-symposium.jpg" alt="Echocasting Symposium" width="488" height="680"></button>
+<figcaption><span class="name">Echocasting Symposium</span><span class="usd">$3.28</span><span class="artist">Art: Fajareka Setiawan</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/twincast.jpg" data-name="Twincast" aria-label="Enlarge Twincast"><img loading="lazy" src="cards/twincast.jpg" alt="Twincast" width="488" height="680"></button>
+<figcaption><span class="name">Twincast</span><span class="usd">$7.01</span><span class="artist">Art: Christopher Moeller</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/insidious-will.jpg" data-name="Insidious Will" aria-label="Enlarge Insidious Will"><img loading="lazy" src="cards/insidious-will.jpg" alt="Insidious Will" width="488" height="680"></button>
+<figcaption><span class="name">Insidious Will</span><span class="usd">$0.35</span><span class="artist">Art: Anthony Palumbo</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/lithoform-engine.jpg" data-name="Lithoform Engine" aria-label="Enlarge Lithoform Engine"><img loading="lazy" src="cards/lithoform-engine.jpg" alt="Lithoform Engine" width="488" height="680"></button>
+<figcaption><span class="name">Lithoform Engine</span><span class="usd">$5.72</span><span class="artist">Art: Colin Boyer</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">The side job: Lazav-as-Phage attacks, and nobody can block him (his idea, 2026-12-03) <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(2)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/aqueous-form.jpg" data-name="Aqueous Form" aria-label="Enlarge Aqueous Form"><img loading="lazy" src="cards/aqueous-form.jpg" alt="Aqueous Form" width="488" height="680"></button>
+<figcaption><span class="name">Aqueous Form</span><span class="usd">$0.28</span><span class="artist">Art: Slawomir Maniak</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/whispersilk-cloak-dsc-257.jpg" data-name="Whispersilk Cloak" aria-label="Enlarge Whispersilk Cloak"><img loading="lazy" src="cards/whispersilk-cloak-dsc-257.jpg" alt="Whispersilk Cloak" width="488" height="680"></button>
+<figcaption><span class="name">Whispersilk Cloak</span><span class="usd">$1.83</span><span class="artist">Art: Daren Bader</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Other ways to have a Phage that doesn&#39;t kill us <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(3)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/body-double.jpg" data-name="Body Double" aria-label="Enlarge Body Double"><img loading="lazy" src="cards/body-double.jpg" alt="Body Double" width="488" height="680"></button>
+<figcaption><span class="name">Body Double</span><span class="usd">$0.26</span><span class="artist">Art: Winona Nelson</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/dimir-doppelganger.jpg" data-name="Dimir Doppelganger" aria-label="Enlarge Dimir Doppelganger"><img loading="lazy" src="cards/dimir-doppelganger.jpg" alt="Dimir Doppelganger" width="488" height="680"></button>
+<figcaption><span class="name">Dimir Doppelganger</span><span class="usd">$0.53</span><span class="artist">Art: Jim Murray</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/likeness-looter.jpg" data-name="Likeness Looter" aria-label="Enlarge Likeness Looter"><img loading="lazy" src="cards/likeness-looter.jpg" alt="Likeness Looter" width="488" height="680"></button>
+<figcaption><span class="name">Likeness Looter</span><span class="usd">$2.47</span><span class="artist">Art: Ben Hill</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Phage into the graveyard <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(6)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/buried-alive.jpg" data-name="Buried Alive" aria-label="Enlarge Buried Alive"><img loading="lazy" src="cards/buried-alive.jpg" alt="Buried Alive" width="488" height="680"></button>
+<figcaption><span class="name">Buried Alive</span><span class="usd">$2.16</span><span class="artist">Art: Greg Staples</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/final-parting.jpg" data-name="Final Parting" aria-label="Enlarge Final Parting"><img loading="lazy" src="cards/final-parting.jpg" alt="Final Parting" width="488" height="680"></button>
+<figcaption><span class="name">Final Parting</span><span class="usd">$0.61</span><span class="artist">Art: Eric Deschamps</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/entomb.jpg" data-name="Entomb" aria-label="Enlarge Entomb"><img loading="lazy" src="cards/entomb.jpg" alt="Entomb" width="488" height="680"></button>
+<figcaption><span class="name">Entomb</span><span class="usd">$17.58</span><span class="artist">Art: Seb McKinnon</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/thought-scour.jpg" data-name="Thought Scour" aria-label="Enlarge Thought Scour"><img loading="lazy" src="cards/thought-scour.jpg" alt="Thought Scour" width="488" height="680"></button>
+<figcaption><span class="name">Thought Scour</span><span class="usd">$0.40</span><span class="artist">Art: Julie Dillon</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/merfolk-looter.jpg" data-name="Merfolk Looter" aria-label="Enlarge Merfolk Looter"><img loading="lazy" src="cards/merfolk-looter.jpg" alt="Merfolk Looter" width="488" height="680"></button>
+<figcaption><span class="name">Merfolk Looter</span><span class="usd">$0.36</span><span class="artist">Art: Tristan Elwell</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/frantic-search-woc-93.jpg" data-name="Frantic Search" aria-label="Enlarge Frantic Search"><img loading="lazy" src="cards/frantic-search-woc-93.jpg" alt="Frantic Search" width="488" height="680"></button>
+<figcaption><span class="name">Frantic Search</span><span class="usd">$0.50</span><span class="artist">Art: Mitchell Malloy</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Tutors <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(14)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/diabolic-tutor.jpg" data-name="Diabolic Tutor" aria-label="Enlarge Diabolic Tutor"><img loading="lazy" src="cards/diabolic-tutor.jpg" alt="Diabolic Tutor" width="488" height="680"></button>
+<figcaption><span class="name">Diabolic Tutor</span><span class="usd">$1.10</span><span class="artist">Art: Greg Staples</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/dark-petition.jpg" data-name="Dark Petition" aria-label="Enlarge Dark Petition"><img loading="lazy" src="cards/dark-petition.jpg" alt="Dark Petition" width="488" height="680"></button>
+<figcaption><span class="name">Dark Petition</span><span class="usd">$4.09</span><span class="artist">Art: Igor Kieryluk</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/increasing-ambition.jpg" data-name="Increasing Ambition" aria-label="Enlarge Increasing Ambition"><img loading="lazy" src="cards/increasing-ambition.jpg" alt="Increasing Ambition" width="488" height="680"></button>
+<figcaption><span class="name">Increasing Ambition</span><span class="usd">$1.62</span><span class="artist">Art: Volkan Baǵa</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/mastermind-s-acquisition.jpg" data-name="Mastermind&#39;s Acquisition" aria-label="Enlarge Mastermind&#39;s Acquisition"><img loading="lazy" src="cards/mastermind-s-acquisition.jpg" alt="Mastermind&#39;s Acquisition" width="488" height="680"></button>
+<figcaption><span class="name">Mastermind&#39;s Acquisition</span><span class="usd">$1.16</span><span class="artist">Art: Svetlin Velinov</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/demonic-collusion.jpg" data-name="Demonic Collusion" aria-label="Enlarge Demonic Collusion"><img loading="lazy" src="cards/demonic-collusion.jpg" alt="Demonic Collusion" width="488" height="680"></button>
+<figcaption><span class="name">Demonic Collusion</span><span class="usd">$3.00</span><span class="artist">Art: Jim Nelson</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/diabolic-revelation.jpg" data-name="Diabolic Revelation" aria-label="Enlarge Diabolic Revelation"><img loading="lazy" src="cards/diabolic-revelation.jpg" alt="Diabolic Revelation" width="488" height="680"></button>
+<figcaption><span class="name">Diabolic Revelation</span><span class="usd">$2.50</span><span class="artist">Art: Raymond Swanland</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/rune-scarred-demon.jpg" data-name="Rune-Scarred Demon" aria-label="Enlarge Rune-Scarred Demon"><img loading="lazy" src="cards/rune-scarred-demon.jpg" alt="Rune-Scarred Demon" width="488" height="680"></button>
+<figcaption><span class="name">Rune-Scarred Demon</span><span class="usd">$1.07</span><span class="artist">Art: Michael Komarck</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/wishclaw-talisman.jpg" data-name="Wishclaw Talisman" aria-label="Enlarge Wishclaw Talisman"><img loading="lazy" src="cards/wishclaw-talisman.jpg" alt="Wishclaw Talisman" width="488" height="680"></button>
+<figcaption><span class="name">Wishclaw Talisman</span><span class="usd">$2.22</span><span class="artist">Art: Daarken</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/solve-the-equation.jpg" data-name="Solve the Equation" aria-label="Enlarge Solve the Equation"><img loading="lazy" src="cards/solve-the-equation.jpg" alt="Solve the Equation" width="488" height="680"></button>
+<figcaption><span class="name">Solve the Equation</span><span class="usd">$3.59</span><span class="artist">Art: Lie Setiawan</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/personal-tutor.jpg" data-name="Personal Tutor" aria-label="Enlarge Personal Tutor"><img loading="lazy" src="cards/personal-tutor.jpg" alt="Personal Tutor" width="488" height="680"></button>
+<figcaption><span class="name">Personal Tutor</span><span class="usd">$5.20</span><span class="artist">Art: Julie Dillon</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/netherborn-phalanx.jpg" data-name="Netherborn Phalanx" aria-label="Enlarge Netherborn Phalanx"><img loading="lazy" src="cards/netherborn-phalanx.jpg" alt="Netherborn Phalanx" width="488" height="680"></button>
+<figcaption><span class="name">Netherborn Phalanx</span><span class="usd">$0.59</span><span class="artist">Art: Christopher Rush</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/ethereal-usher.jpg" data-name="Ethereal Usher" aria-label="Enlarge Ethereal Usher"><img loading="lazy" src="cards/ethereal-usher.jpg" alt="Ethereal Usher" width="488" height="680"></button>
+<figcaption><span class="name">Ethereal Usher</span><span class="usd">$0.26</span><span class="artist">Art: Mark A. Nelson</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/lim-d-l-s-vault.jpg" data-name="Lim-Dûl&#39;s Vault" aria-label="Enlarge Lim-Dûl&#39;s Vault"><img loading="lazy" src="cards/lim-d-l-s-vault.jpg" alt="Lim-Dûl&#39;s Vault" width="488" height="680"></button>
+<figcaption><span class="name">Lim-Dûl&#39;s Vault</span><span class="usd">$3.75</span><span class="artist">Art: Wayne England</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/profane-tutor.jpg" data-name="Profane Tutor" aria-label="Enlarge Profane Tutor"><img loading="lazy" src="cards/profane-tutor.jpg" alt="Profane Tutor" width="488" height="680"></button>
+<figcaption><span class="name">Profane Tutor</span><span class="usd">$4.12</span><span class="artist">Art: Richard Kane Ferguson</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">The spell back from the graveyard <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(2)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/archaeomancer.jpg" data-name="Archaeomancer" aria-label="Enlarge Archaeomancer"><img loading="lazy" src="cards/archaeomancer.jpg" alt="Archaeomancer" width="488" height="680"></button>
+<figcaption><span class="name">Archaeomancer</span><span class="usd">$0.24</span><span class="artist">Art: Aurore Folny</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/mnemonic-wall.jpg" data-name="Mnemonic Wall" aria-label="Enlarge Mnemonic Wall"><img loading="lazy" src="cards/mnemonic-wall.jpg" alt="Mnemonic Wall" width="488" height="680"></button>
+<figcaption><span class="name">Mnemonic Wall</span><span class="usd">$0.17</span><span class="artist">Art: Trevor Claxton</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Mana <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(15)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/sol-ring-fdc-286.jpg" data-name="Sol Ring" aria-label="Enlarge Sol Ring"><img loading="lazy" src="cards/sol-ring-fdc-286.jpg" alt="Sol Ring" width="488" height="680"></button>
+<figcaption><span class="name">Sol Ring</span><span class="usd">$1.24</span><span class="artist">Art: Mike Bierek</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/arcane-signet-frc-20.jpg" data-name="Arcane Signet" aria-label="Enlarge Arcane Signet"><img loading="lazy" src="cards/arcane-signet-frc-20.jpg" alt="Arcane Signet" width="488" height="680"></button>
+<figcaption><span class="name">Arcane Signet</span><span class="usd">$0.59</span><span class="artist">Art: Josu Solano</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/dimir-signet.jpg" data-name="Dimir Signet" aria-label="Enlarge Dimir Signet"><img loading="lazy" src="cards/dimir-signet.jpg" alt="Dimir Signet" width="488" height="680"></button>
+<figcaption><span class="name">Dimir Signet</span><span class="usd">$0.42</span><span class="artist">Art: Raoul Vitale</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/talisman-of-dominance-frc-62.jpg" data-name="Talisman of Dominance" aria-label="Enlarge Talisman of Dominance"><img loading="lazy" src="cards/talisman-of-dominance-frc-62.jpg" alt="Talisman of Dominance" width="488" height="680"></button>
+<figcaption><span class="name">Talisman of Dominance</span><span class="usd">$0.41</span><span class="artist">Art: Mike Dringenberg</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/fellwar-stone.jpg" data-name="Fellwar Stone" aria-label="Enlarge Fellwar Stone"><img loading="lazy" src="cards/fellwar-stone.jpg" alt="Fellwar Stone" width="488" height="680"></button>
+<figcaption><span class="name">Fellwar Stone</span><span class="usd">$0.94</span><span class="artist">Art: John Avon</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/mind-stone-fdc-271.jpg" data-name="Mind Stone" aria-label="Enlarge Mind Stone"><img loading="lazy" src="cards/mind-stone-fdc-271.jpg" alt="Mind Stone" width="488" height="680"></button>
+<figcaption><span class="name">Mind Stone</span><span class="usd">$0.31</span><span class="artist">Art: Adam Rex</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/thought-vessel-fdc-292.jpg" data-name="Thought Vessel" aria-label="Enlarge Thought Vessel"><img loading="lazy" src="cards/thought-vessel-fdc-292.jpg" alt="Thought Vessel" width="488" height="680"></button>
+<figcaption><span class="name">Thought Vessel</span><span class="usd">$1.97</span><span class="artist">Art: rk post</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/charcoal-diamond.jpg" data-name="Charcoal Diamond" aria-label="Enlarge Charcoal Diamond"><img loading="lazy" src="cards/charcoal-diamond.jpg" alt="Charcoal Diamond" width="488" height="680"></button>
+<figcaption><span class="name">Charcoal Diamond</span><span class="usd">$0.27</span><span class="artist">Art: Gaboleps</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/sky-diamond.jpg" data-name="Sky Diamond" aria-label="Enlarge Sky Diamond"><img loading="lazy" src="cards/sky-diamond.jpg" alt="Sky Diamond" width="488" height="680"></button>
+<figcaption><span class="name">Sky Diamond</span><span class="usd">$0.23</span><span class="artist">Art: Gaboleps</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/dimir-locket.jpg" data-name="Dimir Locket" aria-label="Enlarge Dimir Locket"><img loading="lazy" src="cards/dimir-locket.jpg" alt="Dimir Locket" width="488" height="680"></button>
+<figcaption><span class="name">Dimir Locket</span><span class="usd">$0.17</span><span class="artist">Art: Zezhou Chen</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/commander-s-sphere-fdc-250.jpg" data-name="Commander&#39;s Sphere" aria-label="Enlarge Commander&#39;s Sphere"><img loading="lazy" src="cards/commander-s-sphere-fdc-250.jpg" alt="Commander&#39;s Sphere" width="488" height="680"></button>
+<figcaption><span class="name">Commander&#39;s Sphere</span><span class="usd">$0.33</span><span class="artist">Art: Ryan Alexander Lee</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/worn-powerstone.jpg" data-name="Worn Powerstone" aria-label="Enlarge Worn Powerstone"><img loading="lazy" src="cards/worn-powerstone.jpg" alt="Worn Powerstone" width="488" height="680"></button>
+<figcaption><span class="name">Worn Powerstone</span><span class="usd">$0.36</span><span class="artist">Art: Henry G. Higginbotham</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/thran-dynamo.jpg" data-name="Thran Dynamo" aria-label="Enlarge Thran Dynamo"><img loading="lazy" src="cards/thran-dynamo.jpg" alt="Thran Dynamo" width="488" height="680"></button>
+<figcaption><span class="name">Thran Dynamo</span><span class="usd">$3.72</span><span class="artist">Art: Ron Spears</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/hedron-archive-fdc-262.jpg" data-name="Hedron Archive" aria-label="Enlarge Hedron Archive"><img loading="lazy" src="cards/hedron-archive-fdc-262.jpg" alt="Hedron Archive" width="488" height="680"></button>
+<figcaption><span class="name">Hedron Archive</span><span class="usd">$0.23</span><span class="artist">Art: Craig J Spearing</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/dark-ritual-a25-82.jpg" data-name="Dark Ritual" aria-label="Enlarge Dark Ritual"><img loading="lazy" src="cards/dark-ritual-a25-82.jpg" alt="Dark Ritual" width="488" height="680"></button>
+<figcaption><span class="name">Dark Ritual</span><span class="usd">$0.44</span><span class="artist">Art: Clint Langley</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Draw <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(8)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/night-s-whisper-fdc-119.jpg" data-name="Night&#39;s Whisper" aria-label="Enlarge Night&#39;s Whisper"><img loading="lazy" src="cards/night-s-whisper-fdc-119.jpg" alt="Night&#39;s Whisper" width="488" height="680"></button>
+<figcaption><span class="name">Night&#39;s Whisper</span><span class="usd">$0.25</span><span class="artist">Art: John Severin Brassell</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/sign-in-blood.jpg" data-name="Sign in Blood" aria-label="Enlarge Sign in Blood"><img loading="lazy" src="cards/sign-in-blood.jpg" alt="Sign in Blood" width="488" height="680"></button>
+<figcaption><span class="name">Sign in Blood</span><span class="usd">$1.16</span><span class="artist">Art: Howard Lyon</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/read-the-bones.jpg" data-name="Read the Bones" aria-label="Enlarge Read the Bones"><img loading="lazy" src="cards/read-the-bones.jpg" alt="Read the Bones" width="488" height="680"></button>
+<figcaption><span class="name">Read the Bones</span><span class="usd">$0.38</span><span class="artist">Art: Lars Grant-West</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/ponder-dsc-73.jpg" data-name="Ponder" aria-label="Enlarge Ponder"><img loading="lazy" src="cards/ponder-dsc-73.jpg" alt="Ponder" width="488" height="680"></button>
+<figcaption><span class="name">Ponder</span><span class="usd">$1.13</span><span class="artist">Art: Ernanda Souza</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/preordain.jpg" data-name="Preordain" aria-label="Enlarge Preordain"><img loading="lazy" src="cards/preordain.jpg" alt="Preordain" width="488" height="680"></button>
+<figcaption><span class="name">Preordain</span><span class="usd">$0.70</span><span class="artist">Art: Svetlin Velinov</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/brainstorm-frc-39.jpg" data-name="Brainstorm" aria-label="Enlarge Brainstorm"><img loading="lazy" src="cards/brainstorm-frc-39.jpg" alt="Brainstorm" width="488" height="680"></button>
+<figcaption><span class="name">Brainstorm</span><span class="usd">$0.70</span><span class="artist">Art: Daarken</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/fact-or-fiction.jpg" data-name="Fact or Fiction" aria-label="Enlarge Fact or Fiction"><img loading="lazy" src="cards/fact-or-fiction.jpg" alt="Fact or Fiction" width="488" height="680"></button>
+<figcaption><span class="name">Fact or Fiction</span><span class="usd">$0.23</span><span class="artist">Art: Matt Cavotta</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/phyrexian-arena.jpg" data-name="Phyrexian Arena" aria-label="Enlarge Phyrexian Arena"><img loading="lazy" src="cards/phyrexian-arena.jpg" alt="Phyrexian Arena" width="488" height="680"></button>
+<figcaption><span class="name">Phyrexian Arena</span><span class="usd">$2.27</span><span class="artist">Art: Svetlin Velinov</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Interaction <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(7)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/counterspell.jpg" data-name="Counterspell" aria-label="Enlarge Counterspell"><img loading="lazy" src="cards/counterspell.jpg" alt="Counterspell" width="488" height="680"></button>
+<figcaption><span class="name">Counterspell</span><span class="usd">$2.24</span><span class="artist">Art: Zack Stella</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/arcane-denial-soc-187.jpg" data-name="Arcane Denial" aria-label="Enlarge Arcane Denial"><img loading="lazy" src="cards/arcane-denial-soc-187.jpg" alt="Arcane Denial" width="488" height="680"></button>
+<figcaption><span class="name">Arcane Denial</span><span class="usd">$1.74</span><span class="artist">Art: Xi Zhang</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/negate-fdc-70.jpg" data-name="Negate" aria-label="Enlarge Negate"><img loading="lazy" src="cards/negate-fdc-70.jpg" alt="Negate" width="488" height="680"></button>
+<figcaption><span class="name">Negate</span><span class="usd">$0.10</span><span class="artist">Art: Magali Villeneuve</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/infernal-grasp.jpg" data-name="Infernal Grasp" aria-label="Enlarge Infernal Grasp"><img loading="lazy" src="cards/infernal-grasp.jpg" alt="Infernal Grasp" width="488" height="680"></button>
+<figcaption><span class="name">Infernal Grasp</span><span class="usd">$0.24</span><span class="artist">Art: Naomi Baker</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/go-for-the-throat.jpg" data-name="Go for the Throat" aria-label="Enlarge Go for the Throat"><img loading="lazy" src="cards/go-for-the-throat.jpg" alt="Go for the Throat" width="488" height="680"></button>
+<figcaption><span class="name">Go for the Throat</span><span class="usd">$0.44</span><span class="artist">Art: Kristina Carroll</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/feed-the-swarm-fdn-712.jpg" data-name="Feed the Swarm" aria-label="Enlarge Feed the Swarm"><img loading="lazy" src="cards/feed-the-swarm-fdn-712.jpg" alt="Feed the Swarm" width="488" height="680"></button>
+<figcaption><span class="name">Feed the Swarm</span><span class="usd">$0.22</span><span class="artist">Art: Andrey Kuzinskiy</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/pongify-m3c-190.jpg" data-name="Pongify" aria-label="Enlarge Pongify"><img loading="lazy" src="cards/pongify-m3c-190.jpg" alt="Pongify" width="488" height="680"></button>
+<figcaption><span class="name">Pongify</span><span class="usd">$1.58</span><span class="artist">Art: Heather Hudson</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Lands <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(37)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/command-tower-frc-22.jpg" data-name="Command Tower" aria-label="Enlarge Command Tower"><img loading="lazy" src="cards/command-tower-frc-22.jpg" alt="Command Tower" width="488" height="680"></button>
+<figcaption><span class="name">Command Tower</span><span class="usd">$0.17</span><span class="artist">Art: Josu Solano</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/path-of-ancestry-frc-77.jpg" data-name="Path of Ancestry" aria-label="Enlarge Path of Ancestry"><img loading="lazy" src="cards/path-of-ancestry-frc-77.jpg" alt="Path of Ancestry" width="488" height="680"></button>
+<figcaption><span class="name">Path of Ancestry</span><span class="usd">$0.17</span><span class="artist">Art: Alayna Danner</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/exotic-orchard-frc-70.jpg" data-name="Exotic Orchard" aria-label="Enlarge Exotic Orchard"><img loading="lazy" src="cards/exotic-orchard-frc-70.jpg" alt="Exotic Orchard" width="488" height="680"></button>
+<figcaption><span class="name">Exotic Orchard</span><span class="usd">$0.28</span><span class="artist">Art: Steven Belledin</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/dimir-aqueduct.jpg" data-name="Dimir Aqueduct" aria-label="Enlarge Dimir Aqueduct"><img loading="lazy" src="cards/dimir-aqueduct.jpg" alt="Dimir Aqueduct" width="488" height="680"></button>
+<figcaption><span class="name">Dimir Aqueduct</span><span class="usd">$0.43</span><span class="artist">Art: John Avon</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/salt-marsh.jpg" data-name="Salt Marsh" aria-label="Enlarge Salt Marsh"><img loading="lazy" src="cards/salt-marsh.jpg" alt="Salt Marsh" width="488" height="680"></button>
+<figcaption><span class="name">Salt Marsh</span><span class="usd">$0.23</span><span class="artist">Art: Jerry Tiritilli</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/choked-estuary-mkc-254.jpg" data-name="Choked Estuary" aria-label="Enlarge Choked Estuary"><img loading="lazy" src="cards/choked-estuary-mkc-254.jpg" alt="Choked Estuary" width="488" height="680"></button>
+<figcaption><span class="name">Choked Estuary</span><span class="usd">$0.49</span><span class="artist">Art: Vincent Proce</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/sunken-hollow-drc-174.jpg" data-name="Sunken Hollow" aria-label="Enlarge Sunken Hollow"><img loading="lazy" src="cards/sunken-hollow-drc-174.jpg" alt="Sunken Hollow" width="488" height="680"></button>
+<figcaption><span class="name">Sunken Hollow</span><span class="usd">$0.36</span><span class="artist">Art: Adam Paquette</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/drowned-catacomb-frc-69.jpg" data-name="Drowned Catacomb" aria-label="Enlarge Drowned Catacomb"><img loading="lazy" src="cards/drowned-catacomb-frc-69.jpg" alt="Drowned Catacomb" width="488" height="680"></button>
+<figcaption><span class="name">Drowned Catacomb</span><span class="usd">$0.41</span><span class="artist">Art: Jung Park</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/underground-river-frc-87.jpg" data-name="Underground River" aria-label="Enlarge Underground River"><img loading="lazy" src="cards/underground-river-frc-87.jpg" alt="Underground River" width="488" height="680"></button>
+<figcaption><span class="name">Underground River</span><span class="usd">$0.45</span><span class="artist">Art: Volkan Baǵa</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/darkwater-catacombs.jpg" data-name="Darkwater Catacombs" aria-label="Enlarge Darkwater Catacombs"><img loading="lazy" src="cards/darkwater-catacombs.jpg" alt="Darkwater Catacombs" width="488" height="680"></button>
+<figcaption><span class="name">Darkwater Catacombs</span><span class="usd">$0.33</span><span class="artist">Art: Monte Michael Moore</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/temple-of-deceit.jpg" data-name="Temple of Deceit" aria-label="Enlarge Temple of Deceit"><img loading="lazy" src="cards/temple-of-deceit.jpg" alt="Temple of Deceit" width="488" height="680"></button>
+<figcaption><span class="name">Temple of Deceit</span><span class="usd">$0.21</span><span class="artist">Art: Jonas De Ro</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/dimir-guildgate.jpg" data-name="Dimir Guildgate" aria-label="Enlarge Dimir Guildgate"><img loading="lazy" src="cards/dimir-guildgate.jpg" alt="Dimir Guildgate" width="488" height="680"></button>
+<figcaption><span class="name">Dimir Guildgate</span><span class="usd">$0.14</span><span class="artist">Art: Cliff Childs</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/jwar-isle-refuge.jpg" data-name="Jwar Isle Refuge" aria-label="Enlarge Jwar Isle Refuge"><img loading="lazy" src="cards/jwar-isle-refuge.jpg" alt="Jwar Isle Refuge" width="488" height="680"></button>
+<figcaption><span class="name">Jwar Isle Refuge</span><span class="usd">$0.39</span><span class="artist">Art: Cyril Van Der Haegen</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/fetid-pools-drc-156.jpg" data-name="Fetid Pools" aria-label="Enlarge Fetid Pools"><img loading="lazy" src="cards/fetid-pools-drc-156.jpg" alt="Fetid Pools" width="488" height="680"></button>
+<figcaption><span class="name">Fetid Pools</span><span class="usd">$0.32</span><span class="artist">Art: Jonas De Ro</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/tainted-isle.jpg" data-name="Tainted Isle" aria-label="Enlarge Tainted Isle"><img loading="lazy" src="cards/tainted-isle.jpg" alt="Tainted Isle" width="488" height="680"></button>
+<figcaption><span class="name">Tainted Isle</span><span class="usd">$1.83</span><span class="artist">Art: Alan Pollack</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/river-of-tears.jpg" data-name="River of Tears" aria-label="Enlarge River of Tears"><img loading="lazy" src="cards/river-of-tears.jpg" alt="River of Tears" width="488" height="680"></button>
+<figcaption><span class="name">River of Tears</span><span class="usd">$0.34</span><span class="artist">Art: Chris J. Anderson</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/crypt-of-agadeem.jpg" data-name="Crypt of Agadeem" aria-label="Enlarge Crypt of Agadeem"><img loading="lazy" src="cards/crypt-of-agadeem.jpg" alt="Crypt of Agadeem" width="488" height="680"></button>
+<figcaption><span class="name">Crypt of Agadeem</span><span class="usd">$3.42</span><span class="artist">Art: Jason Felix</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/myriad-landscape.jpg" data-name="Myriad Landscape" aria-label="Enlarge Myriad Landscape"><img loading="lazy" src="cards/myriad-landscape.jpg" alt="Myriad Landscape" width="488" height="680"></button>
+<figcaption><span class="name">Myriad Landscape</span><span class="usd">$0.28</span><span class="artist">Art: Richard Wright</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/temple-of-the-false-god-fdc-315.jpg" data-name="Temple of the False God" aria-label="Enlarge Temple of the False God"><img loading="lazy" src="cards/temple-of-the-false-god-fdc-315.jpg" alt="Temple of the False God" width="488" height="680"></button>
+<figcaption><span class="name">Temple of the False God</span><span class="usd">$0.30</span><span class="artist">Art: Brian Snõddy</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/mystic-sanctuary.jpg" data-name="Mystic Sanctuary" aria-label="Enlarge Mystic Sanctuary"><img loading="lazy" src="cards/mystic-sanctuary.jpg" alt="Mystic Sanctuary" width="488" height="680"></button>
+<figcaption><span class="name">Mystic Sanctuary</span><span class="usd">$1.25</span><span class="artist">Art: Randy Vargas</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/swamp.jpg" data-name="Swamp" aria-label="Enlarge Swamp"><img loading="lazy" src="cards/swamp.jpg" alt="Swamp" width="488" height="680"><span class="qty">×11</span></button>
+<figcaption><span class="name">Swamp</span><span class="artist">Art: Maojin Lee</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/island.jpg" data-name="Island" aria-label="Enlarge Island"><img loading="lazy" src="cards/island.jpg" alt="Island" width="488" height="680"><span class="qty">×6</span></button>
+<figcaption><span class="name">Island</span><span class="artist">Art: Eren Arik</span></figcaption></figure></div>
+    
+  </section>
+  
+  <section class="deck" id="max">
+    <div class="deckhead">
+      <figure class="card"><button type="button" class="zoom" data-src="cards/lazav-the-multifarious.jpg" data-name="Lazav, the Multifarious" aria-label="Enlarge Lazav, the Multifarious"><img loading="lazy" src="cards/lazav-the-multifarious.jpg" alt="Lazav, the Multifarious" width="488" height="680"></button>
+<figcaption><span class="name">Lazav, the Multifarious</span><span class="usd">$0.38</span><span class="artist">Art: Yongjae Choi</span></figcaption></figure>
+      <div>
+        <span class="num">Deck 2</span> <span class="dots"><span class="dot U" title="U"></span><span class="dot B" title="B"></span></span>
+        <h2>The $4,024 troll version</h2>
+        <p class="verdict">For people who own the fancy cards. The first kill a turn early. The table on the same turn.</p>
+        <dl class="facts"><div><dt>Commander</dt><dd style="font-size:18px"><span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/lazav-the-multifarious.jpg" data-name="Lazav, the Multifarious" data-artist="Yongjae Choi">Lazav, the Multifarious</span></dd></div><div><dt>Price</dt><dd>$4,180.94</dd></div>
+          <div><dt>Table dead by turn 9</dt><dd>65%</dd></div><div><dt>Table dead by turn 10</dt><dd>81%</dd></div><div><dt>Table dead by turn 12</dt><dd>93%</dd></div></dl>
+        <p class="aside" style="margin-top:6px">A <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/phage-the-untouchable.jpg" data-name="Phage the Untouchable" data-artist="Ron Spears">Phage</span> on your side by turn six in 60% of games. The first opponent is out by turn seven in 52%, a turn sooner than the $118 deck. The video's $118 and $4,024 count the cheapest tournament-legal printing of each card, foils included, on 3 December 2026; the table above prices each card's cheapest nonfoil printing, today.</p>
+      </div>
+    </div>
+    <div class="prose"><p><span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/mox-diamond.jpg" data-name="Mox Diamond" data-artist="Dan Frazier">Mox Diamond</span>. <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/grim-monolith.jpg" data-name="Grim Monolith" data-artist="Chippy">Grim Monolith</span>. <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/underground-sea.jpg" data-name="Underground Sea" data-artist="Cliff Childs">Underground Sea</span>. <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/demonic-tutor.jpg" data-name="Demonic Tutor" data-artist="Zack Stella">Demonic Tutor</span>. <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/force-of-will.jpg" data-name="Force of Will" data-artist="Donato Giancola">Force of Will</span>.</p><p>The first opponent goes a turn sooner. And the whole table? Turn nine. The same turn as the cheap deck.</p><p>So four thousand dollars buys you the first kill a turn early. Not the table.</p><p><span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/force-of-will.jpg" data-name="Force of Will" data-artist="Donato Giancola">Force of Will</span> is there to protect the gift. In twenty thousand games, nobody ever tried to stop it. Very polite table.</p></div>
+    
+    
+    
+    
+    <h3 style="font-size:20px">Key cards</h3>
+    <div class="keys"><div class="key"><figure class="card"><button type="button" class="zoom" data-src="cards/mox-diamond.jpg" data-name="Mox Diamond" aria-label="Enlarge Mox Diamond"><img loading="lazy" src="cards/mox-diamond.jpg" alt="Mox Diamond" width="488" height="680"></button>
+<figcaption><span class="name">Mox Diamond</span><span class="usd">$1161.40</span><span class="artist">Art: Dan Frazier</span></figcaption></figure><div><h3>Mox Diamond</h3><p>Zero mana: discard a land card, and it taps for any color.</p><p class="artist">Art: Dan Frazier</p></div></div><div class="key"><figure class="card"><button type="button" class="zoom" data-src="cards/grim-monolith.jpg" data-name="Grim Monolith" aria-label="Enlarge Grim Monolith"><img loading="lazy" src="cards/grim-monolith.jpg" alt="Grim Monolith" width="488" height="680"></button>
+<figcaption><span class="name">Grim Monolith</span><span class="usd">$492.02</span><span class="artist">Art: Chippy</span></figcaption></figure><div><h3>Grim Monolith</h3><p>Costs two, taps for three.</p><p class="artist">Art: Chippy</p></div></div><div class="key"><figure class="card"><button type="button" class="zoom" data-src="cards/demonic-tutor.jpg" data-name="Demonic Tutor" aria-label="Enlarge Demonic Tutor"><img loading="lazy" src="cards/demonic-tutor.jpg" alt="Demonic Tutor" width="488" height="680"></button>
+<figcaption><span class="name">Demonic Tutor</span><span class="usd">$59.67</span><span class="artist">Art: Zack Stella</span></figcaption></figure><div><h3>Demonic Tutor</h3><p>Two mana, any card. Usually the <span class="cn" tabindex="0" role="button" aria-haspopup="dialog" data-img="../commander/cards/echocasting-symposium.jpg" data-name="Echocasting Symposium" data-artist="Fajareka Setiawan">Symposium</span>.</p><p class="artist">Art: Zack Stella</p></div></div><div class="key"><figure class="card"><button type="button" class="zoom" data-src="cards/force-of-will.jpg" data-name="Force of Will" aria-label="Enlarge Force of Will"><img loading="lazy" src="cards/force-of-will.jpg" alt="Force of Will" width="488" height="680"></button>
+<figcaption><span class="name">Force of Will</span><span class="usd">$58.58</span><span class="artist">Art: Donato Giancola</span></figcaption></figure><div><h3>Force of Will</h3><p>Protects the gift, for free: exile a blue card from your hand.</p><p class="artist">Art: Donato Giancola</p></div></div></div>
+    
+    
+    <div class="h2row" style="margin-top:10px"><h2>The full list</h2><span class="count">100 cards · 37 lands · $4,180.94</span></div>
+    <div class="listacts"><button type="button" class="btn line copy" data-target="list-max">Copy the 100 cards</button><span class="copied" aria-live="polite"></span></div>
+    <textarea id="list-max" hidden>1 Lazav, the Multifarious
+1 Phage the Untouchable
+1 Echocasting Symposium
+1 Twincast
+1 Insidious Will
+1 Lithoform Engine
+1 Aqueous Form
+1 Body Double
+1 Dimir Doppelganger
+1 Likeness Looter
+1 Entomb
+1 Buried Alive
+1 Final Parting
+1 Frantic Search
+1 Demonic Tutor
+1 Vampiric Tutor
+1 Imperial Seal
+1 Grim Tutor
+1 Diabolic Revelation
+1 Wishclaw Talisman
+1 Solve the Equation
+1 Diabolic Tutor
+1 Demonic Collusion
+1 Netherborn Phalanx
+1 Ethereal Usher
+1 Profane Tutor
+1 Dark Petition
+1 Increasing Ambition
+1 Mastermind&#39;s Acquisition
+1 Archaeomancer
+1 Sol Ring
+1 Mana Vault
+1 Grim Monolith
+1 Lotus Petal
+1 Chrome Mox
+1 Mox Diamond
+1 Dark Ritual
+1 Cabal Ritual
+1 Jet Medallion
+1 Sapphire Medallion
+1 Arcane Signet
+1 Dimir Signet
+1 Talisman of Dominance
+1 Mind Stone
+1 Thought Vessel
+1 Dimir Locket
+1 Thran Dynamo
+1 Rhystic Study
+1 Mystic Remora
+1 Brainstorm
+1 Ponder
+1 Preordain
+1 Night&#39;s Whisper
+1 Phyrexian Arena
+1 Fact or Fiction
+1 Force of Will
+1 Fierce Guardianship
+1 Pact of Negation
+1 Mana Drain
+1 Swan Song
+1 Cyclonic Rift
+1 Deadly Rollick
+1 Toxic Deluge
+1 Ancient Tomb
+1 Cabal Coffers
+1 Urborg, Tomb of Yawgmoth
+1 Underground Sea
+1 Watery Grave
+1 Polluted Delta
+1 Bloodstained Mire
+1 Morphic Pool
+1 Command Tower
+1 Underground River
+1 Drowned Catacomb
+1 Darkwater Catacombs
+1 Sunken Hollow
+1 Choked Estuary
+1 River of Tears
+1 Tainted Isle
+1 Exotic Orchard
+1 Mystic Sanctuary
+1 Gemstone Caverns
+12 Swamp
+6 Island</textarea>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Commander <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(1)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/lazav-the-multifarious.jpg" data-name="Lazav, the Multifarious" aria-label="Enlarge Lazav, the Multifarious"><img loading="lazy" src="cards/lazav-the-multifarious.jpg" alt="Lazav, the Multifarious" width="488" height="680"></button>
+<figcaption><span class="name">Lazav, the Multifarious</span><span class="usd">$0.38</span><span class="artist">Art: Yongjae Choi</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">The gift: Phage, the spell that gives it away, and copies of that spell <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(5)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/phage-the-untouchable.jpg" data-name="Phage the Untouchable" aria-label="Enlarge Phage the Untouchable"><img loading="lazy" src="cards/phage-the-untouchable.jpg" alt="Phage the Untouchable" width="488" height="680"></button>
+<figcaption><span class="name">Phage the Untouchable</span><span class="usd">$11.10</span><span class="artist">Art: Ron Spears</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/echocasting-symposium.jpg" data-name="Echocasting Symposium" aria-label="Enlarge Echocasting Symposium"><img loading="lazy" src="cards/echocasting-symposium.jpg" alt="Echocasting Symposium" width="488" height="680"></button>
+<figcaption><span class="name">Echocasting Symposium</span><span class="usd">$3.28</span><span class="artist">Art: Fajareka Setiawan</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/twincast.jpg" data-name="Twincast" aria-label="Enlarge Twincast"><img loading="lazy" src="cards/twincast.jpg" alt="Twincast" width="488" height="680"></button>
+<figcaption><span class="name">Twincast</span><span class="usd">$7.01</span><span class="artist">Art: Christopher Moeller</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/insidious-will.jpg" data-name="Insidious Will" aria-label="Enlarge Insidious Will"><img loading="lazy" src="cards/insidious-will.jpg" alt="Insidious Will" width="488" height="680"></button>
+<figcaption><span class="name">Insidious Will</span><span class="usd">$0.35</span><span class="artist">Art: Anthony Palumbo</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/lithoform-engine.jpg" data-name="Lithoform Engine" aria-label="Enlarge Lithoform Engine"><img loading="lazy" src="cards/lithoform-engine.jpg" alt="Lithoform Engine" width="488" height="680"></button>
+<figcaption><span class="name">Lithoform Engine</span><span class="usd">$5.72</span><span class="artist">Art: Colin Boyer</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">The side job: Lazav-as-Phage attacks, and nobody can block him (his idea, 2026-12-03) <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(1)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/aqueous-form.jpg" data-name="Aqueous Form" aria-label="Enlarge Aqueous Form"><img loading="lazy" src="cards/aqueous-form.jpg" alt="Aqueous Form" width="488" height="680"></button>
+<figcaption><span class="name">Aqueous Form</span><span class="usd">$0.28</span><span class="artist">Art: Slawomir Maniak</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Other ways to have a Phage that doesn&#39;t kill us <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(3)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/body-double.jpg" data-name="Body Double" aria-label="Enlarge Body Double"><img loading="lazy" src="cards/body-double.jpg" alt="Body Double" width="488" height="680"></button>
+<figcaption><span class="name">Body Double</span><span class="usd">$0.26</span><span class="artist">Art: Winona Nelson</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/dimir-doppelganger.jpg" data-name="Dimir Doppelganger" aria-label="Enlarge Dimir Doppelganger"><img loading="lazy" src="cards/dimir-doppelganger.jpg" alt="Dimir Doppelganger" width="488" height="680"></button>
+<figcaption><span class="name">Dimir Doppelganger</span><span class="usd">$0.53</span><span class="artist">Art: Jim Murray</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/likeness-looter.jpg" data-name="Likeness Looter" aria-label="Enlarge Likeness Looter"><img loading="lazy" src="cards/likeness-looter.jpg" alt="Likeness Looter" width="488" height="680"></button>
+<figcaption><span class="name">Likeness Looter</span><span class="usd">$2.47</span><span class="artist">Art: Ben Hill</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Phage into the graveyard <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(4)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/entomb.jpg" data-name="Entomb" aria-label="Enlarge Entomb"><img loading="lazy" src="cards/entomb.jpg" alt="Entomb" width="488" height="680"></button>
+<figcaption><span class="name">Entomb</span><span class="usd">$17.58</span><span class="artist">Art: Seb McKinnon</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/buried-alive.jpg" data-name="Buried Alive" aria-label="Enlarge Buried Alive"><img loading="lazy" src="cards/buried-alive.jpg" alt="Buried Alive" width="488" height="680"></button>
+<figcaption><span class="name">Buried Alive</span><span class="usd">$2.16</span><span class="artist">Art: Greg Staples</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/final-parting.jpg" data-name="Final Parting" aria-label="Enlarge Final Parting"><img loading="lazy" src="cards/final-parting.jpg" alt="Final Parting" width="488" height="680"></button>
+<figcaption><span class="name">Final Parting</span><span class="usd">$0.61</span><span class="artist">Art: Eric Deschamps</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/frantic-search-woc-93.jpg" data-name="Frantic Search" aria-label="Enlarge Frantic Search"><img loading="lazy" src="cards/frantic-search-woc-93.jpg" alt="Frantic Search" width="488" height="680"></button>
+<figcaption><span class="name">Frantic Search</span><span class="usd">$0.50</span><span class="artist">Art: Mitchell Malloy</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Tutors <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(15)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/demonic-tutor.jpg" data-name="Demonic Tutor" aria-label="Enlarge Demonic Tutor"><img loading="lazy" src="cards/demonic-tutor.jpg" alt="Demonic Tutor" width="488" height="680"></button>
+<figcaption><span class="name">Demonic Tutor</span><span class="usd">$59.67</span><span class="artist">Art: Zack Stella</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/vampiric-tutor.jpg" data-name="Vampiric Tutor" aria-label="Enlarge Vampiric Tutor"><img loading="lazy" src="cards/vampiric-tutor.jpg" alt="Vampiric Tutor" width="488" height="680"></button>
+<figcaption><span class="name">Vampiric Tutor</span><span class="usd">$50.71</span><span class="artist">Art: Raymond Swanland</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/imperial-seal.jpg" data-name="Imperial Seal" aria-label="Enlarge Imperial Seal"><img loading="lazy" src="cards/imperial-seal.jpg" alt="Imperial Seal" width="488" height="680"></button>
+<figcaption><span class="name">Imperial Seal</span><span class="usd">$153.06</span><span class="artist">Art: Milivoj Ćeran</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/grim-tutor.jpg" data-name="Grim Tutor" aria-label="Enlarge Grim Tutor"><img loading="lazy" src="cards/grim-tutor.jpg" alt="Grim Tutor" width="488" height="680"></button>
+<figcaption><span class="name">Grim Tutor</span><span class="usd">$24.06</span><span class="artist">Art: DZO</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/diabolic-revelation.jpg" data-name="Diabolic Revelation" aria-label="Enlarge Diabolic Revelation"><img loading="lazy" src="cards/diabolic-revelation.jpg" alt="Diabolic Revelation" width="488" height="680"></button>
+<figcaption><span class="name">Diabolic Revelation</span><span class="usd">$2.50</span><span class="artist">Art: Raymond Swanland</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/wishclaw-talisman.jpg" data-name="Wishclaw Talisman" aria-label="Enlarge Wishclaw Talisman"><img loading="lazy" src="cards/wishclaw-talisman.jpg" alt="Wishclaw Talisman" width="488" height="680"></button>
+<figcaption><span class="name">Wishclaw Talisman</span><span class="usd">$2.22</span><span class="artist">Art: Daarken</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/solve-the-equation.jpg" data-name="Solve the Equation" aria-label="Enlarge Solve the Equation"><img loading="lazy" src="cards/solve-the-equation.jpg" alt="Solve the Equation" width="488" height="680"></button>
+<figcaption><span class="name">Solve the Equation</span><span class="usd">$3.59</span><span class="artist">Art: Lie Setiawan</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/diabolic-tutor.jpg" data-name="Diabolic Tutor" aria-label="Enlarge Diabolic Tutor"><img loading="lazy" src="cards/diabolic-tutor.jpg" alt="Diabolic Tutor" width="488" height="680"></button>
+<figcaption><span class="name">Diabolic Tutor</span><span class="usd">$1.10</span><span class="artist">Art: Greg Staples</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/demonic-collusion.jpg" data-name="Demonic Collusion" aria-label="Enlarge Demonic Collusion"><img loading="lazy" src="cards/demonic-collusion.jpg" alt="Demonic Collusion" width="488" height="680"></button>
+<figcaption><span class="name">Demonic Collusion</span><span class="usd">$3.00</span><span class="artist">Art: Jim Nelson</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/netherborn-phalanx.jpg" data-name="Netherborn Phalanx" aria-label="Enlarge Netherborn Phalanx"><img loading="lazy" src="cards/netherborn-phalanx.jpg" alt="Netherborn Phalanx" width="488" height="680"></button>
+<figcaption><span class="name">Netherborn Phalanx</span><span class="usd">$0.59</span><span class="artist">Art: Christopher Rush</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/ethereal-usher.jpg" data-name="Ethereal Usher" aria-label="Enlarge Ethereal Usher"><img loading="lazy" src="cards/ethereal-usher.jpg" alt="Ethereal Usher" width="488" height="680"></button>
+<figcaption><span class="name">Ethereal Usher</span><span class="usd">$0.26</span><span class="artist">Art: Mark A. Nelson</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/profane-tutor.jpg" data-name="Profane Tutor" aria-label="Enlarge Profane Tutor"><img loading="lazy" src="cards/profane-tutor.jpg" alt="Profane Tutor" width="488" height="680"></button>
+<figcaption><span class="name">Profane Tutor</span><span class="usd">$4.12</span><span class="artist">Art: Richard Kane Ferguson</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/dark-petition.jpg" data-name="Dark Petition" aria-label="Enlarge Dark Petition"><img loading="lazy" src="cards/dark-petition.jpg" alt="Dark Petition" width="488" height="680"></button>
+<figcaption><span class="name">Dark Petition</span><span class="usd">$4.09</span><span class="artist">Art: Igor Kieryluk</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/increasing-ambition.jpg" data-name="Increasing Ambition" aria-label="Enlarge Increasing Ambition"><img loading="lazy" src="cards/increasing-ambition.jpg" alt="Increasing Ambition" width="488" height="680"></button>
+<figcaption><span class="name">Increasing Ambition</span><span class="usd">$1.62</span><span class="artist">Art: Volkan Baǵa</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/mastermind-s-acquisition.jpg" data-name="Mastermind&#39;s Acquisition" aria-label="Enlarge Mastermind&#39;s Acquisition"><img loading="lazy" src="cards/mastermind-s-acquisition.jpg" alt="Mastermind&#39;s Acquisition" width="488" height="680"></button>
+<figcaption><span class="name">Mastermind&#39;s Acquisition</span><span class="usd">$1.16</span><span class="artist">Art: Svetlin Velinov</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">The spell back from the graveyard <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(1)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/archaeomancer.jpg" data-name="Archaeomancer" aria-label="Enlarge Archaeomancer"><img loading="lazy" src="cards/archaeomancer.jpg" alt="Archaeomancer" width="488" height="680"></button>
+<figcaption><span class="name">Archaeomancer</span><span class="usd">$0.24</span><span class="artist">Art: Aurore Folny</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Mana <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(17)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/sol-ring-fdc-286.jpg" data-name="Sol Ring" aria-label="Enlarge Sol Ring"><img loading="lazy" src="cards/sol-ring-fdc-286.jpg" alt="Sol Ring" width="488" height="680"></button>
+<figcaption><span class="name">Sol Ring</span><span class="usd">$1.24</span><span class="artist">Art: Mike Bierek</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/mana-vault.jpg" data-name="Mana Vault" aria-label="Enlarge Mana Vault"><img loading="lazy" src="cards/mana-vault.jpg" alt="Mana Vault" width="488" height="680"></button>
+<figcaption><span class="name">Mana Vault</span><span class="usd">$97.49</span><span class="artist">Art: Christine Choi</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/grim-monolith.jpg" data-name="Grim Monolith" aria-label="Enlarge Grim Monolith"><img loading="lazy" src="cards/grim-monolith.jpg" alt="Grim Monolith" width="488" height="680"></button>
+<figcaption><span class="name">Grim Monolith</span><span class="usd">$492.02</span><span class="artist">Art: Chippy</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/lotus-petal.jpg" data-name="Lotus Petal" aria-label="Enlarge Lotus Petal"><img loading="lazy" src="cards/lotus-petal.jpg" alt="Lotus Petal" width="488" height="680"></button>
+<figcaption><span class="name">Lotus Petal</span><span class="usd">$35.34</span><span class="artist">Art: April Lee</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/chrome-mox.jpg" data-name="Chrome Mox" aria-label="Enlarge Chrome Mox"><img loading="lazy" src="cards/chrome-mox.jpg" alt="Chrome Mox" width="488" height="680"></button>
+<figcaption><span class="name">Chrome Mox</span><span class="usd">$155.68</span><span class="artist">Art: Princess Hidir</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/mox-diamond.jpg" data-name="Mox Diamond" aria-label="Enlarge Mox Diamond"><img loading="lazy" src="cards/mox-diamond.jpg" alt="Mox Diamond" width="488" height="680"></button>
+<figcaption><span class="name">Mox Diamond</span><span class="usd">$1161.40</span><span class="artist">Art: Dan Frazier</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/dark-ritual-a25-82.jpg" data-name="Dark Ritual" aria-label="Enlarge Dark Ritual"><img loading="lazy" src="cards/dark-ritual-a25-82.jpg" alt="Dark Ritual" width="488" height="680"></button>
+<figcaption><span class="name">Dark Ritual</span><span class="usd">$0.44</span><span class="artist">Art: Clint Langley</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/cabal-ritual.jpg" data-name="Cabal Ritual" aria-label="Enlarge Cabal Ritual"><img loading="lazy" src="cards/cabal-ritual.jpg" alt="Cabal Ritual" width="488" height="680"></button>
+<figcaption><span class="name">Cabal Ritual</span><span class="usd">$14.69</span><span class="artist">Art: Greg Hildebrandt</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/jet-medallion.jpg" data-name="Jet Medallion" aria-label="Enlarge Jet Medallion"><img loading="lazy" src="cards/jet-medallion.jpg" alt="Jet Medallion" width="488" height="680"></button>
+<figcaption><span class="name">Jet Medallion</span><span class="usd">$17.57</span><span class="artist">Art: Daniel Ljunggren</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/sapphire-medallion.jpg" data-name="Sapphire Medallion" aria-label="Enlarge Sapphire Medallion"><img loading="lazy" src="cards/sapphire-medallion.jpg" alt="Sapphire Medallion" width="488" height="680"></button>
+<figcaption><span class="name">Sapphire Medallion</span><span class="usd">$9.64</span><span class="artist">Art: Daniel Ljunggren</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/arcane-signet-frc-20.jpg" data-name="Arcane Signet" aria-label="Enlarge Arcane Signet"><img loading="lazy" src="cards/arcane-signet-frc-20.jpg" alt="Arcane Signet" width="488" height="680"></button>
+<figcaption><span class="name">Arcane Signet</span><span class="usd">$0.59</span><span class="artist">Art: Josu Solano</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/dimir-signet.jpg" data-name="Dimir Signet" aria-label="Enlarge Dimir Signet"><img loading="lazy" src="cards/dimir-signet.jpg" alt="Dimir Signet" width="488" height="680"></button>
+<figcaption><span class="name">Dimir Signet</span><span class="usd">$0.42</span><span class="artist">Art: Raoul Vitale</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/talisman-of-dominance-frc-62.jpg" data-name="Talisman of Dominance" aria-label="Enlarge Talisman of Dominance"><img loading="lazy" src="cards/talisman-of-dominance-frc-62.jpg" alt="Talisman of Dominance" width="488" height="680"></button>
+<figcaption><span class="name">Talisman of Dominance</span><span class="usd">$0.41</span><span class="artist">Art: Mike Dringenberg</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/mind-stone-fdc-271.jpg" data-name="Mind Stone" aria-label="Enlarge Mind Stone"><img loading="lazy" src="cards/mind-stone-fdc-271.jpg" alt="Mind Stone" width="488" height="680"></button>
+<figcaption><span class="name">Mind Stone</span><span class="usd">$0.31</span><span class="artist">Art: Adam Rex</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/thought-vessel-fdc-292.jpg" data-name="Thought Vessel" aria-label="Enlarge Thought Vessel"><img loading="lazy" src="cards/thought-vessel-fdc-292.jpg" alt="Thought Vessel" width="488" height="680"></button>
+<figcaption><span class="name">Thought Vessel</span><span class="usd">$1.97</span><span class="artist">Art: rk post</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/dimir-locket.jpg" data-name="Dimir Locket" aria-label="Enlarge Dimir Locket"><img loading="lazy" src="cards/dimir-locket.jpg" alt="Dimir Locket" width="488" height="680"></button>
+<figcaption><span class="name">Dimir Locket</span><span class="usd">$0.17</span><span class="artist">Art: Zezhou Chen</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/thran-dynamo.jpg" data-name="Thran Dynamo" aria-label="Enlarge Thran Dynamo"><img loading="lazy" src="cards/thran-dynamo.jpg" alt="Thran Dynamo" width="488" height="680"></button>
+<figcaption><span class="name">Thran Dynamo</span><span class="usd">$3.72</span><span class="artist">Art: Ron Spears</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Draw <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(8)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/rhystic-study.jpg" data-name="Rhystic Study" aria-label="Enlarge Rhystic Study"><img loading="lazy" src="cards/rhystic-study.jpg" alt="Rhystic Study" width="488" height="680"></button>
+<figcaption><span class="name">Rhystic Study</span><span class="usd">$62.55</span><span class="artist">Art: Tatiana Kirgetova</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/mystic-remora.jpg" data-name="Mystic Remora" aria-label="Enlarge Mystic Remora"><img loading="lazy" src="cards/mystic-remora.jpg" alt="Mystic Remora" width="488" height="680"></button>
+<figcaption><span class="name">Mystic Remora</span><span class="usd">$10.90</span><span class="artist">Art: Jesper Ejsing</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/brainstorm-frc-39.jpg" data-name="Brainstorm" aria-label="Enlarge Brainstorm"><img loading="lazy" src="cards/brainstorm-frc-39.jpg" alt="Brainstorm" width="488" height="680"></button>
+<figcaption><span class="name">Brainstorm</span><span class="usd">$0.70</span><span class="artist">Art: Daarken</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/ponder-dsc-73.jpg" data-name="Ponder" aria-label="Enlarge Ponder"><img loading="lazy" src="cards/ponder-dsc-73.jpg" alt="Ponder" width="488" height="680"></button>
+<figcaption><span class="name">Ponder</span><span class="usd">$1.13</span><span class="artist">Art: Ernanda Souza</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/preordain.jpg" data-name="Preordain" aria-label="Enlarge Preordain"><img loading="lazy" src="cards/preordain.jpg" alt="Preordain" width="488" height="680"></button>
+<figcaption><span class="name">Preordain</span><span class="usd">$0.70</span><span class="artist">Art: Svetlin Velinov</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/night-s-whisper-fdc-119.jpg" data-name="Night&#39;s Whisper" aria-label="Enlarge Night&#39;s Whisper"><img loading="lazy" src="cards/night-s-whisper-fdc-119.jpg" alt="Night&#39;s Whisper" width="488" height="680"></button>
+<figcaption><span class="name">Night&#39;s Whisper</span><span class="usd">$0.25</span><span class="artist">Art: John Severin Brassell</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/phyrexian-arena.jpg" data-name="Phyrexian Arena" aria-label="Enlarge Phyrexian Arena"><img loading="lazy" src="cards/phyrexian-arena.jpg" alt="Phyrexian Arena" width="488" height="680"></button>
+<figcaption><span class="name">Phyrexian Arena</span><span class="usd">$2.27</span><span class="artist">Art: Svetlin Velinov</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/fact-or-fiction.jpg" data-name="Fact or Fiction" aria-label="Enlarge Fact or Fiction"><img loading="lazy" src="cards/fact-or-fiction.jpg" alt="Fact or Fiction" width="488" height="680"></button>
+<figcaption><span class="name">Fact or Fiction</span><span class="usd">$0.23</span><span class="artist">Art: Matt Cavotta</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Interaction <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(8)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/force-of-will.jpg" data-name="Force of Will" aria-label="Enlarge Force of Will"><img loading="lazy" src="cards/force-of-will.jpg" alt="Force of Will" width="488" height="680"></button>
+<figcaption><span class="name">Force of Will</span><span class="usd">$58.58</span><span class="artist">Art: Donato Giancola</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/fierce-guardianship.jpg" data-name="Fierce Guardianship" aria-label="Enlarge Fierce Guardianship"><img loading="lazy" src="cards/fierce-guardianship.jpg" alt="Fierce Guardianship" width="488" height="680"></button>
+<figcaption><span class="name">Fierce Guardianship</span><span class="usd">$58.88</span><span class="artist">Art: Randy Vargas</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/pact-of-negation.jpg" data-name="Pact of Negation" aria-label="Enlarge Pact of Negation"><img loading="lazy" src="cards/pact-of-negation.jpg" alt="Pact of Negation" width="488" height="680"></button>
+<figcaption><span class="name">Pact of Negation</span><span class="usd">$14.39</span><span class="artist">Art: Jason Chan</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/mana-drain.jpg" data-name="Mana Drain" aria-label="Enlarge Mana Drain"><img loading="lazy" src="cards/mana-drain.jpg" alt="Mana Drain" width="488" height="680"></button>
+<figcaption><span class="name">Mana Drain</span><span class="usd">$54.27</span><span class="artist">Art: Raymond Swanland</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/swan-song.jpg" data-name="Swan Song" aria-label="Enlarge Swan Song"><img loading="lazy" src="cards/swan-song.jpg" alt="Swan Song" width="488" height="680"></button>
+<figcaption><span class="name">Swan Song</span><span class="usd">$12.05</span><span class="artist">Art: Lorenzo Mastroianni</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/cyclonic-rift.jpg" data-name="Cyclonic Rift" aria-label="Enlarge Cyclonic Rift"><img loading="lazy" src="cards/cyclonic-rift.jpg" alt="Cyclonic Rift" width="488" height="680"></button>
+<figcaption><span class="name">Cyclonic Rift</span><span class="usd">$29.41</span><span class="artist">Art: Isis</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/deadly-rollick.jpg" data-name="Deadly Rollick" aria-label="Enlarge Deadly Rollick"><img loading="lazy" src="cards/deadly-rollick.jpg" alt="Deadly Rollick" width="488" height="680"></button>
+<figcaption><span class="name">Deadly Rollick</span><span class="usd">$26.78</span><span class="artist">Art: Izzy</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/toxic-deluge-soc-120.jpg" data-name="Toxic Deluge" aria-label="Enlarge Toxic Deluge"><img loading="lazy" src="cards/toxic-deluge-soc-120.jpg" alt="Toxic Deluge" width="488" height="680"></button>
+<figcaption><span class="name">Toxic Deluge</span><span class="usd">$4.77</span><span class="artist">Art: Nathaniel Himawan</span></figcaption></figure></div>
+    
+    
+    <h3 style="font-size:18px;margin-top:8px">Lands <span class="count" style="font-family:'Crimson Pro',Georgia,serif;font-weight:400;color:var(--muted)">(37)</span></h3>
+    <div class="grid small"><figure class="card"><button type="button" class="zoom" data-src="cards/ancient-tomb.jpg" data-name="Ancient Tomb" aria-label="Enlarge Ancient Tomb"><img loading="lazy" src="cards/ancient-tomb.jpg" alt="Ancient Tomb" width="488" height="680"></button>
+<figcaption><span class="name">Ancient Tomb</span><span class="usd">$130.31</span><span class="artist">Art: Yeong-Hao Han</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/cabal-coffers.jpg" data-name="Cabal Coffers" aria-label="Enlarge Cabal Coffers"><img loading="lazy" src="cards/cabal-coffers.jpg" alt="Cabal Coffers" width="488" height="680"></button>
+<figcaption><span class="name">Cabal Coffers</span><span class="usd">$24.84</span><span class="artist">Art: Don Hazeltine</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/urborg-tomb-of-yawgmoth.jpg" data-name="Urborg, Tomb of Yawgmoth" aria-label="Enlarge Urborg, Tomb of Yawgmoth"><img loading="lazy" src="cards/urborg-tomb-of-yawgmoth.jpg" alt="Urborg, Tomb of Yawgmoth" width="488" height="680"></button>
+<figcaption><span class="name">Urborg, Tomb of Yawgmoth</span><span class="usd">$57.61</span><span class="artist">Art: John Avon</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/underground-sea.jpg" data-name="Underground Sea" aria-label="Enlarge Underground Sea"><img loading="lazy" src="cards/underground-sea.jpg" alt="Underground Sea" width="488" height="680"></button>
+<figcaption><span class="name">Underground Sea</span><span class="usd">$1143.52</span><span class="artist">Art: Cliff Childs</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/watery-grave-eoe-261.jpg" data-name="Watery Grave" aria-label="Enlarge Watery Grave"><img loading="lazy" src="cards/watery-grave-eoe-261.jpg" alt="Watery Grave" width="488" height="680"></button>
+<figcaption><span class="name">Watery Grave</span><span class="usd">$7.43</span><span class="artist">Art: Sergey Glushakov</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/polluted-delta.jpg" data-name="Polluted Delta" aria-label="Enlarge Polluted Delta"><img loading="lazy" src="cards/polluted-delta.jpg" alt="Polluted Delta" width="488" height="680"></button>
+<figcaption><span class="name">Polluted Delta</span><span class="usd">$21.87</span><span class="artist">Art: Chris Ostrowski</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/bloodstained-mire.jpg" data-name="Bloodstained Mire" aria-label="Enlarge Bloodstained Mire"><img loading="lazy" src="cards/bloodstained-mire.jpg" alt="Bloodstained Mire" width="488" height="680"></button>
+<figcaption><span class="name">Bloodstained Mire</span><span class="usd">$20.15</span><span class="artist">Art: Bruce Brenneise</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/morphic-pool-clb-357.jpg" data-name="Morphic Pool" aria-label="Enlarge Morphic Pool"><img loading="lazy" src="cards/morphic-pool-clb-357.jpg" alt="Morphic Pool" width="488" height="680"></button>
+<figcaption><span class="name">Morphic Pool</span><span class="usd">$11.14</span><span class="artist">Art: Chris Ostrowski</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/command-tower-frc-22.jpg" data-name="Command Tower" aria-label="Enlarge Command Tower"><img loading="lazy" src="cards/command-tower-frc-22.jpg" alt="Command Tower" width="488" height="680"></button>
+<figcaption><span class="name">Command Tower</span><span class="usd">$0.17</span><span class="artist">Art: Josu Solano</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/underground-river-frc-87.jpg" data-name="Underground River" aria-label="Enlarge Underground River"><img loading="lazy" src="cards/underground-river-frc-87.jpg" alt="Underground River" width="488" height="680"></button>
+<figcaption><span class="name">Underground River</span><span class="usd">$0.45</span><span class="artist">Art: Volkan Baǵa</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/drowned-catacomb-frc-69.jpg" data-name="Drowned Catacomb" aria-label="Enlarge Drowned Catacomb"><img loading="lazy" src="cards/drowned-catacomb-frc-69.jpg" alt="Drowned Catacomb" width="488" height="680"></button>
+<figcaption><span class="name">Drowned Catacomb</span><span class="usd">$0.41</span><span class="artist">Art: Jung Park</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/darkwater-catacombs.jpg" data-name="Darkwater Catacombs" aria-label="Enlarge Darkwater Catacombs"><img loading="lazy" src="cards/darkwater-catacombs.jpg" alt="Darkwater Catacombs" width="488" height="680"></button>
+<figcaption><span class="name">Darkwater Catacombs</span><span class="usd">$0.33</span><span class="artist">Art: Monte Michael Moore</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/sunken-hollow-drc-174.jpg" data-name="Sunken Hollow" aria-label="Enlarge Sunken Hollow"><img loading="lazy" src="cards/sunken-hollow-drc-174.jpg" alt="Sunken Hollow" width="488" height="680"></button>
+<figcaption><span class="name">Sunken Hollow</span><span class="usd">$0.36</span><span class="artist">Art: Adam Paquette</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/choked-estuary-mkc-254.jpg" data-name="Choked Estuary" aria-label="Enlarge Choked Estuary"><img loading="lazy" src="cards/choked-estuary-mkc-254.jpg" alt="Choked Estuary" width="488" height="680"></button>
+<figcaption><span class="name">Choked Estuary</span><span class="usd">$0.49</span><span class="artist">Art: Vincent Proce</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/river-of-tears.jpg" data-name="River of Tears" aria-label="Enlarge River of Tears"><img loading="lazy" src="cards/river-of-tears.jpg" alt="River of Tears" width="488" height="680"></button>
+<figcaption><span class="name">River of Tears</span><span class="usd">$0.34</span><span class="artist">Art: Chris J. Anderson</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/tainted-isle.jpg" data-name="Tainted Isle" aria-label="Enlarge Tainted Isle"><img loading="lazy" src="cards/tainted-isle.jpg" alt="Tainted Isle" width="488" height="680"></button>
+<figcaption><span class="name">Tainted Isle</span><span class="usd">$1.83</span><span class="artist">Art: Alan Pollack</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/exotic-orchard-frc-70.jpg" data-name="Exotic Orchard" aria-label="Enlarge Exotic Orchard"><img loading="lazy" src="cards/exotic-orchard-frc-70.jpg" alt="Exotic Orchard" width="488" height="680"></button>
+<figcaption><span class="name">Exotic Orchard</span><span class="usd">$0.28</span><span class="artist">Art: Steven Belledin</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/mystic-sanctuary.jpg" data-name="Mystic Sanctuary" aria-label="Enlarge Mystic Sanctuary"><img loading="lazy" src="cards/mystic-sanctuary.jpg" alt="Mystic Sanctuary" width="488" height="680"></button>
+<figcaption><span class="name">Mystic Sanctuary</span><span class="usd">$1.25</span><span class="artist">Art: Randy Vargas</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/gemstone-caverns.jpg" data-name="Gemstone Caverns" aria-label="Enlarge Gemstone Caverns"><img loading="lazy" src="cards/gemstone-caverns.jpg" alt="Gemstone Caverns" width="488" height="680"></button>
+<figcaption><span class="name">Gemstone Caverns</span><span class="usd">$62.98</span><span class="artist">Art: Martina Pilcerova</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/swamp.jpg" data-name="Swamp" aria-label="Enlarge Swamp"><img loading="lazy" src="cards/swamp.jpg" alt="Swamp" width="488" height="680"><span class="qty">×12</span></button>
+<figcaption><span class="name">Swamp</span><span class="artist">Art: Maojin Lee</span></figcaption></figure><figure class="card"><button type="button" class="zoom" data-src="cards/island.jpg" data-name="Island" aria-label="Enlarge Island"><img loading="lazy" src="cards/island.jpg" alt="Island" width="488" height="680"><span class="qty">×6</span></button>
+<figcaption><span class="name">Island</span><span class="artist">Art: Eren Arik</span></figcaption></figure></div>
+    
+  </section>
+  
+</main>
+
+
+<footer><div class="wrap">
+  <p><b>Limited Junkyard</b> · <a href="https://www.youtube.com/@LimitedJunkyard">https://www.youtube.com/@LimitedJunkyard</a> · <a href="index.html">All Commander decks</a> · <a href="../index.html">Home</a></p>
+  <p>Card images and prices: Scryfall. Cards are shown whole and unmodified; the artist is credited under each card.</p>
+  <p>This channel is unofficial Fan Content permitted under the Fan Content Policy. Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.</p><p>Star Trek and related marks are trademarks of CBS Studios Inc. This guide is not endorsed by or affiliated with CBS or Paramount.</p><p>Cards from Universes Beyond sets are shown whole, as printed; their franchises&#39; names and marks belong to their owners.</p>
+  <p>Card art: Adam Paquette, Adam Rex, Alan Pollack, Alayna Danner, Andrey Kuzinskiy, Anthony Palumbo, April Lee, Aurore Folny, Bastien L. Deharme, Ben Hill, Brian Snõddy, Brom, Bruce Brenneise, Chippy, Chris J. Anderson, Chris Ostrowski, Christine Choi, Christopher Moeller, Christopher Rush, Cliff Childs, Clint Langley, Colin Boyer, Craig J Spearing, Cyril Van Der Haegen, DZO, Daarken, Dan Frazier, Daniel Ljunggren, Daren Bader, Don Hazeltine, Donato Giancola, Eren Arik, Eric Deschamps, Ernanda Souza, Fajareka Setiawan, Gaboleps, Greg Hildebrandt, Greg Staples, Heather Hudson, Henry G. Higginbotham, Howard Lyon, Igor Kieryluk, Isis, Izzy, Jason Chan, Jason Felix, Jerry Tiritilli, Jesper Ejsing, Jim Murray, Jim Nelson, John Avon, John Severin Brassell, Jonas De Ro, Josu Solano, Julie Dillon, Jung Park, Kristina Carroll, Lars Grant-West, Lie Setiawan, Lorenzo Mastroianni, Magali Villeneuve, Maojin Lee, Mark A. Nelson, Martina Pilcerova, Matt Cavotta, Michael Komarck, Mike Bierek, Mike Dringenberg, Milivoj Ćeran, Mitchell Malloy, Monte Michael Moore, Naomi Baker, Nathaniel Himawan, Princess Hidir, Randy Vargas, Raoul Vitale, Raymond Swanland, Richard Kane Ferguson, Richard Wright, Robin Olausson, Ron Spears, Ryan Alexander Lee, Seb McKinnon, Sergey Glushakov, Slawomir Maniak, Steven Belledin, Svetlin Velinov, Tatiana Kirgetova, Trevor Claxton, Tristan Elwell, Vincent Proce, Volkan Baǵa, Wayne England, Winona Nelson, Xi Zhang, Yeong-Hao Han, Yongjae Choi, Zack Stella, Zezhou Chen, rk post.</p>
+  <p>Fonts: Cinzel and Crimson Pro (SIL Open Font License).</p>
+</div></footer>
+
+<dialog id="big"><button type="button" aria-label="Close"><img alt=""></button></dialog>
+<script>
+(function () {
+  var dlg = document.getElementById("big"), img = dlg.querySelector("img");
+  document.addEventListener("click", function (ev) {
+    var z = ev.target.closest(".zoom");
+    if (z) { img.src = z.dataset.src; img.alt = z.dataset.name; if (dlg.showModal) dlg.showModal(); return; }
+    if (dlg.open && ev.target.closest("dialog")) { dlg.close(); return; }
+    var b = ev.target.closest(".copy");
+    if (!b) return;
+    var t = document.getElementById(b.dataset.target).value;
+    var msg = b.parentNode.querySelector(".copied") || b.closest("article, .listacts, .variant").querySelector(".copied");
+    var done = function (m) { if (msg) { msg.textContent = m; setTimeout(function () { msg.textContent = ""; }, 2500); } };
+    var fallback = function () { var a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select();
+      try { document.execCommand("copy"); done("Copied"); } catch (e) { done("Select and copy failed"); } a.remove(); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { done("Copied: paste it into Moxfield, Archidekt or TCGplayer"); }, fallback);
+    else fallback();
+  });
+})();
+</script>
+<script src="../cardpop.js" defer></script>
+</body>
+</html>
